@@ -1,0 +1,61 @@
+{
+  "yank": {
+    "old_callback_deprecations": [
+      {
+        "alternative": "vim.hl",
+        "name": "vim.highlight"
+      },
+      {
+        "alternative": "vim.hl.hl_op",
+        "name": "vim.hl.on_yank"
+      }
+    ],
+    "native_available": true,
+    "native_callback_deprecations": []
+  },
+  "cli_filter_is_not_skip": {
+    "content": [
+      "value: {{ .Values.name }}",
+      "# audit formatter ran",
+      "# audit formatter ran"
+    ],
+    "filter_calls": 0
+  },
+  "filetypes": {
+    "test.bash": "sh",
+    "test.zsh": "zsh",
+    "Chart.yaml": "yaml",
+    "values.yaml": "yaml",
+    "templates/deployment.yaml": "yaml",
+    "test.sh": "sh"
+  },
+  "conform_lsp_fallback_compatibility": "present in copied pinned source; no real LSP client exercised",
+  "formatting": [
+    {
+      "fixture": "charts/demo/templates/deploy.yaml",
+      "filetype": "helm",
+      "content": [
+        "value: {{ .Values.name }}"
+      ],
+      "filter_calls": 0
+    },
+    {
+      "fixture": "chart-root/templates/deploy.yaml",
+      "filetype": "yaml",
+      "content": [
+        "value: {{ .Values.name }}",
+        "# audit formatter ran"
+      ],
+      "filter_calls": 0
+    },
+    {
+      "fixture": "plain.yaml",
+      "filetype": "yaml",
+      "content": [
+        "value: {{ .Values.name }}",
+        "# audit formatter ran"
+      ],
+      "filter_calls": 0
+    }
+  ]
+}

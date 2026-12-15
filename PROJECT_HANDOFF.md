@@ -4,7 +4,7 @@
 
 ## Start here
 
-Work in ~/.config/nvim-dev. Keep ~/.config/nvim and its data, caches, sessions and tools untouched. Miranda wants a custom Lua configuration she can understand and maintain. Preserve familiar workflows. The immediate deliverable is a plugin and keymap audit followed by a plugin manager recommendation. Do that before implementing the replacement.
+Work in ~/.config/nvim-dev. Keep ~/.config/nvim and its data, caches, sessions and tools untouched. Miranda wants a custom Lua configuration she can understand and maintain. Preserve familiar workflows. The plugin/keymap audit and manager comparison are complete. Miranda confirmed the baseline choices and authorized implementation of the minimal foundation; see `docs/foundation.md` for current scope and checks.
 
 The original chat cannot move into the local Codex project through the available menu. This file contains all the context needed. No new project or GitHub repository is needed.
 
@@ -30,19 +30,27 @@ NVIM_APPNAME=nvim-dev nvim --headless -u NONE -i NONE \
 
 1. Read the live init.lua, lua/randall/core, lua/randall/lazy.lua, lua/randall/lsp.lua, lua/randall/plugins including lsp, after/lsp, ftplugin and lazy-lock.json. Inspect project instructions and any changes in the candidate.
 2. Produce docs/plugin-audit.md with one row per locked plugin. Record purpose, configuration evidence, dependencies, triggers, mappings, external binaries, maintenance evidence with dates, native alternatives, proposed action and replacement cost. Identify overlooked dependencies and conflicting mappings. Mark actual usage unknown unless Miranda confirms it.
-3. Compare lazy.nvim and vim.pack against the installed version’s help. Test restore from pinned revisions, bootstrapping, offline startup, lazy loading, native builds and rollback in disposable profiles. Recommend the simplest reliable choice. No manager switch has been agreed.
+3. Compare lazy.nvim and vim.pack against the installed version’s help. Test restore from pinned revisions, bootstrapping, offline startup, lazy loading, native builds and rollback in disposable profiles. Completed comparison. Miranda initially selected vim.pack with simple loading, then reopened the decision after considering upgrade UI. Confirmed after reconsideration: lazy.nvim with simple startup loading. The minimal foundation is implemented; later stages remain.
 4. Preserve keybindings in a before/after table. Build a minimal editor first, then navigation and Git, then completion and the prioritized language workflows. Keep each step independently testable.
 
 ## Findings to carry forward
+
+Continuation audit completed on 14 December 2026: see `docs/architecture-proposal.md`, `docs/plugin-audit.md`, `docs/keybinding-audit.md`, `docs/external-tools.md` and `docs/plugin-manager-comparison.md`. All 46 plugin HEADs still matched the lock; public maintenance metadata was checked for all 46. Manager fixtures, real pinned-plugin bootstrap/offline startup, actual startup loading, fzf build/fallback and targeted Helm/shell/yank checks are recorded in the reports. Miranda initially selected vim.pack, then reconsidered in favor of Lazy’s simpler upgrade management; the confirmed selection is lazy.nvim with simple startup loading. The minimal foundation is now implemented, with only Lazy and OneDark installed. Interactive behavior, full language workflows and Linux/WSL2 remain untested. Existing live configuration hashes were unchanged after the checks.
 
 - TextYankPost in lua/randall/core/autocmd.lua still calls vim.highlight.on_yank(). Use vim.hl.hl_op() on 0.13. Verify by yanking text before running :checkhealth vim.deprecated.
 - Plenary log.lua:82 and Bufferline highlights.lua:66 called vim.F.if_nil. The replacement is vim.nonnil. A temporary global alias plus the yank change cleared that check in a headless test. No patch was persisted. Avoid a permanent global override. The same run hit a parser write restriction, so repeat the full test in a writable profile.
 - Telescope was moved off 0.1.x. The installed version still uses Plenary extensively. Check upstream PR https://github.com/nvim-telescope/telescope.nvim/pull/3647 and the actual selected revision before dropping it. Plenary announced retirement in April 2026. Its critical-fix window ended June 30. todo-comments search also needs it. LazyGit has fallback code, Alpha uses dashboard rather than theta, and autopairs and autotag conditionally use Plenary for debug logs. Keep Telescope initially if practical.
 - Tree-sitter uses the legacy nvim-treesitter.configs interface. Check parser and textobject compatibility together before changing branches. Verify telescope-fzf-native builds or falls back cleanly.
 - Mason occupied about 1.9 GB. Five launchers had stale interpreter paths after a macOS home rename. The affected commands were isort, yamllint, systemd-language-server, djlsp and rpm_lsp_server. isort failed to run. Reinstall required packages in the isolated profile instead of copying virtualenvs. Verify executable versions. eslint_d was configured but absent from the inspected shell PATH and Mason bin.
-- Conform runs isort then Black for Python. Bash tools were mapped to bash, so verify actual sh filetypes. Test Helm templates outside charts/*/templates too. Verify Prettier never rewrites Go templates. Default to manual formatting in unfamiliar repositories until project policy is known. Prevent duplicate diagnostics from LSP and nvim-lint.
+- Conform runs isort then Black for Python. Bash tools were mapped to bash, so verify actual sh filetypes. Test Helm templates outside charts/*/templates too. Verify Prettier never rewrites Go templates. Confirmed preference: preserve formatting on save by default. Respect project formatter configuration and explicit opt-outs; apply the same policy to manual formatting. Prevent duplicate diagnostics from LSP and nvim-lint.
 
 ## Candidate design
+
+Confirmed formatting decision: formatting on save is required for configured, supported filetypes. Keep `<leader>mp` for manual formatting. Use one formatting coordinator and shared eligibility rules, prevent Prettier from rewriting Helm/Go templates, respect project configuration and explicit exclusions, and allow saving when an optional formatter is unavailable. This supersedes earlier manual-first proposals.
+
+Confirmed baseline: lazy.nvim with simple startup loading (`lazy=false`), Neovim 0.13 initially, retain Telescope/nvim-cmp in later stages, and optional Mason installation through an explicit setup step. Use ordinary Lua module functions for options and argument passing. The minimal foundation is implemented and tested; see `docs/foundation.md`. Launch through `scripts/nvim-dev`, which sets NVIM_APPNAME=nvim-dev and keeps data/state/cache under `.profile/` inside the repository. Plain NVIM_APPNAME=nvim-dev without the launcher is rejected if its writable paths escape the checkout. The live installation remains untouched.
+
+Confirmed requirement: depersonalize configuration paths and Lua module names. Do not carry the existing `randall` namespace into the candidate. Use neutral names such as `core`, `config`, `plugins` and `languages`. Audit references to existing live paths may retain `randall` as factual source evidence; leave the live installation untouched.
 
 Use small Lua modules, native APIs where practical and explicit dependencies. Proposed paths are init.lua, lua/core/{options,keymaps,autocmds,diagnostics}.lua, lua/config/, lua/plugins/{editor,navigation,completion,git,ui}/, lua/languages/, after/lsp/, after/ftplugin/, ftplugin/, tests/ and scripts/. Document setup, minimum versions, upgrades and recovery in README.md. Commit the chosen manager’s lock data.
 
