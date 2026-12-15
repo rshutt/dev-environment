@@ -1,0 +1,17 @@
+{
+  "neovim": "NVIM v0.13.0",
+  "platform": "Darwin arm64",
+  "github_bootstrap_verified": true,
+  "plugins": {
+    "lazy.nvim": "306a05526ada86a7b30af95c5cc81ffba93fef97",
+    "onedark.nvim": "d2f3498662c69e5853a0a628160a979eba0b3d56"
+  },
+  "terminal_ui": {
+    "lazy_window_opened": true,
+    "uis": 1,
+    "filetype": "lazy"
+  },
+  "health": "==============================================================================\nvim.deprecated:                                                             \u2705\n\n- \u2705 OK No deprecated functions detected\n\n==============================================================================\nlazy:                                                                       \u2705\n\nlazy.nvim ~\n- {lazy.nvim} version `11.17.5`\n- \u2705 OK {git} `version 2.54.0 (Apple Git-157)`\n- \u2705 OK no existing packages found by other package managers\n- \u2705 OK packer_compiled.lua not found\n\nluarocks ~\n- \u2705 OK luarocks disabled\n\n",
+  "live_config_hashes_unchanged": true,
+  "wezterm_visual_acceptance": false
+}

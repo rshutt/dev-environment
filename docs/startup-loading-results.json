@@ -1,0 +1,38 @@
+[
+  {
+    "manager": "pack-custom-loader",
+    "before": {
+      "consumer": 0,
+      "dependency": 0
+    },
+    "after": {
+      "consumer": 1,
+      "dependency": 1
+    },
+    "dependency_order_error": false
+  },
+  {
+    "manager": "pack-load-false",
+    "before": {
+      "dependency": 1,
+      "consumer": 0
+    },
+    "after": {
+      "dependency": 1,
+      "consumer": 0
+    },
+    "dependency_order_error": true
+  },
+  {
+    "before": {
+      "dependency": 0,
+      "consumer": 0
+    },
+    "manager": "lazy",
+    "after": {
+      "dependency": 1,
+      "consumer": 1
+    },
+    "dependency_order_error": false
+  }
+]

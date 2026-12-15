@@ -5,3 +5,5 @@
 .cache/
 .env
 local.lua
+.audit-work/
+.profile/

@@ -1,0 +1,830 @@
+{
+  "checked_on": "2026-12-14",
+  "commands": [
+    {
+      "command": "ansible-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/ansible-language-server/node_modules/@ansible/ansible-language-server/dist/cli.cjs",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "ansible-lint",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/ansible-lint/venv/bin/ansible-lint",
+      "target_exists": true,
+      "shebang": "#!/Users/miranda/.local/share/nvim/mason/packages/ansible-lint/venv/bin/python",
+      "interpreter_exists": true
+    },
+    {
+      "command": "arduino-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/arduino-language-server/arduino-language-server",
+      "target_exists": true
+    },
+    {
+      "command": "bash-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/bash-language-server/node_modules/bash-language-server/out/cli.js",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "black",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/black/venv/bin/black",
+      "target_exists": true,
+      "shebang": "#!/Users/miranda/.local/share/nvim/mason/packages/black/venv/bin/python",
+      "interpreter_exists": true
+    },
+    {
+      "command": "cc",
+      "shell_path": "/usr/bin/cc",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "clangd",
+      "shell_path": "/usr/bin/clangd",
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/clangd/clangd_23.1.0/bin/clangd",
+      "target_exists": true
+    },
+    {
+      "command": "curl",
+      "shell_path": "/usr/bin/curl",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "djlsp",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/django-template-lsp/venv/bin/django-template-lsp",
+      "target_exists": true,
+      "shebang": "#!/Users/randall/.local/share/nvim/mason/packages/django-template-lsp/venv/bin/python",
+      "interpreter_exists": false
+    },
+    {
+      "command": "docker-langserver",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/dockerfile-language-server/node_modules/dockerfile-language-server-nodejs/bin/docker-langserver",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "eslint_d",
+      "shell_path": null,
+      "mason_launcher_present": false
+    },
+    {
+      "command": "fd",
+      "shell_path": "/opt/homebrew/bin/fd",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "flake8",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/flake8/venv/bin/flake8",
+      "target_exists": true,
+      "shebang": "#!/Users/miranda/.local/share/nvim/mason/packages/flake8/venv/bin/python",
+      "interpreter_exists": true
+    },
+    {
+      "command": "git",
+      "shell_path": "/usr/bin/git",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "go",
+      "shell_path": "/opt/homebrew/bin/go",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "golangci-lint-langserver",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/golangci-lint-langserver/golangci-lint-langserver",
+      "target_exists": true
+    },
+    {
+      "command": "gopls",
+      "shell_path": "/Users/miranda/go-workspace/bin/gopls",
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/gopls/gopls",
+      "target_exists": true
+    },
+    {
+      "command": "groovy-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/groovy-language-server/groovy-language-server",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env bash",
+      "interpreter_exists": true
+    },
+    {
+      "command": "helm_ls",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/helm-ls/helm_ls_darwin_arm64",
+      "target_exists": true
+    },
+    {
+      "command": "isort",
+      "shell_path": "/Users/miranda/.venv/bin/isort",
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/isort/venv/bin/isort",
+      "target_exists": true,
+      "shebang": "#!/Users/randall/.local/share/nvim/mason/packages/isort/venv/bin/python",
+      "interpreter_exists": false
+    },
+    {
+      "command": "java",
+      "shell_path": "/usr/bin/java",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "jinja-lsp",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/jinja-lsp/jinja-lsp-aarch64-apple-darwin",
+      "target_exists": true
+    },
+    {
+      "command": "jq-lsp",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/jq-lsp/jq-lsp",
+      "target_exists": true
+    },
+    {
+      "command": "lazygit",
+      "shell_path": null,
+      "mason_launcher_present": false
+    },
+    {
+      "command": "lua-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/lua-language-server/lua-language-server",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env bash",
+      "interpreter_exists": true
+    },
+    {
+      "command": "make",
+      "shell_path": "/usr/bin/make",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "marksman",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/marksman/marksman-macos",
+      "target_exists": true
+    },
+    {
+      "command": "node",
+      "shell_path": "/opt/homebrew/bin/node",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "npm",
+      "shell_path": "/opt/homebrew/bin/npm",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "prettier",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/prettier/node_modules/prettier/bin/prettier.cjs",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "prosemd-lsp",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/prosemd-lsp/prosemd-lsp-macos",
+      "target_exists": true
+    },
+    {
+      "command": "pylint",
+      "shell_path": "/Users/miranda/.venv/bin/pylint",
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/pylint/venv/bin/pylint",
+      "target_exists": true,
+      "shebang": "#!/Users/miranda/.local/share/nvim/mason/packages/pylint/venv/bin/python",
+      "interpreter_exists": true
+    },
+    {
+      "command": "pyright-langserver",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/pyright/node_modules/pyright/langserver.index.js",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "python3",
+      "shell_path": "/opt/homebrew/bin/python3",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "quick-lint-js",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/quick-lint-js/quick-lint-js/bin/quick-lint-js",
+      "target_exists": true
+    },
+    {
+      "command": "remark-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/remark-language-server/node_modules/remark-language-server/index.js",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "rg",
+      "shell_path": "/opt/homebrew/bin/rg",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "rpm_lsp_server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/rpm_lsp_server/venv/bin/rpm_lsp_server",
+      "target_exists": true,
+      "shebang": "#!/Users/randall/.local/share/nvim/mason/packages/rpm_lsp_server/venv/bin/python",
+      "interpreter_exists": false
+    },
+    {
+      "command": "ruff",
+      "shell_path": "/Users/miranda/.venv/bin/ruff",
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/ruff/ruff-aarch64-apple-darwin/ruff",
+      "target_exists": true
+    },
+    {
+      "command": "shellcheck",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/shellcheck/shellcheck",
+      "target_exists": true
+    },
+    {
+      "command": "shfmt",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/shfmt/shfmt_v3.15.0_darwin_arm64",
+      "target_exists": true
+    },
+    {
+      "command": "sql-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/sqlls/node_modules/sql-language-server/npm_bin/cli.js",
+      "target_exists": true,
+      "shebang": "#! /usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "sqls",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/sqls/sqls",
+      "target_exists": true
+    },
+    {
+      "command": "stylua",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/stylua/stylua",
+      "target_exists": true
+    },
+    {
+      "command": "systemd-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/systemd-language-server/venv/bin/systemd-language-server",
+      "target_exists": true,
+      "shebang": "#!/Users/randall/.local/share/nvim/mason/packages/systemd-language-server/venv/bin/python",
+      "interpreter_exists": false
+    },
+    {
+      "command": "systemd-lsp",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/systemd-lsp/systemd-lsp-x86_64-apple-darwin",
+      "target_exists": true
+    },
+    {
+      "command": "tar",
+      "shell_path": "/usr/bin/tar",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "terraform",
+      "shell_path": "/usr/local/bin/terraform",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "terraform-ls",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/terraform-ls/terraform-ls",
+      "target_exists": true
+    },
+    {
+      "command": "tflint",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/tflint/tflint",
+      "target_exists": true
+    },
+    {
+      "command": "tmux",
+      "shell_path": "/opt/homebrew/bin/tmux",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "tofu",
+      "shell_path": null,
+      "mason_launcher_present": false
+    },
+    {
+      "command": "tree-sitter",
+      "shell_path": null,
+      "mason_launcher_present": false
+    },
+    {
+      "command": "typescript-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/typescript-language-server/node_modules/typescript-language-server/lib/cli.mjs",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "unzip",
+      "shell_path": "/usr/bin/unzip",
+      "mason_launcher_present": false
+    },
+    {
+      "command": "vim-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/vim-language-server/node_modules/vim-language-server/bin/index.js",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "vp",
+      "shell_path": null,
+      "mason_launcher_present": false
+    },
+    {
+      "command": "vscode-eslint-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/eslint-lsp/node_modules/vscode-langservers-extracted/bin/vscode-eslint-language-server",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "vscode-json-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/json-lsp/node_modules/vscode-langservers-extracted/bin/vscode-json-language-server",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "yaml-language-server",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/yaml-language-server/node_modules/yaml-language-server/bin/yaml-language-server",
+      "target_exists": true,
+      "shebang": "#!/usr/bin/env node",
+      "interpreter_exists": true
+    },
+    {
+      "command": "yamllint",
+      "shell_path": null,
+      "mason_launcher_present": true,
+      "mason_target": "/Users/miranda/.local/share/nvim/mason/packages/yamllint/venv/bin/yamllint",
+      "target_exists": true,
+      "shebang": "#!/Users/randall/.local/share/nvim/mason/packages/yamllint/venv/bin/python",
+      "interpreter_exists": false
+    }
+  ],
+  "configured_servers": [
+    "lua_ls",
+    "sqls",
+    "sqlls",
+    "clangd",
+    "dockerls",
+    "ruff",
+    "gopls",
+    "golangci_lint_ls",
+    "yamlls",
+    "vimls",
+    "marksman",
+    "prosemd_lsp",
+    "remark_ls",
+    "bashls",
+    "ts_ls",
+    "helm_ls",
+    "ansiblels",
+    "arduino_language_server",
+    "djlsp",
+    "eslint",
+    "groovyls",
+    "jdtls",
+    "jinja_lsp",
+    "jqls",
+    "jsonls",
+    "oxlint",
+    "pyright",
+    "quick_lint_js",
+    "rpmspec",
+    "stylua",
+    "systemd_lsp",
+    "terraformls",
+    "tflint",
+    "vimls"
+  ],
+  "server_definitions": {
+    "ansiblels": {
+      "definition_present": true,
+      "cmd_declaration": "'ansible-language-server', '--stdio'",
+      "binary": "ansible-language-server"
+    },
+    "arduino_language_server": {
+      "definition_present": true,
+      "cmd_declaration": "'arduino-language-server',",
+      "binary": "arduino-language-server"
+    },
+    "bashls": {
+      "definition_present": true,
+      "cmd_declaration": "'bash-language-server', 'start'",
+      "binary": "bash-language-server"
+    },
+    "clangd": {
+      "definition_present": true,
+      "cmd_declaration": "'clangd'",
+      "binary": "clangd"
+    },
+    "djlsp": {
+      "definition_present": true,
+      "cmd_declaration": "'djlsp'",
+      "binary": "djlsp"
+    },
+    "dockerls": {
+      "definition_present": true,
+      "cmd_declaration": "'docker-langserver', '--stdio'",
+      "binary": "docker-langserver"
+    },
+    "eslint": {
+      "definition_present": true,
+      "cmd_declaration": "computed or absent; inspect definition",
+      "binary": "vscode-eslint-language-server",
+      "computed_command": true
+    },
+    "golangci_lint_ls": {
+      "definition_present": true,
+      "cmd_declaration": "'golangci-lint-langserver'",
+      "binary": "golangci-lint-langserver"
+    },
+    "gopls": {
+      "definition_present": true,
+      "cmd_declaration": "'gopls'",
+      "binary": "gopls"
+    },
+    "groovyls": {
+      "definition_present": true,
+      "cmd_declaration": "'groovy-language-server'",
+      "binary": "groovy-language-server"
+    },
+    "helm_ls": {
+      "definition_present": true,
+      "cmd_declaration": "'helm_ls', 'serve'",
+      "binary": "helm_ls"
+    },
+    "jdtls": {
+      "definition_present": true,
+      "cmd_declaration": "computed or absent; inspect definition"
+    },
+    "jinja_lsp": {
+      "definition_present": true,
+      "cmd_declaration": "'jinja-lsp'",
+      "binary": "jinja-lsp"
+    },
+    "jqls": {
+      "definition_present": true,
+      "cmd_declaration": "'jq-lsp'",
+      "binary": "jq-lsp"
+    },
+    "jsonls": {
+      "definition_present": true,
+      "cmd_declaration": "computed or absent; inspect definition",
+      "binary": "vscode-json-language-server",
+      "computed_command": true
+    },
+    "lua_ls": {
+      "definition_present": true,
+      "cmd_declaration": "'lua-language-server'",
+      "binary": "lua-language-server"
+    },
+    "marksman": {
+      "definition_present": true,
+      "cmd_declaration": "'marksman', 'server'",
+      "binary": "marksman"
+    },
+    "oxlint": {
+      "definition_present": true,
+      "cmd_declaration": "'vp', 'lint', '--lsp'",
+      "binary": "vp"
+    },
+    "prosemd_lsp": {
+      "definition_present": true,
+      "cmd_declaration": "'prosemd-lsp', '--stdio'",
+      "binary": "prosemd-lsp"
+    },
+    "pyright": {
+      "definition_present": true,
+      "cmd_declaration": "'pyright-langserver', '--stdio'",
+      "binary": "pyright-langserver"
+    },
+    "quick_lint_js": {
+      "definition_present": true,
+      "cmd_declaration": "'quick-lint-js', '--lsp-server'",
+      "binary": "quick-lint-js"
+    },
+    "remark_ls": {
+      "definition_present": true,
+      "cmd_declaration": "'remark-language-server', '--stdio'",
+      "binary": "remark-language-server"
+    },
+    "rpmspec": {
+      "definition_present": true,
+      "cmd_declaration": "'rpm_lsp_server', '--stdio'",
+      "binary": "rpm_lsp_server"
+    },
+    "ruff": {
+      "definition_present": true,
+      "cmd_declaration": "'ruff', 'server'",
+      "binary": "ruff"
+    },
+    "sqlls": {
+      "definition_present": true,
+      "cmd_declaration": "'sql-language-server', 'up', '--method', 'stdio'",
+      "binary": "sql-language-server"
+    },
+    "sqls": {
+      "definition_present": true,
+      "cmd_declaration": "'sqls'",
+      "binary": "sqls"
+    },
+    "stylua": {
+      "definition_present": true,
+      "cmd_declaration": "'stylua', '--lsp'",
+      "binary": "stylua"
+    },
+    "systemd_lsp": {
+      "definition_present": true,
+      "cmd_declaration": "'systemd-lsp'",
+      "binary": "systemd-lsp"
+    },
+    "terraformls": {
+      "definition_present": true,
+      "cmd_declaration": "'terraform-ls', 'serve'",
+      "binary": "terraform-ls"
+    },
+    "tflint": {
+      "definition_present": true,
+      "cmd_declaration": "'tflint', '--langserver'",
+      "binary": "tflint"
+    },
+    "ts_ls": {
+      "definition_present": true,
+      "cmd_declaration": "computed or absent; inspect definition",
+      "binary": "typescript-language-server",
+      "computed_command": true
+    },
+    "vimls": {
+      "definition_present": true,
+      "cmd_declaration": "'vim-language-server', '--stdio'",
+      "binary": "vim-language-server"
+    },
+    "yamlls": {
+      "definition_present": true,
+      "cmd_declaration": "computed or absent; inspect definition",
+      "binary": "yaml-language-server",
+      "computed_command": true
+    }
+  },
+  "installed_mason_packages": {
+    "lua-language-server": {
+      "name": "lua-language-server",
+      "primary_source": null
+    },
+    "ruff": {
+      "name": "ruff",
+      "primary_source": null
+    },
+    "groovy-language-server": {
+      "name": "groovy-language-server",
+      "primary_source": null
+    },
+    "systemd-lsp": {
+      "name": "systemd-lsp",
+      "primary_source": null
+    },
+    "prosemd-lsp": {
+      "name": "prosemd-lsp",
+      "primary_source": null
+    },
+    "pylint": {
+      "name": "pylint",
+      "primary_source": null
+    },
+    "systemd-language-server": {
+      "name": "systemd-language-server",
+      "primary_source": null
+    },
+    "remark-language-server": {
+      "name": "remark-language-server",
+      "primary_source": null
+    },
+    "sqls": {
+      "name": "sqls",
+      "primary_source": null
+    },
+    "eslint-lsp": {
+      "name": "eslint-lsp",
+      "primary_source": null
+    },
+    "clangd": {
+      "name": "clangd",
+      "primary_source": null
+    },
+    "dockerfile-language-server": {
+      "name": "dockerfile-language-server",
+      "primary_source": null
+    },
+    "flake8": {
+      "name": "flake8",
+      "primary_source": null
+    },
+    "golangci-lint-langserver": {
+      "name": "golangci-lint-langserver",
+      "primary_source": null
+    },
+    "prettier": {
+      "name": "prettier",
+      "primary_source": null
+    },
+    "tflint": {
+      "name": "tflint",
+      "primary_source": null
+    },
+    "vim-language-server": {
+      "name": "vim-language-server",
+      "primary_source": null
+    },
+    "yaml-language-server": {
+      "name": "yaml-language-server",
+      "primary_source": null
+    },
+    "gopls": {
+      "name": "gopls",
+      "primary_source": null
+    },
+    "stylua": {
+      "name": "stylua",
+      "primary_source": null
+    },
+    "oxlint": {
+      "name": "oxlint",
+      "primary_source": null
+    },
+    "ansible-lint": {
+      "name": "ansible-lint",
+      "primary_source": null
+    },
+    "bash-language-server": {
+      "name": "bash-language-server",
+      "primary_source": null
+    },
+    "isort": {
+      "name": "isort",
+      "primary_source": null
+    },
+    "typescript-language-server": {
+      "name": "typescript-language-server",
+      "primary_source": null
+    },
+    "helm-ls": {
+      "name": "helm-ls",
+      "primary_source": null
+    },
+    "django-template-lsp": {
+      "name": "django-template-lsp",
+      "primary_source": null
+    },
+    "shfmt": {
+      "name": "shfmt",
+      "primary_source": null
+    },
+    "intelephense": {
+      "name": "intelephense",
+      "primary_source": null
+    },
+    "jq-lsp": {
+      "name": "jq-lsp",
+      "primary_source": null
+    },
+    "jinja-lsp": {
+      "name": "jinja-lsp",
+      "primary_source": null
+    },
+    "terraform-ls": {
+      "name": "terraform-ls",
+      "primary_source": null
+    },
+    "ansible-language-server": {
+      "name": "ansible-language-server",
+      "primary_source": null
+    },
+    "shellcheck": {
+      "name": "shellcheck",
+      "primary_source": null
+    },
+    "sqlls": {
+      "name": "sqlls",
+      "primary_source": null
+    },
+    "arduino-language-server": {
+      "name": "arduino-language-server",
+      "primary_source": null
+    },
+    "pyright": {
+      "name": "pyright",
+      "primary_source": null
+    },
+    "mbake": {
+      "name": "mbake",
+      "primary_source": null
+    },
+    "lemminx": {
+      "name": "lemminx",
+      "primary_source": null
+    },
+    "json-lsp": {
+      "name": "json-lsp",
+      "primary_source": null
+    },
+    "rpm_lsp_server": {
+      "name": "rpm_lsp_server",
+      "primary_source": null
+    },
+    "jdtls": {
+      "name": "jdtls",
+      "primary_source": null
+    },
+    "marksman": {
+      "name": "marksman",
+      "primary_source": null
+    },
+    "black": {
+      "name": "black",
+      "primary_source": null
+    },
+    "quick-lint-js": {
+      "name": "quick-lint-js",
+      "primary_source": null
+    },
+    "yamllint": {
+      "name": "yamllint",
+      "primary_source": null
+    }
+  }
+}
