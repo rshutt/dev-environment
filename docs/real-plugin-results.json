@@ -1,0 +1,38 @@
+[
+  {
+    "errors": [],
+    "ys_mapping": "<Plug>(nvim-surround-normal)",
+    "checkout": "2e93e154de9ff326def6480a4358bfc149d5da2c",
+    "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/real-plugin/run-mud5570p/pack/data/nvim-dev/site/pack/core/opt/nvim-surround",
+    "manager": "pack",
+    "phase": "fresh-network",
+    "network_attempts": []
+  },
+  {
+    "phase": "offline-second",
+    "errors": [],
+    "ys_mapping": "<Plug>(nvim-surround-normal)",
+    "checkout": "2e93e154de9ff326def6480a4358bfc149d5da2c",
+    "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/real-plugin/run-mud5570p/pack/data/nvim-dev/site/pack/core/opt/nvim-surround",
+    "manager": "pack",
+    "network_attempts": []
+  },
+  {
+    "manager": "lazy",
+    "phase": "fresh-network",
+    "errors": [],
+    "ys_mapping": "<Plug>(nvim-surround-normal)",
+    "checkout": "2e93e154de9ff326def6480a4358bfc149d5da2c",
+    "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/real-plugin/run-mud5570p/lazy/plugins/nvim-surround",
+    "network_attempts": []
+  },
+  {
+    "ys_mapping": "<Plug>(nvim-surround-normal)",
+    "checkout": "2e93e154de9ff326def6480a4358bfc149d5da2c",
+    "manager": "lazy",
+    "phase": "offline-second",
+    "errors": [],
+    "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/real-plugin/run-mud5570p/lazy/plugins/nvim-surround",
+    "network_attempts": []
+  }
+]

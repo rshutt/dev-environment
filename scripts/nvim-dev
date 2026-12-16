@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+config_home=$(dirname -- "$repo")
+if [ "$(basename -- "$repo")" != nvim-dev ]; then
+  printf '%s\n' 'This development checkout must be named nvim-dev.' >&2
+  exit 1
+fi
+
+# Check existing profile ancestors before Neovim can open its log or state.
+for directory in "$repo/.profile" "$repo/.profile/data" "$repo/.profile/state" "$repo/.profile/cache" \
+  "$repo/.profile/data/nvim-dev" "$repo/.profile/state/nvim-dev" "$repo/.profile/cache/nvim-dev"; do
+  if [ -d "$directory" ]; then
+    resolved=$(CDPATH= cd -- "$directory" && pwd -P)
+    case "$resolved/" in
+      "$repo/"*) ;;
+      *) printf 'Profile path leaves this checkout: %s\n' "$directory" >&2; exit 1 ;;
+    esac
+  elif [ -e "$directory" ] || [ -L "$directory" ]; then
+    printf 'Profile path is not a usable directory: %s\n' "$directory" >&2
+    exit 1
+  fi
+done
+
+# The app name isolates the profile; XDG paths also keep every persistent write
+# in this checkout. Never source the daily init.lua or copy its data directory.
+unset NVIM_LOG_FILE
+export NVIM_APPNAME=nvim-dev
+export XDG_CONFIG_HOME="$config_home"
+export XDG_DATA_HOME="$repo/.profile/data"
+export XDG_STATE_HOME="$repo/.profile/state"
+export XDG_CACHE_HOME="$repo/.profile/cache"
+
+exec nvim -u "$repo/init.lua" "$@"

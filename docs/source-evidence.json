@@ -1,0 +1,3880 @@
+{
+  "autocmds": [
+    {
+      "events": "LspAttach",
+      "opts": {
+        "callback": "<function>",
+        "group": 7
+      },
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "events": [
+        "BufRead",
+        "BufNewFile"
+      ],
+      "opts": {
+        "callback": "<function>",
+        "pattern": [
+          "*/charts/*/templates/*.yaml",
+          "*/charts/*/templates/*.yml"
+        ]
+      },
+      "source": "lua/randall/plugins/formatting.lua"
+    },
+    {
+      "events": [
+        "BufEnter",
+        "BufWritePost",
+        "InsertLeave"
+      ],
+      "opts": {
+        "callback": "<function>",
+        "group": 8
+      },
+      "source": "lua/randall/plugins/linting.lua"
+    }
+  ],
+  "defaults": {
+    "Comment.nvim": {
+      "extra": {
+        "above": "gcO",
+        "below": "gco",
+        "eol": "gcA"
+      },
+      "mappings": {
+        "basic": true,
+        "extra": true
+      },
+      "opleader": {
+        "block": "gb",
+        "line": "gc"
+      },
+      "padding": true,
+      "sticky": true,
+      "toggler": {
+        "block": "gbc",
+        "line": "gcc"
+      }
+    },
+    "dressing.nvim": {
+      "apply_shim": "<function>",
+      "get_mod_config": "<function>",
+      "input": {
+        "border": "rounded",
+        "buf_options": [],
+        "default_prompt": "Input",
+        "enabled": true,
+        "mappings": {
+          "i": {
+            "<C-c>": "Close",
+            "<CR>": "Confirm",
+            "<Down>": "HistoryNext",
+            "<Up>": "HistoryPrev"
+          },
+          "n": {
+            "<CR>": "Confirm",
+            "<Esc>": "Close"
+          }
+        },
+        "max_width": [
+          140,
+          0.9
+        ],
+        "min_width": [
+          20,
+          0.2
+        ],
+        "override": "<function>",
+        "prefer_width": 40,
+        "relative": "cursor",
+        "start_mode": "insert",
+        "title_pos": "left",
+        "trim_prompt": true,
+        "win_options": {
+          "list": true,
+          "listchars": "precedes:\u2026,extends:\u2026",
+          "sidescrolloff": 0,
+          "wrap": false
+        }
+      },
+      "select": {
+        "backend": [
+          "telescope",
+          "fzf_lua",
+          "fzf",
+          "builtin",
+          "nui"
+        ],
+        "builtin": {
+          "border": "rounded",
+          "buf_options": [],
+          "mappings": {
+            "<C-c>": "Close",
+            "<CR>": "Confirm",
+            "<Esc>": "Close"
+          },
+          "max_height": 0.9,
+          "max_width": [
+            140,
+            0.8
+          ],
+          "min_height": [
+            10,
+            0.2
+          ],
+          "min_width": [
+            40,
+            0.2
+          ],
+          "override": "<function>",
+          "relative": "editor",
+          "show_numbers": true,
+          "win_options": {
+            "cursorline": true,
+            "cursorlineopt": "both",
+            "statuscolumn": " ",
+            "winhighlight": "MatchParen:"
+          }
+        },
+        "enabled": true,
+        "format_item_override": [],
+        "fzf": {
+          "window": {
+            "height": 0.4,
+            "width": 0.5
+          }
+        },
+        "fzf_lua": [],
+        "nui": {
+          "border": {
+            "style": "rounded"
+          },
+          "buf_options": {
+            "filetype": "DressingSelect",
+            "swapfile": false
+          },
+          "max_height": 40,
+          "max_width": 80,
+          "min_height": 10,
+          "min_width": 40,
+          "position": "50%",
+          "relative": "editor",
+          "win_options": {
+            "winblend": 0
+          }
+        },
+        "trim_prompt": true
+      },
+      "update": "<function>"
+    },
+    "nvim-surround": [],
+    "nvim-tree.lua": [],
+    "telescope.nvim": {
+      "i": {
+        "<2-LeftMouse>": {
+          "1": "<telescope.actions.double_mouse_click>",
+          "opts": {
+            "expr": true
+          },
+          "type": "action"
+        },
+        "<C-/>": "<telescope.actions.which_key>",
+        "<C-_>": "<telescope.actions.which_key>",
+        "<C-c>": "<telescope.actions.close>",
+        "<C-d>": "<telescope.actions.preview_scrolling_down>",
+        "<C-f>": "<telescope.actions.preview_scrolling_left>",
+        "<C-j>": "<telescope.actions.nop>",
+        "<C-k>": "<telescope.actions.preview_scrolling_right>",
+        "<C-l>": "<telescope.actions.complete_tag>",
+        "<C-n>": "<telescope.actions.move_selection_next>",
+        "<C-p>": "<telescope.actions.move_selection_previous>",
+        "<C-q>": "<telescope.actions.send_to_qflist+action>",
+        "<C-r><C-a>": "<telescope.actions.insert_original_cWORD>",
+        "<C-r><C-f>": "<telescope.actions.insert_original_cfile>",
+        "<C-r><C-l>": "<telescope.actions.insert_original_cline>",
+        "<C-r><C-w>": "<telescope.actions.insert_original_cword>",
+        "<C-t>": "<telescope.actions.select_tab>",
+        "<C-u>": "<telescope.actions.preview_scrolling_up>",
+        "<C-v>": "<telescope.actions.select_vertical>",
+        "<C-w>": {
+          "1": "<c-s-w>",
+          "type": "command"
+        },
+        "<C-x>": "<telescope.actions.select_horizontal>",
+        "<CR>": "<telescope.actions.select_default>",
+        "<Down>": "<telescope.actions.move_selection_next>",
+        "<LeftMouse>": {
+          "1": "<telescope.actions.mouse_click>",
+          "opts": {
+            "expr": true
+          },
+          "type": "action"
+        },
+        "<M-f>": "<telescope.actions.results_scrolling_left>",
+        "<M-k>": "<telescope.actions.results_scrolling_right>",
+        "<M-q>": "<telescope.actions.send_selected_to_qflist+action>",
+        "<PageDown>": "<telescope.actions.results_scrolling_down>",
+        "<PageUp>": "<telescope.actions.results_scrolling_up>",
+        "<S-Tab>": "<telescope.actions.toggle_selection+action>",
+        "<Tab>": "<telescope.actions.toggle_selection+action>",
+        "<Up>": "<telescope.actions.move_selection_previous>"
+      },
+      "n": {
+        "<2-LeftMouse>": {
+          "1": "<telescope.actions.double_mouse_click>",
+          "opts": {
+            "expr": true
+          },
+          "type": "action"
+        },
+        "<C-d>": "<telescope.actions.preview_scrolling_down>",
+        "<C-f>": "<telescope.actions.preview_scrolling_left>",
+        "<C-k>": "<telescope.actions.preview_scrolling_right>",
+        "<C-q>": "<telescope.actions.send_to_qflist+action>",
+        "<C-t>": "<telescope.actions.select_tab>",
+        "<C-u>": "<telescope.actions.preview_scrolling_up>",
+        "<C-v>": "<telescope.actions.select_vertical>",
+        "<C-x>": "<telescope.actions.select_horizontal>",
+        "<CR>": "<telescope.actions.select_default>",
+        "<Down>": "<telescope.actions.move_selection_next>",
+        "<LeftMouse>": {
+          "1": "<telescope.actions.mouse_click>",
+          "opts": {
+            "expr": true
+          },
+          "type": "action"
+        },
+        "<M-f>": "<telescope.actions.results_scrolling_left>",
+        "<M-k>": "<telescope.actions.results_scrolling_right>",
+        "<M-q>": "<telescope.actions.send_selected_to_qflist+action>",
+        "<PageDown>": "<telescope.actions.results_scrolling_down>",
+        "<PageUp>": "<telescope.actions.results_scrolling_up>",
+        "<S-Tab>": "<telescope.actions.toggle_selection+action>",
+        "<Tab>": "<telescope.actions.toggle_selection+action>",
+        "<Up>": "<telescope.actions.move_selection_previous>",
+        "<esc>": "<telescope.actions.close>",
+        "?": "<telescope.actions.which_key>",
+        "G": "<telescope.actions.move_to_bottom>",
+        "H": "<telescope.actions.move_to_top>",
+        "L": "<telescope.actions.move_to_bottom>",
+        "M": "<telescope.actions.move_to_middle>",
+        "gg": "<telescope.actions.move_to_top>",
+        "j": "<telescope.actions.move_selection_next>",
+        "k": "<telescope.actions.move_selection_previous>"
+      }
+    },
+    "trouble.nvim": {
+      "auto_close": false,
+      "auto_jump": false,
+      "auto_open": false,
+      "auto_preview": true,
+      "auto_refresh": true,
+      "debug": false,
+      "focus": false,
+      "follow": true,
+      "icons": {
+        "folder_closed": "\ue5ff ",
+        "folder_open": "\ue5fe ",
+        "indent": {
+          "fold_closed": "\uf460 ",
+          "fold_open": "\uf47c ",
+          "last": "\u2514\u2574",
+          "middle": "\u251c\u2574",
+          "top": "\u2502 ",
+          "ws": "  "
+        },
+        "kinds": {
+          "Array": "\uea8a ",
+          "Boolean": "\udb82\ude19 ",
+          "Class": "\ueb5b ",
+          "Constant": "\udb80\udfff ",
+          "Constructor": "\uf423 ",
+          "Enum": "\uf15d ",
+          "EnumMember": "\uf15d ",
+          "Event": "\uea86 ",
+          "Field": "\uf02b ",
+          "File": "\uea7b ",
+          "Function": "\udb80\ude95 ",
+          "Interface": "\uf0e8 ",
+          "Key": "\uea93 ",
+          "Method": "\udb80\ude95 ",
+          "Module": "\uf487 ",
+          "Namespace": "\udb82\uddae ",
+          "Null": "\ue299 ",
+          "Number": "\udb80\udfa0 ",
+          "Object": "\uea8b ",
+          "Operator": "\ueb64 ",
+          "Package": "\uf487 ",
+          "Property": "\uf02b ",
+          "String": "\ueab1 ",
+          "Struct": "\udb80\uddbc ",
+          "TypeParameter": "\uea92 ",
+          "Variable": "\udb80\udc2b "
+        }
+      },
+      "indent_guides": true,
+      "keys": {
+        "<2-leftmouse>": "jump",
+        "<c-s>": "jump_split",
+        "<c-v>": "jump_vsplit",
+        "<cr>": "jump",
+        "<esc>": "cancel",
+        "?": "help",
+        "P": "toggle_preview",
+        "R": "toggle_refresh",
+        "[[": "prev",
+        "]]": "next",
+        "d": {
+          "action": "delete",
+          "mode": "v"
+        },
+        "dd": "delete",
+        "gb": {
+          "action": "<function>",
+          "desc": "Toggle Current Buffer Filter"
+        },
+        "i": "inspect",
+        "o": "jump_close",
+        "p": "preview",
+        "q": "close",
+        "r": "refresh",
+        "s": {
+          "action": "<function>",
+          "desc": "Toggle Severity Filter"
+        },
+        "zA": "fold_toggle_recursive",
+        "zC": "fold_close_recursive",
+        "zM": "fold_close_all",
+        "zN": "fold_enable",
+        "zO": "fold_open_recursive",
+        "zR": "fold_open_all",
+        "zX": "fold_update_all",
+        "za": "fold_toggle",
+        "zc": "fold_close",
+        "zi": "fold_toggle_enable",
+        "zm": "fold_more",
+        "zn": "fold_disable",
+        "zo": "fold_open",
+        "zr": "fold_reduce",
+        "zx": "fold_update",
+        "{": "prev",
+        "}": "next"
+      },
+      "max_items": 200,
+      "modes": {
+        "lsp_base": {
+          "params": {
+            "include_current": false
+          }
+        },
+        "lsp_references": {
+          "params": {
+            "include_declaration": true
+          }
+        },
+        "symbols": {
+          "desc": "document symbols",
+          "filter": {
+            "any": {
+              "ft": [
+                "help",
+                "markdown"
+              ],
+              "kind": [
+                "Class",
+                "Constructor",
+                "Enum",
+                "Field",
+                "Function",
+                "Interface",
+                "Method",
+                "Module",
+                "Namespace",
+                "Package",
+                "Property",
+                "Struct",
+                "Trait"
+              ]
+            },
+            "not": {
+              "ft": "lua",
+              "kind": "Package"
+            }
+          },
+          "focus": false,
+          "mode": "lsp_document_symbols",
+          "win": {
+            "position": "right"
+          }
+        }
+      },
+      "multiline": true,
+      "open_no_results": false,
+      "pinned": false,
+      "preview": {
+        "scratch": true,
+        "type": "main"
+      },
+      "restore": true,
+      "throttle": {
+        "follow": 100,
+        "preview": {
+          "debounce": true,
+          "ms": 100
+        },
+        "refresh": 20,
+        "render": 10,
+        "update": 10
+      },
+      "warn_no_results": true,
+      "win": []
+    }
+  },
+  "errors": [],
+  "maps": [
+    {
+      "context": "global",
+      "lhs": "jk",
+      "line": 5,
+      "mode": "i",
+      "opts": {
+        "desc": "Exit insert mode with jk"
+      },
+      "rhs": "<ESC>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>nh",
+      "line": 7,
+      "mode": "n",
+      "opts": {
+        "desc": "Clear search highlights"
+      },
+      "rhs": ":nohl<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>+",
+      "line": 10,
+      "mode": "n",
+      "opts": {
+        "desc": "Increment number"
+      },
+      "rhs": "<C-a>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>-",
+      "line": 11,
+      "mode": "n",
+      "opts": {
+        "desc": "Decrement number"
+      },
+      "rhs": "<C-x>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>sv",
+      "line": 14,
+      "mode": "n",
+      "opts": {
+        "desc": "Split window vertically"
+      },
+      "rhs": "<C-w>v",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>sh",
+      "line": 15,
+      "mode": "n",
+      "opts": {
+        "desc": "Split window horizontally"
+      },
+      "rhs": "<C-w>s",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>se",
+      "line": 16,
+      "mode": "n",
+      "opts": {
+        "desc": "Make splits equal size"
+      },
+      "rhs": "<C-w>=",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>sx",
+      "line": 17,
+      "mode": "n",
+      "opts": {
+        "desc": "Close current split"
+      },
+      "rhs": "<cmd>close<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>to",
+      "line": 19,
+      "mode": "n",
+      "opts": {
+        "desc": "Open new tab"
+      },
+      "rhs": "<cmd>tabnew<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>tx",
+      "line": 20,
+      "mode": "n",
+      "opts": {
+        "desc": "Close current tab"
+      },
+      "rhs": "<cmd>tabclose<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>tn",
+      "line": 21,
+      "mode": "n",
+      "opts": {
+        "desc": "Go to next tab"
+      },
+      "rhs": "<cmd>tabn<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>tp",
+      "line": 22,
+      "mode": "n",
+      "opts": {
+        "desc": "Go to previous tab"
+      },
+      "rhs": "<cmd>tabp<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>tf",
+      "line": 23,
+      "mode": "n",
+      "opts": {
+        "desc": "Open current buffer in new tab"
+      },
+      "rhs": "<cmd>tabnew %<CR>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<Esc><Esc>",
+      "line": 26,
+      "mode": "t",
+      "opts": {
+        "desc": "Exit terminal mode"
+      },
+      "rhs": "<C-\\><C-n>",
+      "source": "lua/randall/core/keymaps.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>da",
+      "mode": "n",
+      "opts": {
+        "desc": "[D]oing: [A]dd"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/adhd.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>dn",
+      "mode": "n",
+      "opts": {
+        "desc": "[D]oing: Do[n]e"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/adhd.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>de",
+      "mode": "n",
+      "opts": {
+        "desc": "[D]oing: [E]dit"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/adhd.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>dt",
+      "mode": "n",
+      "opts": {
+        "desc": "[D]oing: [T]oggle"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/adhd.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>wr",
+      "line": 13,
+      "mode": "n",
+      "opts": {
+        "desc": "Restore session for cwd"
+      },
+      "rhs": "<cmd>SessionRestore<CR>",
+      "source": "lua/randall/plugins/auto-session.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>ws",
+      "line": 14,
+      "mode": "n",
+      "opts": {
+        "desc": "Save session for auto session root dir"
+      },
+      "rhs": "<cmd>SessionSave<CR>",
+      "source": "lua/randall/plugins/auto-session.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>mp",
+      "line": 48,
+      "mode": [
+        "n",
+        "v"
+      ],
+      "opts": {
+        "desc": "Format file or range (in visual mode)"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/formatting.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "]h",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Next Hunk"
+      },
+      "rhs": "gitsigns.next_hunk",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "[h",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Prev Hunk"
+      },
+      "rhs": "gitsigns.prev_hunk",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hs",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Stage hunk"
+      },
+      "rhs": "gitsigns.stage_hunk",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hr",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Reset hunk"
+      },
+      "rhs": "gitsigns.reset_hunk",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hs",
+      "line": 9,
+      "mode": "v",
+      "opts": {
+        "buffer": 1,
+        "desc": "Stage hunk"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hr",
+      "line": 9,
+      "mode": "v",
+      "opts": {
+        "buffer": 1,
+        "desc": "Reset hunk"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hS",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Stage buffer"
+      },
+      "rhs": "gitsigns.stage_buffer",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hR",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Reset buffer"
+      },
+      "rhs": "gitsigns.reset_buffer",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hu",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Undo stage hunk"
+      },
+      "rhs": "gitsigns.undo_stage_hunk",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hp",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Preview hunk"
+      },
+      "rhs": "gitsigns.preview_hunk",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hb",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Blame line"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hB",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Toggle line blame"
+      },
+      "rhs": "gitsigns.toggle_current_line_blame",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hd",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Diff this"
+      },
+      "rhs": "gitsigns.diffthis",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "<leader>hD",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Diff this ~"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "Git-attached buffer",
+      "lhs": "ih",
+      "line": 9,
+      "mode": [
+        "o",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "Gitsigns select hunk"
+      },
+      "rhs": ":<C-U>Gitsigns select_hunk<CR>",
+      "source": "lua/randall/plugins/gitsigns.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>lg",
+      "mode": "n",
+      "opts": {
+        "desc": "Open lazy git"
+      },
+      "rhs": "<cmd>LazyGit<cr>",
+      "source": "lua/randall/plugins/lazygit.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>l",
+      "line": 27,
+      "mode": "n",
+      "opts": {
+        "desc": "Trigger linting for current file"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/linting.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>ee",
+      "line": 48,
+      "mode": "n",
+      "opts": {
+        "desc": "Toggle file explorer"
+      },
+      "rhs": "<cmd>NvimTreeToggle<CR>",
+      "source": "lua/randall/plugins/nvim-tree.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>ef",
+      "line": 49,
+      "mode": "n",
+      "opts": {
+        "desc": "Toggle file explorer on current file"
+      },
+      "rhs": "<cmd>NvimTreeFindFileToggle<CR>",
+      "source": "lua/randall/plugins/nvim-tree.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>ec",
+      "line": 50,
+      "mode": "n",
+      "opts": {
+        "desc": "Collapse file explorer"
+      },
+      "rhs": "<cmd>NvimTreeCollapse<CR>",
+      "source": "lua/randall/plugins/nvim-tree.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>er",
+      "line": 51,
+      "mode": "n",
+      "opts": {
+        "desc": "Refresh file explorer"
+      },
+      "rhs": "<cmd>NvimTreeRefresh<CR>",
+      "source": "lua/randall/plugins/nvim-tree.lua"
+    },
+    {
+      "context": "global",
+      "lhs": ";",
+      "line": 107,
+      "mode": [
+        "n",
+        "x",
+        "o"
+      ],
+      "opts": [],
+      "rhs": "nvim-treesitter.textobjects.repeatable_move.repeat_last_move",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "context": "global",
+      "lhs": ",",
+      "line": 108,
+      "mode": [
+        "n",
+        "x",
+        "o"
+      ],
+      "opts": [],
+      "rhs": "nvim-treesitter.textobjects.repeatable_move.repeat_last_move_opposite",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "f",
+      "line": 111,
+      "mode": [
+        "n",
+        "x",
+        "o"
+      ],
+      "opts": [],
+      "rhs": "nvim-treesitter.textobjects.repeatable_move.builtin_f",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "F",
+      "line": 112,
+      "mode": [
+        "n",
+        "x",
+        "o"
+      ],
+      "opts": [],
+      "rhs": "nvim-treesitter.textobjects.repeatable_move.builtin_F",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "t",
+      "line": 113,
+      "mode": [
+        "n",
+        "x",
+        "o"
+      ],
+      "opts": [],
+      "rhs": "nvim-treesitter.textobjects.repeatable_move.builtin_t",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "T",
+      "line": 114,
+      "mode": [
+        "n",
+        "x",
+        "o"
+      ],
+      "opts": [],
+      "rhs": "nvim-treesitter.textobjects.repeatable_move.builtin_T",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "s",
+      "line": 12,
+      "mode": "n",
+      "opts": {
+        "desc": "Substitute with motion"
+      },
+      "rhs": "substitute.operator",
+      "source": "lua/randall/plugins/substitute.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "ss",
+      "line": 13,
+      "mode": "n",
+      "opts": {
+        "desc": "Substitute line"
+      },
+      "rhs": "substitute.line",
+      "source": "lua/randall/plugins/substitute.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "S",
+      "line": 14,
+      "mode": "n",
+      "opts": {
+        "desc": "Substitute to end of line"
+      },
+      "rhs": "substitute.eol",
+      "source": "lua/randall/plugins/substitute.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "s",
+      "line": 15,
+      "mode": "x",
+      "opts": {
+        "desc": "Substitute in visual mode"
+      },
+      "rhs": "substitute.visual",
+      "source": "lua/randall/plugins/substitute.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>ff",
+      "line": 33,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find files in cwd"
+      },
+      "rhs": "<cmd>Telescope find_files<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>fr",
+      "line": 34,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find recent files"
+      },
+      "rhs": "<cmd>Telescope oldfiles<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>fs",
+      "line": 35,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find string in cwd"
+      },
+      "rhs": "<cmd>Telescope live_grep<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>fc",
+      "line": 36,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find string under cursor in cwd"
+      },
+      "rhs": "<cmd>Telescope grep_string<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>fh",
+      "line": 42,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find across help tags"
+      },
+      "rhs": "<cmd>Telescope help_tags<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>ft",
+      "line": 43,
+      "mode": "n",
+      "opts": {
+        "desc": "Find todos"
+      },
+      "rhs": "<cmd>TodoTelescope<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>fb",
+      "line": 44,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find in buffer names"
+      },
+      "rhs": "<cmd>Telescope buffers<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>fn",
+      "line": 45,
+      "mode": "n",
+      "opts": {
+        "desc": "Fuzzy find in buffer names"
+      },
+      "rhs": "<cmd>Telescope nerdy<cr>",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "]t",
+      "line": 11,
+      "mode": "n",
+      "opts": {
+        "desc": "Next todo comment"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/todo-comments.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "[t",
+      "line": 15,
+      "mode": "n",
+      "opts": {
+        "desc": "Previous todo comment"
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/plugins/todo-comments.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>xx",
+      "mode": "n",
+      "opts": {
+        "desc": "Diagnostics (Trouble)"
+      },
+      "rhs": "<cmd>Trouble diagnostics toggle<cr>",
+      "source": "lua/randall/plugins/trouble.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>xX",
+      "mode": "n",
+      "opts": {
+        "desc": "Buffer Diagnostics (Trouble)"
+      },
+      "rhs": "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+      "source": "lua/randall/plugins/trouble.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>cs",
+      "mode": "n",
+      "opts": {
+        "desc": "Symbols (Trouble)"
+      },
+      "rhs": "<cmd>Trouble symbols toggle focus=false<cr>",
+      "source": "lua/randall/plugins/trouble.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>cl",
+      "mode": "n",
+      "opts": {
+        "desc": "LSP Definitions / references / ... (Trouble)"
+      },
+      "rhs": "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+      "source": "lua/randall/plugins/trouble.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>xL",
+      "mode": "n",
+      "opts": {
+        "desc": "Location List (Trouble)"
+      },
+      "rhs": "<cmd>Trouble loclist toggle<cr>",
+      "source": "lua/randall/plugins/trouble.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>xQ",
+      "mode": "n",
+      "opts": {
+        "desc": "Quickfix List (Trouble)"
+      },
+      "rhs": "<cmd>Trouble qflist toggle<cr>",
+      "source": "lua/randall/plugins/trouble.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>gd",
+      "line": 6,
+      "mode": "n",
+      "opts": {
+        "desc": "Git diff vertical split"
+      },
+      "rhs": "<cmd>Gvdiff!<CR><C-w><UP>",
+      "source": "lua/randall/plugins/vim-fugitive.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "gdh",
+      "line": 7,
+      "mode": "n",
+      "opts": {
+        "desc": "Git merge accept head this chunk"
+      },
+      "rhs": "<cmd>diffget //2<CR>]c<CR>",
+      "source": "lua/randall/plugins/vim-fugitive.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "gdl",
+      "line": 8,
+      "mode": "n",
+      "opts": {
+        "desc": "Git merge accept leaf this chunk"
+      },
+      "rhs": "<cmd>diffget //3<CR>]c<CR>",
+      "source": "lua/randall/plugins/vim-fugitive.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>gr",
+      "line": 9,
+      "mode": "n",
+      "opts": {
+        "desc": "Git continue rebasing"
+      },
+      "rhs": "<cmd>Git rebase --continue<CR>",
+      "source": "lua/randall/plugins/vim-fugitive.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>gw",
+      "line": 10,
+      "mode": "n",
+      "opts": {
+        "desc": "Git write"
+      },
+      "rhs": "<cmd>Gw!<CR>",
+      "source": "lua/randall/plugins/vim-fugitive.lua"
+    },
+    {
+      "context": "global",
+      "lhs": "<leader>gs",
+      "line": 11,
+      "mode": "n",
+      "opts": {
+        "desc": "Git status"
+      },
+      "rhs": "<cmd>G<CR>:10wincmd_<CR>",
+      "source": "lua/randall/plugins/vim-fugitive.lua"
+    },
+    {
+      "context": "lazy key trigger",
+      "lhs": "<leader>sm",
+      "mode": "n",
+      "opts": {
+        "desc": "Maximize/minimize a split"
+      },
+      "rhs": "<cmd>MaximizerToggle<CR>",
+      "source": "lua/randall/plugins/vim-maximizer.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "gR",
+      "line": 11,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show LSP references",
+        "silent": true
+      },
+      "rhs": "<cmd>Telescope lsp_references<CR>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "gD",
+      "line": 14,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Go to declaration",
+        "silent": true
+      },
+      "rhs": "vim.lsp.buf.declaration",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "gd",
+      "line": 17,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show LSP definition",
+        "silent": true
+      },
+      "rhs": "vim.lsp.buf.definition",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "gi",
+      "line": 20,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show LSP implementations",
+        "silent": true
+      },
+      "rhs": "<cmd>Telescope lsp_implementations<CR>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "gt",
+      "line": 23,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show LSP type definitions",
+        "silent": true
+      },
+      "rhs": "<cmd>Telescope lsp_type_definitions<CR>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "<leader>ca",
+      "line": 26,
+      "mode": [
+        "n",
+        "v"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "See available code actions",
+        "silent": true
+      },
+      "rhs": "vim.lsp.buf.code_action",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "<leader>rn",
+      "line": 29,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Smart rename",
+        "silent": true
+      },
+      "rhs": "vim.lsp.buf.rename",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "<leader>D",
+      "line": 32,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show buffer diagnostics",
+        "silent": true
+      },
+      "rhs": "<cmd>Telescope diagnostics bufnr=0<CR>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "<leader>d",
+      "line": 35,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show line diagnostics",
+        "silent": true
+      },
+      "rhs": "vim.diagnostic.open_float",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "[d",
+      "line": 38,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Go to previous diagnostic",
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "]d",
+      "line": 43,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Go to next diagnostic",
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "K",
+      "line": 48,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Show documentation for what is under cursor",
+        "silent": true
+      },
+      "rhs": "vim.lsp.buf.hover",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "LSP-attached buffer",
+      "lhs": "<leader>rs",
+      "line": 51,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "Restart LSP",
+        "silent": true
+      },
+      "rhs": ":LspRestart<CR>",
+      "source": "lua/randall/lsp.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-]>",
+      "line": 60,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: CD",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.change_root_to_node",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-e>",
+      "line": 61,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open: In Place",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.replace_tree_buffer",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-k>",
+      "line": 62,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Info",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.show_info_popup",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-r>",
+      "line": 63,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Rename: Omit Filename",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.rename_sub",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-t>",
+      "line": 64,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open: New Tab",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.tab",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-v>",
+      "line": 65,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open: Vertical Split",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.vertical",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-x>",
+      "line": 66,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open: Horizontal Split",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.horizontal",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<BS>",
+      "line": 67,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Close Directory",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.parent_close",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<CR>",
+      "line": 68,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.edit",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Del>",
+      "line": 69,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Delete",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.remove",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Tab>",
+      "line": 70,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open Preview",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.preview",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": ">",
+      "line": 71,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Next Sibling",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.sibling.next",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<",
+      "line": 72,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Previous Sibling",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.sibling.prev",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": ".",
+      "line": 73,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Run Command",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.run.cmd",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "-",
+      "line": 74,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Up",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.change_root_to_parent",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "a",
+      "line": 75,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Create File Or Directory",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.create",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "bd",
+      "line": 76,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Delete Bookmarked",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.marks.bulk.delete",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "bt",
+      "line": 77,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Trash Bookmarked",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.marks.bulk.trash",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "bmv",
+      "line": 78,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Move Bookmarked",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.marks.bulk.move",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "B",
+      "line": 79,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Filter: No Buffer",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.no_buffer.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "c",
+      "line": 80,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Copy",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.copy.node",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "C",
+      "line": 81,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Filter: Git Clean",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.git.clean.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "[c",
+      "line": 82,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Prev Git",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.git.prev",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "]c",
+      "line": 83,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Next Git",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.git.next",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "d",
+      "line": 84,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Delete",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.remove",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "D",
+      "line": 85,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Trash",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.trash",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "E",
+      "line": 86,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Expand All",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.expand_all",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "e",
+      "line": 87,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Rename: Basename",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.rename_basename",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "]e",
+      "line": 88,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Next Diagnostic",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.diagnostics.next",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "[e",
+      "line": 89,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Prev Diagnostic",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.diagnostics.prev",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "F",
+      "line": 90,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Live Filter: Clear",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.live.clear",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "f",
+      "line": 91,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Live Filter: Start",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.live.start",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "g?",
+      "line": 92,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Help",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.toggle_help",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "gy",
+      "line": 93,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Copy Absolute Path",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.copy.absolute_path",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "ge",
+      "line": 94,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Copy Basename",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.copy.basename",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "H",
+      "line": 95,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Filter: Dotfiles",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.dotfiles.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "I",
+      "line": 96,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Filter: Git Ignored",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.git.ignored.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "J",
+      "line": 97,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Last Sibling",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.sibling.last",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "K",
+      "line": 98,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: First Sibling",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.sibling.first",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "L",
+      "line": 99,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Group Empty",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.toggle_group_empty",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "M",
+      "line": 100,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Filter: No Bookmark",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.no_bookmark.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "m",
+      "line": 101,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Bookmark",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.marks.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "o",
+      "line": 102,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.edit",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "O",
+      "line": 103,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open: No Window Picker",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.no_window_picker",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "p",
+      "line": 104,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Paste",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.paste",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "gp",
+      "line": 105,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Move",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.move",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "P",
+      "line": 106,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Parent Directory",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.navigate.parent",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "q",
+      "line": 107,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Close",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.close",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "r",
+      "line": 108,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Rename",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.rename",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "R",
+      "line": 109,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Refresh",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.reload",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "s",
+      "line": 110,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Run System",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.run.system",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "S",
+      "line": 111,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Search",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.search_node",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "u",
+      "line": 112,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Rename: Full Path",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.rename_full",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "U",
+      "line": 113,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Toggle Filter: Custom",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.filter.custom.toggle",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "W",
+      "line": 114,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Collapse All",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.collapse_all",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "x",
+      "line": 115,
+      "mode": [
+        "n",
+        "x"
+      ],
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Cut",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.cut",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "y",
+      "line": 116,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Copy Name",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.copy.filename",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "Y",
+      "line": 117,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Copy Relative Path",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.fs.copy.relative_path",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<2-LeftMouse>",
+      "line": 118,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: Open",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.node.open.edit",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<2-RightMouse>",
+      "line": 119,
+      "mode": "n",
+      "opts": {
+        "buffer": 1,
+        "desc": "nvim-tree: CD",
+        "noremap": true,
+        "nowait": true,
+        "silent": true
+      },
+      "rhs": "nvim-tree.api.tree.change_root_to_node",
+      "source": "nvim-tree.lua/lua/nvim-tree/keymap.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-g>s",
+      "line": 30,
+      "mode": "i",
+      "opts": {
+        "desc": "Add a surrounding pair around the cursor (insert mode)"
+      },
+      "rhs": "<Plug>(nvim-surround-insert)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<C-g>S",
+      "line": 33,
+      "mode": "i",
+      "opts": {
+        "desc": "Add a surrounding pair around the cursor, on new lines (insert mode)"
+      },
+      "rhs": "<Plug>(nvim-surround-insert-line)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "ys",
+      "line": 38,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around a motion (normal mode)"
+      },
+      "rhs": "<Plug>(nvim-surround-normal)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "yss",
+      "line": 41,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around the current line (normal mode)"
+      },
+      "rhs": "<Plug>(nvim-surround-normal-cur)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "yS",
+      "line": 44,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around a motion, on new lines (normal mode)"
+      },
+      "rhs": "<Plug>(nvim-surround-normal-line)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "ySS",
+      "line": 47,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around the current line, on new lines (normal mode)"
+      },
+      "rhs": "<Plug>(nvim-surround-normal-cur-line)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "ds",
+      "line": 50,
+      "mode": "n",
+      "opts": {
+        "desc": "Delete a surrounding pair"
+      },
+      "rhs": "<Plug>(nvim-surround-delete)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "cs",
+      "line": 53,
+      "mode": "n",
+      "opts": {
+        "desc": "Change a surrounding pair"
+      },
+      "rhs": "<Plug>(nvim-surround-change)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "cS",
+      "line": 56,
+      "mode": "n",
+      "opts": {
+        "desc": "Change a surrounding pair, putting replacements on new lines"
+      },
+      "rhs": "<Plug>(nvim-surround-change-line)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "S",
+      "line": 61,
+      "mode": "x",
+      "opts": {
+        "desc": "Add a surrounding pair around a visual selection"
+      },
+      "rhs": "<Plug>(nvim-surround-visual)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "gS",
+      "line": 64,
+      "mode": "x",
+      "opts": {
+        "desc": "Add a surrounding pair around a visual selection, on new lines"
+      },
+      "rhs": "<Plug>(nvim-surround-visual-line)",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-insert)",
+      "line": 73,
+      "mode": "i",
+      "opts": {
+        "desc": "Add a surrounding pair around the cursor (insert mode)",
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-insert-line)",
+      "line": 79,
+      "mode": "i",
+      "opts": {
+        "desc": "Add a surrounding pair around the cursor, on new lines (insert mode)",
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-normal)",
+      "line": 85,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around a motion (normal mode)",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-normal-cur)",
+      "line": 92,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around the current line (normal mode)",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-normal-line)",
+      "line": 99,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around a motion, on new lines (normal mode)",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-normal-cur-line)",
+      "line": 106,
+      "mode": "n",
+      "opts": {
+        "desc": "Add a surrounding pair around the current line, on new lines (normal mode)",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-visual)",
+      "line": 113,
+      "mode": "x",
+      "opts": {
+        "desc": "Add a surrounding pair around a visual selection",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-visual-line)",
+      "line": 126,
+      "mode": "x",
+      "opts": {
+        "desc": "Add a surrounding pair around a visual selection, on new lines",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-delete)",
+      "line": 138,
+      "mode": "n",
+      "opts": {
+        "desc": "Delete a surrounding pair",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "nvim-surround.delete_surround",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-change)",
+      "line": 143,
+      "mode": "n",
+      "opts": {
+        "desc": "Change a surrounding pair",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    },
+    {
+      "context": "plugin default (local context)",
+      "lhs": "<Plug>(nvim-surround-change-line)",
+      "line": 150,
+      "mode": "n",
+      "opts": {
+        "desc": "Change a surrounding pair, putting replacements on new lines",
+        "expr": true,
+        "silent": true
+      },
+      "rhs": "<function>",
+      "source": "nvim-surround/plugin/nvim-surround.lua"
+    }
+  ],
+  "setups": [
+    {
+      "args": [
+        "<alpha.themes.dashboard.opts>"
+      ],
+      "module": "alpha.setup",
+      "source": "lua/randall/plugins/alpha.lua"
+    },
+    {
+      "args": [
+        {
+          "auto_restore_enabled": false,
+          "auto_session_suppress_dirs": [
+            "~/",
+            "~/Dev/",
+            "~/Downloads",
+            "~/Documents",
+            "~/Desktop"
+          ]
+        }
+      ],
+      "module": "auto-session.setup",
+      "source": "lua/randall/plugins/auto-session.lua"
+    },
+    {
+      "args": [
+        {
+          "check_ts": true,
+          "ts_config": {
+            "java": false,
+            "javascript": [
+              "template_string"
+            ],
+            "lua": [
+              "string"
+            ]
+          }
+        }
+      ],
+      "module": "nvim-autopairs.setup",
+      "source": "lua/randall/plugins/autopairs.lua"
+    },
+    {
+      "args": [
+        {
+          "customTelescope": "true",
+          "hideInactiveStatusline": "true",
+          "lualine": {
+            "transparent": false
+          },
+          "style": "dark",
+          "transparent": false
+        }
+      ],
+      "module": "onedark.setup",
+      "source": "lua/randall/plugins/colorscheme.lua"
+    },
+    {
+      "args": [
+        {
+          "pre_hook": "<ts_context_commentstring.integrations.comment_nvim.create_pre_hook()>"
+        }
+      ],
+      "module": "Comment.setup",
+      "source": "lua/randall/plugins/comment.lua"
+    },
+    {
+      "args": [
+        {
+          "format_on_save": {
+            "async": false,
+            "filter": "<function>",
+            "lsp_fallback": true,
+            "timeout_ms": 1000
+          },
+          "formatters_by_ft": {
+            "bash": [
+              "shfmt"
+            ],
+            "css": [
+              "prettier"
+            ],
+            "graphql": [
+              "prettier"
+            ],
+            "html": [
+              "prettier"
+            ],
+            "javascript": [
+              "prettier"
+            ],
+            "javascriptreact": [
+              "prettier"
+            ],
+            "json": [
+              "prettier"
+            ],
+            "liquid": [
+              "prettier"
+            ],
+            "lua": [
+              "stylua"
+            ],
+            "markdown": [
+              "prettier"
+            ],
+            "python": [
+              "isort",
+              "black"
+            ],
+            "svelte": [
+              "prettier"
+            ],
+            "typescript": [
+              "prettier"
+            ],
+            "typescriptreact": [
+              "prettier"
+            ],
+            "yaml": [
+              "prettier"
+            ]
+          }
+        }
+      ],
+      "module": "conform.setup",
+      "source": "lua/randall/plugins/formatting.lua"
+    },
+    {
+      "args": [
+        {
+          "options": {
+            "theme": "onedark"
+          },
+          "sections": {
+            "lualine_x": [
+              {
+                "1": "<lazy.status.updates>",
+                "color": {
+                  "fg": "#ff9e64"
+                },
+                "cond": "<lazy.status.has_updates>"
+              },
+              [
+                "encoding"
+              ],
+              [
+                "fileformat"
+              ],
+              [
+                "filetype"
+              ]
+            ]
+          }
+        }
+      ],
+      "module": "lualine.setup",
+      "source": "lua/randall/plugins/lualine.lua"
+    },
+    {
+      "args": [
+        {
+          "<C-Space>": "<cmp.mapping.complete()>",
+          "<C-b>": "<cmp.mapping.scroll_docs()>",
+          "<C-e>": "<cmp.mapping.abort()>",
+          "<C-f>": "<cmp.mapping.scroll_docs()>",
+          "<C-j>": "<cmp.mapping.select_next_item()>",
+          "<C-k>": "<cmp.mapping.select_prev_item()>",
+          "<CR>": "<cmp.mapping.confirm()>"
+        }
+      ],
+      "module": "cmp.mapping.preset.insert",
+      "source": "lua/randall/plugins/nvim-cmp.lua"
+    },
+    {
+      "args": [
+        {
+          "completion": {
+            "completeopt": "menu,menuone,preview,noselect"
+          },
+          "formatting": {
+            "format": "<lspkind.cmp_format()>"
+          },
+          "mapping": "<cmp.mapping.preset.insert()>",
+          "snippet": {
+            "expand": "<function>"
+          },
+          "sources": "<cmp.config.sources()>"
+        }
+      ],
+      "module": "cmp.setup",
+      "source": "lua/randall/plugins/nvim-cmp.lua"
+    },
+    {
+      "args": [
+        {
+          "actions": {
+            "open_file": {
+              "window_picker": {
+                "enable": false
+              }
+            }
+          },
+          "filters": {
+            "custom": [
+              ".DS_Store"
+            ]
+          },
+          "git": {
+            "ignore": false
+          },
+          "renderer": {
+            "icons": {
+              "glyphs": {
+                "folder": {
+                  "arrow_closed": "\uea9c",
+                  "arrow_open": "\uea9a"
+                }
+              }
+            },
+            "indent_markers": {
+              "enable": true
+            }
+          },
+          "view": {
+            "number": false,
+            "relativenumber": false,
+            "width": 35
+          }
+        }
+      ],
+      "module": "nvim-tree.setup",
+      "source": "lua/randall/plugins/nvim-tree.lua"
+    },
+    {
+      "args": [
+        {
+          "textobjects": {
+            "move": {
+              "enable": true,
+              "goto_next_end": {
+                "]C": {
+                  "desc": "Next class end",
+                  "query": "@class.outer"
+                },
+                "]F": {
+                  "desc": "Next function call end",
+                  "query": "@call.outer"
+                },
+                "]I": {
+                  "desc": "Next conditional end",
+                  "query": "@conditional.outer"
+                },
+                "]L": {
+                  "desc": "Next loop end",
+                  "query": "@loop.outer"
+                },
+                "]M": {
+                  "desc": "Next method/function def end",
+                  "query": "@function.outer"
+                }
+              },
+              "goto_next_start": {
+                "]c": {
+                  "desc": "Next class start",
+                  "query": "@class.outer"
+                },
+                "]f": {
+                  "desc": "Next function call start",
+                  "query": "@call.outer"
+                },
+                "]i": {
+                  "desc": "Next conditional start",
+                  "query": "@conditional.outer"
+                },
+                "]l": {
+                  "desc": "Next loop start",
+                  "query": "@loop.outer"
+                },
+                "]m": {
+                  "desc": "Next method/function def start",
+                  "query": "@function.outer"
+                },
+                "]s": {
+                  "desc": "Next scope",
+                  "query": "@scope",
+                  "query_group": "locals"
+                },
+                "]z": {
+                  "desc": "Next fold",
+                  "query": "@fold",
+                  "query_group": "folds"
+                }
+              },
+              "goto_previous_end": {
+                "[C": {
+                  "desc": "Prev class end",
+                  "query": "@class.outer"
+                },
+                "[F": {
+                  "desc": "Prev function call end",
+                  "query": "@call.outer"
+                },
+                "[I": {
+                  "desc": "Prev conditional end",
+                  "query": "@conditional.outer"
+                },
+                "[L": {
+                  "desc": "Prev loop end",
+                  "query": "@loop.outer"
+                },
+                "[M": {
+                  "desc": "Prev method/function def end",
+                  "query": "@function.outer"
+                }
+              },
+              "goto_previous_start": {
+                "[c": {
+                  "desc": "Prev class start",
+                  "query": "@class.outer"
+                },
+                "[f": {
+                  "desc": "Prev function call start",
+                  "query": "@call.outer"
+                },
+                "[i": {
+                  "desc": "Prev conditional start",
+                  "query": "@conditional.outer"
+                },
+                "[l": {
+                  "desc": "Prev loop start",
+                  "query": "@loop.outer"
+                },
+                "[m": {
+                  "desc": "Prev method/function def start",
+                  "query": "@function.outer"
+                }
+              },
+              "set_jumps": true
+            },
+            "select": {
+              "enable": true,
+              "keymaps": {
+                "a:": {
+                  "desc": "Select outer part of an object property",
+                  "query": "@property.outer"
+                },
+                "a=": {
+                  "desc": "Select outer part of an assignment",
+                  "query": "@assignment.outer"
+                },
+                "aa": {
+                  "desc": "Select outer part of a parameter/argument",
+                  "query": "@parameter.outer"
+                },
+                "ac": {
+                  "desc": "Select outer part of a class",
+                  "query": "@class.outer"
+                },
+                "af": {
+                  "desc": "Select outer part of a function call",
+                  "query": "@call.outer"
+                },
+                "ai": {
+                  "desc": "Select outer part of a conditional",
+                  "query": "@conditional.outer"
+                },
+                "al": {
+                  "desc": "Select outer part of a loop",
+                  "query": "@loop.outer"
+                },
+                "am": {
+                  "desc": "Select outer part of a method/function definition",
+                  "query": "@function.outer"
+                },
+                "i:": {
+                  "desc": "Select inner part of an object property",
+                  "query": "@property.inner"
+                },
+                "i=": {
+                  "desc": "Select inner part of an assignment",
+                  "query": "@assignment.inner"
+                },
+                "ia": {
+                  "desc": "Select inner part of a parameter/argument",
+                  "query": "@parameter.inner"
+                },
+                "ic": {
+                  "desc": "Select inner part of a class",
+                  "query": "@class.inner"
+                },
+                "if": {
+                  "desc": "Select inner part of a function call",
+                  "query": "@call.inner"
+                },
+                "ii": {
+                  "desc": "Select inner part of a conditional",
+                  "query": "@conditional.inner"
+                },
+                "il": {
+                  "desc": "Select inner part of a loop",
+                  "query": "@loop.inner"
+                },
+                "im": {
+                  "desc": "Select inner part of a method/function definition",
+                  "query": "@function.inner"
+                },
+                "l:": {
+                  "desc": "Select left part of an object property",
+                  "query": "@property.lhs"
+                },
+                "l=": {
+                  "desc": "Select left hand side of an assignment",
+                  "query": "@assignment.lhs"
+                },
+                "r:": {
+                  "desc": "Select right part of an object property",
+                  "query": "@property.rhs"
+                },
+                "r=": {
+                  "desc": "Select right hand side of an assignment",
+                  "query": "@assignment.rhs"
+                }
+              },
+              "lookahead": true
+            },
+            "swap": {
+              "enable": true,
+              "swap_next": {
+                "<leader>n:": "@property.outer",
+                "<leader>na": "@parameter.inner",
+                "<leader>nm": "@function.outer"
+              },
+              "swap_previous": {
+                "<leader>p:": "@property.outer",
+                "<leader>pa": "@parameter.inner",
+                "<leader>pm": "@function.outer"
+              }
+            }
+          }
+        }
+      ],
+      "module": "nvim-treesitter.config.setup",
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua"
+    },
+    {
+      "args": [],
+      "module": "substitute.setup",
+      "source": "lua/randall/plugins/substitute.lua"
+    },
+    {
+      "args": [
+        {
+          "defaults": {
+            "mappings": {
+              "i": {
+                "<C-j>": "<telescope.actions.move_selection_next>",
+                "<C-k>": "<telescope.actions.move_selection_previous>",
+                "<C-q>": "<telescope.actions.send_selected_to_qflist+action>"
+              }
+            },
+            "path_display": [
+              "smart"
+            ],
+            "preview_cutoff": 10,
+            "previewer": true
+          }
+        }
+      ],
+      "module": "telescope.setup",
+      "source": "lua/randall/plugins/telescope.lua"
+    },
+    {
+      "args": [],
+      "module": "todo-comments.setup",
+      "source": "lua/randall/plugins/todo-comments.lua"
+    },
+    {
+      "args": [
+        {
+          "ensure_installed": [
+            "json",
+            "javascript",
+            "typescript",
+            "tsx",
+            "yaml",
+            "html",
+            "css",
+            "prisma",
+            "markdown",
+            "markdown_inline",
+            "svelte",
+            "graphql",
+            "bash",
+            "lua",
+            "vim",
+            "dockerfile",
+            "gitignore",
+            "query",
+            "vimdoc",
+            "c"
+          ],
+          "highlight": {
+            "enable": true
+          },
+          "incremental_selection": {
+            "enable": true,
+            "keymaps": {
+              "init_selection": "<C-space>",
+              "node_decremental": "<bs>",
+              "node_incremental": "<C-space>",
+              "scope_incremental": false
+            }
+          },
+          "indent": {
+            "enable": true
+          }
+        }
+      ],
+      "module": "nvim-treesitter.configs.setup",
+      "source": "lua/randall/plugins/treesitter.lua"
+    }
+  ],
+  "specs": [
+    {
+      "source": "lua/randall/plugins/adhd.lua",
+      "spec": {
+        "1": "Hashino/doing.nvim",
+        "keys": [
+          {
+            "1": "<leader>da",
+            "2": "<function>",
+            "desc": "[D]oing: [A]dd"
+          },
+          {
+            "1": "<leader>dn",
+            "2": "<function>",
+            "desc": "[D]oing: Do[n]e"
+          },
+          {
+            "1": "<leader>de",
+            "2": "<function>",
+            "desc": "[D]oing: [E]dit"
+          },
+          {
+            "1": "<leader>dt",
+            "2": "<function>",
+            "desc": "[D]oing: [T]oggle"
+          }
+        ],
+        "lazy": false,
+        "opts": []
+      }
+    },
+    {
+      "source": "lua/randall/plugins/alpha.lua",
+      "spec": {
+        "1": "goolord/alpha-nvim",
+        "config": "<function>",
+        "event": "VimEnter"
+      }
+    },
+    {
+      "source": "lua/randall/plugins/auto-session.lua",
+      "spec": {
+        "1": "rmagatti/auto-session",
+        "config": "<function>"
+      }
+    },
+    {
+      "source": "lua/randall/plugins/autopairs.lua",
+      "spec": {
+        "1": "windwp/nvim-autopairs",
+        "config": "<function>",
+        "dependencies": [
+          "hrsh7th/nvim-cmp"
+        ],
+        "event": [
+          "InsertEnter"
+        ]
+      }
+    },
+    {
+      "parent": "windwp/nvim-autopairs",
+      "source": "lua/randall/plugins/autopairs.lua",
+      "spec": [
+        "hrsh7th/nvim-cmp"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/bufferline.lua",
+      "spec": {
+        "1": "akinsho/bufferline.nvim",
+        "dependencies": [
+          "nvim-tree/nvim-web-devicons"
+        ],
+        "opts": {
+          "options": {
+            "mode": "tabs",
+            "offsets": [
+              {
+                "filetype": "NvimTree"
+              }
+            ],
+            "separator_style": "slant"
+          }
+        }
+      }
+    },
+    {
+      "parent": "akinsho/bufferline.nvim",
+      "source": "lua/randall/plugins/bufferline.lua",
+      "spec": [
+        "nvim-tree/nvim-web-devicons"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/colorscheme.lua",
+      "spec": {
+        "1": "navarasu/onedark.nvim",
+        "config": "<function>",
+        "priority": 1000
+      }
+    },
+    {
+      "source": "lua/randall/plugins/comment.lua",
+      "spec": {
+        "1": "numToStr/Comment.nvim",
+        "config": "<function>",
+        "dependencies": [
+          "JoosepAlviste/nvim-ts-context-commentstring"
+        ],
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ]
+      }
+    },
+    {
+      "parent": "numToStr/Comment.nvim",
+      "source": "lua/randall/plugins/comment.lua",
+      "spec": [
+        "JoosepAlviste/nvim-ts-context-commentstring"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/dressing.lua",
+      "spec": {
+        "1": "stevearc/dressing.nvim",
+        "event": "VeryLazy"
+      }
+    },
+    {
+      "source": "lua/randall/plugins/formatting.lua",
+      "spec": {
+        "1": "stevearc/conform.nvim",
+        "config": "<function>",
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ]
+      }
+    },
+    {
+      "source": "lua/randall/plugins/gitsigns.lua",
+      "spec": {
+        "1": "lewis6991/gitsigns.nvim",
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ],
+        "opts": {
+          "on_attach": "<function>"
+        }
+      }
+    },
+    {
+      "source": "lua/randall/plugins/indent-blankline.lua",
+      "spec": {
+        "1": "lukas-reineke/indent-blankline.nvim",
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ],
+        "main": "ibl",
+        "opts": {
+          "indent": {
+            "char": "\u250a"
+          }
+        }
+      }
+    },
+    {
+      "source": "lua/randall/plugins/init.lua",
+      "spec": [
+        "nvim-lua/plenary.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/init.lua",
+      "spec": [
+        "christoomey/vim-tmux-navigator"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/lazygit.lua",
+      "spec": {
+        "1": "kdheepak/lazygit.nvim",
+        "cmd": [
+          "LazyGit",
+          "LazyGitConfig",
+          "LazyGitCurrentFile",
+          "LazyGitFilter",
+          "LazyGitFilterCurrentFile"
+        ],
+        "dependencies": [
+          "nvim-lua/plenary.nvim"
+        ],
+        "keys": [
+          {
+            "1": "<leader>lg",
+            "2": "<cmd>LazyGit<cr>",
+            "desc": "Open lazy git"
+          }
+        ]
+      }
+    },
+    {
+      "parent": "kdheepak/lazygit.nvim",
+      "source": "lua/randall/plugins/lazygit.lua",
+      "spec": [
+        "nvim-lua/plenary.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/linting.lua",
+      "spec": {
+        "1": "mfussenegger/nvim-lint",
+        "config": "<function>",
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ]
+      }
+    },
+    {
+      "source": "lua/randall/plugins/lsp/mason.lua",
+      "spec": {
+        "1": "williamboman/mason-lspconfig.nvim",
+        "dependencies": [
+          {
+            "1": "williamboman/mason.nvim",
+            "opts": {
+              "ui": {
+                "icons": {
+                  "package_installed": "\u2713",
+                  "package_pending": "\u279c",
+                  "package_uninstalled": "\u2717"
+                }
+              }
+            }
+          },
+          "neovim/nvim-lspconfig",
+          "mfussenegger/nvim-jdtls"
+        ],
+        "opts": {
+          "automatic_enable": {
+            "exclude": [
+              "jdtls"
+            ]
+          },
+          "ensure_installed": [
+            "lua_ls",
+            "sqls",
+            "sqlls",
+            "clangd",
+            "dockerls",
+            "ruff",
+            "gopls",
+            "golangci_lint_ls",
+            "yamlls",
+            "vimls",
+            "marksman",
+            "prosemd_lsp",
+            "remark_ls",
+            "bashls",
+            "ts_ls",
+            "helm_ls",
+            "ansiblels",
+            "arduino_language_server",
+            "djlsp",
+            "eslint",
+            "groovyls",
+            "jdtls",
+            "jinja_lsp",
+            "jqls",
+            "jsonls",
+            "oxlint",
+            "pyright",
+            "quick_lint_js",
+            "rpmspec",
+            "stylua",
+            "systemd_lsp",
+            "terraformls",
+            "tflint",
+            "vimls"
+          ],
+          "ui": {
+            "icons": {
+              "package_installed": "\u2713",
+              "package_pending": "\u279c",
+              "package_uninstalled": "\u2717"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "williamboman/mason-lspconfig.nvim",
+      "source": "lua/randall/plugins/lsp/mason.lua",
+      "spec": {
+        "1": "williamboman/mason.nvim",
+        "opts": {
+          "ui": {
+            "icons": {
+              "package_installed": "\u2713",
+              "package_pending": "\u279c",
+              "package_uninstalled": "\u2717"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "williamboman/mason-lspconfig.nvim",
+      "source": "lua/randall/plugins/lsp/mason.lua",
+      "spec": [
+        "neovim/nvim-lspconfig"
+      ]
+    },
+    {
+      "parent": "williamboman/mason-lspconfig.nvim",
+      "source": "lua/randall/plugins/lsp/mason.lua",
+      "spec": [
+        "mfussenegger/nvim-jdtls"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/lsp/mason.lua",
+      "spec": {
+        "1": "WhoIsSethDaniel/mason-tool-installer.nvim",
+        "dependencies": [
+          "williamboman/mason.nvim"
+        ],
+        "opts": {
+          "ensure_installed": [
+            "prettier",
+            "stylua",
+            "isort",
+            "black",
+            "shfmt",
+            "tflint",
+            "yamllint",
+            "flake8",
+            "ansible-lint",
+            "shellcheck",
+            "pylint"
+          ]
+        }
+      }
+    },
+    {
+      "parent": "WhoIsSethDaniel/mason-tool-installer.nvim",
+      "source": "lua/randall/plugins/lsp/mason.lua",
+      "spec": [
+        "williamboman/mason.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/lualine.lua",
+      "spec": {
+        "1": "nvim-lualine/lualine.nvim",
+        "config": "<function>",
+        "dependencies": [
+          "nvim-tree/nvim-web-devicons"
+        ]
+      }
+    },
+    {
+      "parent": "nvim-lualine/lualine.nvim",
+      "source": "lua/randall/plugins/lualine.lua",
+      "spec": [
+        "nvim-tree/nvim-web-devicons"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/nerdy-nvim.lua",
+      "spec": {
+        "1": "2kabhishek/nerdy.nvim",
+        "cmd": "Nerdy",
+        "dependencies": [
+          "stevearc/dressing.nvim",
+          "nvim-telescope/telescope.nvim"
+        ]
+      }
+    },
+    {
+      "parent": "2kabhishek/nerdy.nvim",
+      "source": "lua/randall/plugins/nerdy-nvim.lua",
+      "spec": [
+        "stevearc/dressing.nvim"
+      ]
+    },
+    {
+      "parent": "2kabhishek/nerdy.nvim",
+      "source": "lua/randall/plugins/nerdy-nvim.lua",
+      "spec": [
+        "nvim-telescope/telescope.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": {
+        "1": "hrsh7th/nvim-cmp",
+        "config": "<function>",
+        "dependencies": [
+          "hrsh7th/cmp-nvim-lsp",
+          "hrsh7th/cmp-buffer",
+          "hrsh7th/cmp-path",
+          {
+            "1": "L3MON4D3/LuaSnip",
+            "build": "make install_jsregexp",
+            "version": "v2.*"
+          },
+          "saadparwaiz1/cmp_luasnip",
+          "rafamadriz/friendly-snippets",
+          "onsails/lspkind.nvim"
+        ],
+        "event": "InsertEnter"
+      }
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": [
+        "hrsh7th/cmp-nvim-lsp"
+      ]
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": [
+        "hrsh7th/cmp-buffer"
+      ]
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": [
+        "hrsh7th/cmp-path"
+      ]
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": {
+        "1": "L3MON4D3/LuaSnip",
+        "build": "make install_jsregexp",
+        "version": "v2.*"
+      }
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": [
+        "saadparwaiz1/cmp_luasnip"
+      ]
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": [
+        "rafamadriz/friendly-snippets"
+      ]
+    },
+    {
+      "parent": "hrsh7th/nvim-cmp",
+      "source": "lua/randall/plugins/nvim-cmp.lua",
+      "spec": [
+        "onsails/lspkind.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/nvim-tree.lua",
+      "spec": {
+        "1": "nvim-tree/nvim-tree.lua",
+        "config": "<function>",
+        "dependencies": "nvim-tree/nvim-web-devicons"
+      }
+    },
+    {
+      "parent": "nvim-tree/nvim-tree.lua",
+      "source": "lua/randall/plugins/nvim-tree.lua",
+      "spec": [
+        "nvim-tree/nvim-web-devicons"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/nvim-treesitter-text-objects.lua",
+      "spec": {
+        "1": "nvim-treesitter/nvim-treesitter-textobjects",
+        "config": "<function>",
+        "lazy": true
+      }
+    },
+    {
+      "source": "lua/randall/plugins/nvim-ts-autotag.lua",
+      "spec": {
+        "1": "windwp/nvim-ts-autotag",
+        "opts": []
+      }
+    },
+    {
+      "source": "lua/randall/plugins/substitute.lua",
+      "spec": {
+        "1": "gbprod/substitute.nvim",
+        "config": "<function>",
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ]
+      }
+    },
+    {
+      "source": "lua/randall/plugins/surround.lua",
+      "spec": {
+        "1": "kylechui/nvim-surround",
+        "config": true,
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ],
+        "version": "*"
+      }
+    },
+    {
+      "source": "lua/randall/plugins/telescope.lua",
+      "spec": {
+        "1": "nvim-telescope/telescope.nvim",
+        "config": "<function>",
+        "dependencies": [
+          "nvim-lua/plenary.nvim",
+          {
+            "1": "nvim-telescope/telescope-fzf-native.nvim",
+            "build": "make"
+          },
+          "nvim-tree/nvim-web-devicons",
+          "folke/todo-comments.nvim"
+        ]
+      }
+    },
+    {
+      "parent": "nvim-telescope/telescope.nvim",
+      "source": "lua/randall/plugins/telescope.lua",
+      "spec": [
+        "nvim-lua/plenary.nvim"
+      ]
+    },
+    {
+      "parent": "nvim-telescope/telescope.nvim",
+      "source": "lua/randall/plugins/telescope.lua",
+      "spec": {
+        "1": "nvim-telescope/telescope-fzf-native.nvim",
+        "build": "make"
+      }
+    },
+    {
+      "parent": "nvim-telescope/telescope.nvim",
+      "source": "lua/randall/plugins/telescope.lua",
+      "spec": [
+        "nvim-tree/nvim-web-devicons"
+      ]
+    },
+    {
+      "parent": "nvim-telescope/telescope.nvim",
+      "source": "lua/randall/plugins/telescope.lua",
+      "spec": [
+        "folke/todo-comments.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/todo-comments.lua",
+      "spec": {
+        "1": "folke/todo-comments.nvim",
+        "config": "<function>",
+        "dependencies": [
+          "nvim-lua/plenary.nvim"
+        ],
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ]
+      }
+    },
+    {
+      "parent": "folke/todo-comments.nvim",
+      "source": "lua/randall/plugins/todo-comments.lua",
+      "spec": [
+        "nvim-lua/plenary.nvim"
+      ]
+    },
+    {
+      "source": "lua/randall/plugins/treesitter.lua",
+      "spec": {
+        "1": "nvim-treesitter/nvim-treesitter",
+        "build": ":TSUpdate",
+        "config": "<function>",
+        "event": [
+          "BufReadPre",
+          "BufNewFile"
+        ]
+      }
+    },
+    {
+      "source": "lua/randall/plugins/trouble.lua",
+      "spec": {
+        "1": "folke/trouble.nvim",
+        "cmd": "Trouble",
+        "keys": [
+          {
+            "1": "<leader>xx",
+            "2": "<cmd>Trouble diagnostics toggle<cr>",
+            "desc": "Diagnostics (Trouble)"
+          },
+          {
+            "1": "<leader>xX",
+            "2": "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+            "desc": "Buffer Diagnostics (Trouble)"
+          },
+          {
+            "1": "<leader>cs",
+            "2": "<cmd>Trouble symbols toggle focus=false<cr>",
+            "desc": "Symbols (Trouble)"
+          },
+          {
+            "1": "<leader>cl",
+            "2": "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+            "desc": "LSP Definitions / references / ... (Trouble)"
+          },
+          {
+            "1": "<leader>xL",
+            "2": "<cmd>Trouble loclist toggle<cr>",
+            "desc": "Location List (Trouble)"
+          },
+          {
+            "1": "<leader>xQ",
+            "2": "<cmd>Trouble qflist toggle<cr>",
+            "desc": "Quickfix List (Trouble)"
+          }
+        ],
+        "opts": {
+          "auto_preview": false
+        }
+      }
+    },
+    {
+      "source": "lua/randall/plugins/vim-fugitive.lua",
+      "spec": {
+        "1": "tpope/vim-fugitive",
+        "config": "<function>"
+      }
+    },
+    {
+      "source": "lua/randall/plugins/vim-maximizer.lua",
+      "spec": {
+        "1": "szw/vim-maximizer",
+        "keys": [
+          {
+            "1": "<leader>sm",
+            "2": "<cmd>MaximizerToggle<CR>",
+            "desc": "Maximize/minimize a split"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lua/randall/plugins/which-key.lua",
+      "spec": {
+        "1": "folke/which-key.nvim",
+        "event": "VeryLazy",
+        "init": "<function>",
+        "opts": []
+      }
+    }
+  ],
+  "syntax": {
+    "after/lsp/clangd.lua": "ok",
+    "after/lsp/lua_ls.lua": "ok",
+    "after/lsp/remark_ls.lua": "ok",
+    "after/lsp/ruff.lua": "ok",
+    "after/plugin/jdtls-java-ft.lua": "ok",
+    "ftplugin/c.lua": "ok",
+    "ftplugin/cpp.lua": "ok",
+    "ftplugin/java.lua": "/Users/miranda/.config/nvim/ftplugin/java.lua:10: '}' expected (to close '{' at line 6) near '<eof>'",
+    "init.lua": "ok",
+    "lua/randall/core/autocmd.lua": "ok",
+    "lua/randall/core/init.lua": "ok",
+    "lua/randall/core/keymaps.lua": "ok",
+    "lua/randall/core/options.lua": "ok",
+    "lua/randall/lazy.lua": "ok",
+    "lua/randall/lsp.lua": "ok",
+    "lua/randall/plugins/adhd.lua": "ok",
+    "lua/randall/plugins/alpha.lua": "ok",
+    "lua/randall/plugins/auto-session.lua": "ok",
+    "lua/randall/plugins/autopairs.lua": "ok",
+    "lua/randall/plugins/bufferline.lua": "ok",
+    "lua/randall/plugins/colorscheme.lua": "ok",
+    "lua/randall/plugins/comment.lua": "ok",
+    "lua/randall/plugins/dressing.lua": "ok",
+    "lua/randall/plugins/formatting.lua": "ok",
+    "lua/randall/plugins/gitsigns.lua": "ok",
+    "lua/randall/plugins/indent-blankline.lua": "ok",
+    "lua/randall/plugins/init.lua": "ok",
+    "lua/randall/plugins/lazygit.lua": "ok",
+    "lua/randall/plugins/linting.lua": "ok",
+    "lua/randall/plugins/lsp/mason.lua": "ok",
+    "lua/randall/plugins/lualine.lua": "ok",
+    "lua/randall/plugins/nerdy-nvim.lua": "ok",
+    "lua/randall/plugins/nvim-cmp.lua": "ok",
+    "lua/randall/plugins/nvim-tree.lua": "ok",
+    "lua/randall/plugins/nvim-treesitter-text-objects.lua": "ok",
+    "lua/randall/plugins/nvim-ts-autotag.lua": "ok",
+    "lua/randall/plugins/substitute.lua": "ok",
+    "lua/randall/plugins/surround.lua": "ok",
+    "lua/randall/plugins/telescope.lua": "ok",
+    "lua/randall/plugins/todo-comments.lua": "ok",
+    "lua/randall/plugins/treesitter.lua": "ok",
+    "lua/randall/plugins/trouble.lua": "ok",
+    "lua/randall/plugins/vim-fugitive.lua": "ok",
+    "lua/randall/plugins/vim-maximizer.lua": "ok",
+    "lua/randall/plugins/which-key.lua": "ok"
+  }
+}

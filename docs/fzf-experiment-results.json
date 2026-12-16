@@ -1,0 +1,11 @@
+{
+  "built": {
+    "native_loaded": true
+  },
+  "missing-binary": {
+    "native_error": "...315bf5/telescope.nvim/lua/telescope/_extensions/init.lua:10: 'fzf' extension doesn't exist or isn't installed: ...f/run-s0315bf5/telescope-fzf-native.nvim/lua/fzf_lib.lua:11: dlopen(/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/lua/../build/libfzf.so, 0x0005): tried: '/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/lua/../build/libfzf.so' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/lua/../build/libfzf.so' (no such file), '/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/lua/../build/libfzf.so' (no such file), '/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/build/libfzf.so' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/build/libfzf.so' (no such file), '/Users/miranda/.config/nvim-dev/.audit-work/fzf/run-s0315bf5/telescope-fzf-native.nvim/build/libfzf.so' (no such file)",
+    "lua_fallback_available": true,
+    "native_loaded": false
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+}

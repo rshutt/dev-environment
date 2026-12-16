@@ -1,0 +1,854 @@
+{
+  "run_directory": ".audit-work/manager/run-xy90eu2_",
+  "neovim": "NVIM v0.13.0",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "lazy_commit": "306a05526ada86a7b30af95c5cc81ffba93fef97",
+  "fixture_revisions": {
+    "audit-dependency": [
+      "52a500f9d99d0b0e81eaff41f41c69eaa1e4a9c3",
+      "47d71ed56e060e653b5627b286ebf15f16499762"
+    ],
+    "audit-consumer": [
+      "78872b2a407d85ed9280d3b2158a8e17f36d77ef",
+      "ffe5219cb040a7aca7c0672e96e113b5783a73c9"
+    ]
+  },
+  "cases": [
+    {
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "after_load": {
+        "consumer": 1,
+        "version": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_output": "1\n",
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "native_available": true,
+      "manager": "pack",
+      "case": "fresh",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "dependency": 1,
+        "version": 1,
+        "consumer": 1
+      },
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "manager": "pack",
+      "case": "offline-second",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "manager": "pack",
+      "case": "command",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "native_output": "1\n",
+      "native_available": true,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "manager": "pack",
+      "case": "key",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "after_load": {
+        "dependency": 1,
+        "consumer": 1,
+        "version": 2
+      },
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "startup_usable": true,
+      "native_output": "2\n",
+      "native_available": true,
+      "manager": "pack",
+      "case": "update",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "ffe5219cb040a7aca7c0672e96e113b5783a73c9"
+    },
+    {
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "startup_usable": true,
+      "native_output": "1\n",
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "native_available": true,
+      "manager": "pack",
+      "case": "restore-offline",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "version": 1,
+        "consumer": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "build_errors": [],
+      "manager": "pack",
+      "case": "restore",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "after_load": {
+        "version": 1,
+        "consumer": 1,
+        "dependency": 1
+      },
+      "manager": "pack",
+      "case": "after-restore",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "after_load": {
+        "version": 1,
+        "consumer": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_output": "1\n",
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "native_available": true,
+      "manager": "pack",
+      "case": "absent-revision-offline",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "dependency": 1,
+        "consumer": 1,
+        "version": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-locked-fresh/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_available": true,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "manager": "pack",
+      "case": "fresh-from-lock",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-make/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_available": false,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "build_errors": [
+        "vim/_core/system:461: ENOENT: no such file or directory (cmd): 'audit-missing-make'"
+      ],
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "errors": [],
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "builds": 1,
+      "manager": "pack",
+      "case": "missing-make",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "build_errors": [
+        "make: audit-missing-compiler: No such file or directory\nmake: *** [all] Error 1\n"
+      ],
+      "builds": 1,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-compiler/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "native_available": false,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "errors": [],
+      "manager": "pack",
+      "case": "missing-compiler",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "after_load": {
+        "version": 1,
+        "consumer": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "build_errors": [
+        "make: *** No rule to make target `no-such-target'.  Stop.\n"
+      ],
+      "builds": 1,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-fail/data/nvim-dev/site/pack/core/opt/audit-consumer",
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "native_available": false,
+      "manager": "pack",
+      "case": "fail",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "builds": 1,
+      "fatal": "...Cellar/neovim/0.13.0/share/nvim/runtime/lua/vim/pack.lua:1262: vim.pack:\n\n`audit-dependency`:\n...Cellar/neovim/0.13.0/share/nvim/runtime/lua/vim/pack.lua:330: Blocked Git network operation\n\n\n`audit-consumer`:\n...Cellar/neovim/0.13.0/share/nvim/runtime/lua/vim/pack.lua:330: Blocked Git network operation\n\nstack traceback:\n\t[C]: in function 'error'\n\t...Cellar/neovim/0.13.0/share/nvim/runtime/lua/vim/pack.lua:1262: in function 'add'\n\t...onfig/nvim-dev/.audit-work/manager/run-xy90eu2_/case.lua:40: in function <...onfig/nvim-dev/.audit-work/manager/run-xy90eu2_/case.lua:33>\n\t[C]: in function 'xpcall'\n\t...onfig/nvim-dev/.audit-work/manager/run-xy90eu2_/case.lua:95: in main chunk",
+      "errors": [],
+      "build_errors": [
+        "vim/_core/system:459: ENOENT: no such file or directory (cwd): '/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-object/data/nvim-dev/site/pack/core/opt/audit-consumer'"
+      ],
+      "manager": "pack",
+      "case": "missing-object-offline",
+      "returncode": 0,
+      "network_attempts": [
+        "-c gc.auto=0 clone --quiet --no-checkout --no-hardlinks --origin origin file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-object/data/nvim-dev/site/pack/core/opt/audit-consumer",
+        "-c gc.auto=0 clone --quiet --no-checkout --no-hardlinks --origin origin file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-object/data/nvim-dev/site/pack/core/opt/audit-dependency",
+        "-c gc.auto=0 clone --quiet --no-checkout --no-hardlinks --origin origin file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-object/data/nvim-dev/site/pack/core/opt/audit-dependency",
+        "-c gc.auto=0 clone --quiet --no-checkout --no-hardlinks --origin origin file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/pack-missing-object/data/nvim-dev/site/pack/core/opt/audit-consumer"
+      ],
+      "operation_errors": []
+    },
+    {
+      "task_errors": [],
+      "after_load": {
+        "consumer": 1,
+        "dependency": 1,
+        "version": 1
+      },
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "startup_usable": true,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_output": "1\n",
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "native_available": true,
+      "build_errors": [],
+      "builds": 1,
+      "errors": [],
+      "manager": "lazy",
+      "case": "fresh",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "task_errors": [],
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "manager": "lazy",
+      "case": "offline-second",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "native_available": true,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_output": "1\n",
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "manager": "lazy",
+      "case": "command",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "native_output": "1\n",
+      "build_errors": [],
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "errors": [],
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "manager": "lazy",
+      "case": "key",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "native_available": true,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "native_output": "2\n",
+      "after_load": {
+        "dependency": 1,
+        "version": 2,
+        "consumer": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "manager": "lazy",
+      "case": "update",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "ffe5219cb040a7aca7c0672e96e113b5783a73c9"
+    },
+    {
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "after_load": {
+        "version": 1,
+        "dependency": 1,
+        "consumer": 1
+      },
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "task_errors": [],
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_output": "1\n",
+      "manager": "lazy",
+      "case": "restore-offline",
+      "returncode": 0,
+      "network_attempts": [
+        "fetch --recurse-submodules --tags --force --progress",
+        "fetch --recurse-submodules --tags --force --progress"
+      ],
+      "operation_errors": [
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m fetch\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mfetch\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation"
+      ],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "native_available": true,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "after_load": {
+        "consumer": 1,
+        "dependency": 1,
+        "version": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_output": "1\n",
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "manager": "lazy",
+      "case": "restore",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "errors": [],
+      "build_errors": [],
+      "builds": 0,
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "native_output": "1\n",
+      "after_load": {
+        "dependency": 1,
+        "version": 1,
+        "consumer": 1
+      },
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "manager": "lazy",
+      "case": "after-restore",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "builds": 0,
+      "task_errors": [],
+      "after_load": {
+        "dependency": 1,
+        "version": 1,
+        "consumer": 1
+      },
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "startup_usable": true,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy/plugins/audit-consumer",
+      "native_output": "1\n",
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "native_available": true,
+      "errors": [],
+      "build_errors": [],
+      "manager": "lazy",
+      "case": "absent-revision-offline",
+      "returncode": 0,
+      "network_attempts": [
+        "fetch --recurse-submodules --tags --force --progress",
+        "fetch --recurse-submodules --tags --force --progress"
+      ],
+      "operation_errors": [
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mfetch\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m fetch\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36mcheckout\u001b[0m\u001b[90m | \u001b[0mfatal: unable to read tree (0000000000000000000000000000000000000000)"
+      ],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "task_errors": [],
+      "after_load": {
+        "consumer": 1,
+        "version": 1,
+        "dependency": 1
+      },
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "build_errors": [],
+      "builds": 1,
+      "native_available": true,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "native_output": "1\n",
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-locked-fresh/plugins/audit-consumer",
+      "manager": "lazy",
+      "case": "fresh-from-lock",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "startup_usable": true,
+      "after_load": {
+        "dependency": 1,
+        "consumer": 1,
+        "version": 1
+      },
+      "errors": [],
+      "build_errors": [
+        "vim/_core/system:461: ENOENT: no such file or directory (cmd): 'audit-missing-make'"
+      ],
+      "builds": 1,
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-make/plugins/audit-consumer",
+      "task_errors": [],
+      "after_repeat": {
+        "dependency": 1,
+        "consumer": 1
+      },
+      "native_available": false,
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "manager": "lazy",
+      "case": "missing-make",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-compiler/plugins/audit-consumer",
+      "native_available": false,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "errors": [],
+      "build_errors": [
+        "make: audit-missing-compiler: No such file or directory\nmake: *** [all] Error 1\n"
+      ],
+      "builds": 1,
+      "after_load": {
+        "consumer": 1,
+        "dependency": 1,
+        "version": 1
+      },
+      "manager": "lazy",
+      "case": "missing-compiler",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-fail/plugins/audit-consumer",
+      "native_available": false,
+      "before_load": {
+        "consumer": 0,
+        "dependency": 0
+      },
+      "startup_usable": true,
+      "task_errors": [],
+      "after_load": {
+        "version": 1,
+        "consumer": 1,
+        "dependency": 1
+      },
+      "errors": [],
+      "after_repeat": {
+        "consumer": 1,
+        "dependency": 1
+      },
+      "builds": 1,
+      "build_errors": [
+        "make: *** No rule to make target `no-such-target'.  Stop.\n"
+      ],
+      "manager": "lazy",
+      "case": "fail",
+      "returncode": 0,
+      "network_attempts": [],
+      "operation_errors": [],
+      "checkout": "78872b2a407d85ed9280d3b2158a8e17f36d77ef"
+    },
+    {
+      "plugin_path": "/Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+      "native_available": false,
+      "errors": [
+        "Too many rounds of missing plugins",
+        "Plugin audit-consumer is not installed",
+        "Plugin audit-consumer is not installed"
+      ],
+      "build_errors": [],
+      "builds": 0,
+      "task_errors": [],
+      "after_load": {
+        "version": 0,
+        "dependency": 0,
+        "consumer": 0
+      },
+      "startup_usable": true,
+      "after_repeat": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "before_load": {
+        "dependency": 0,
+        "consumer": 0
+      },
+      "manager": "lazy",
+      "case": "missing-object-offline",
+      "returncode": 0,
+      "network_attempts": [
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-dependency",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-dependency",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-dependency",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-dependency",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-dependency",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-consumer --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-consumer",
+        "clone file:///Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/fixtures/audit-dependency --recurse-submodules --origin=origin -c core.autocrlf=false --progress /Users/miranda/.config/nvim-dev/.audit-work/manager/run-xy90eu2_/lazy-missing-object/plugins/audit-dependency"
+      ],
+      "operation_errors": [
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mclone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m clone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mclone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m clone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mclone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m clone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mclone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m clone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mclone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m clone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-consumer] \u001b[0m\u001b[36m clone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation",
+        "\u001b[35m[audit-dependency] \u001b[0m\u001b[36mclone\u001b[0m\u001b[90m | \u001b[0mBlocked Git network operation"
+      ],
+      "checkout": null
+    }
+  ]
+}

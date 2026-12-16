@@ -1,0 +1,238 @@
+[
+  {
+    "plugin": "Comment.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "LuaSnip",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "alpha-nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "auto-session",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "bufferline.nvim",
+    "status": [
+      "?? doc/tags"
+    ],
+    "returncode": 0
+  },
+  {
+    "plugin": "cmp-buffer",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "cmp-nvim-lsp",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "cmp-path",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "cmp_luasnip",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "conform.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "doing.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "dressing.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "friendly-snippets",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "gitsigns.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "indent-blankline.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "lazy.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "lazygit.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "lspkind.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "lualine.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "mason-lspconfig.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "mason-tool-installer.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "mason.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nerdy.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-autopairs",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-cmp",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-jdtls",
+    "status": [
+      "?? doc/tags"
+    ],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-lint",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-lspconfig",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-surround",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-tree.lua",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-treesitter",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-treesitter-textobjects",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-ts-autotag",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-ts-context-commentstring",
+    "status": [
+      "?? doc/tags"
+    ],
+    "returncode": 0
+  },
+  {
+    "plugin": "nvim-web-devicons",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "onedark.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "plenary.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "substitute.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "telescope-fzf-native.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "telescope.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "todo-comments.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "trouble.nvim",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "vim-fugitive",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "vim-maximizer",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "vim-tmux-navigator",
+    "status": [],
+    "returncode": 0
+  },
+  {
+    "plugin": "which-key.nvim",
+    "status": [],
+    "returncode": 0
+  }
+]
