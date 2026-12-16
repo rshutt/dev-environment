@@ -1,6 +1,6 @@
 # Keybinding audit and preservation plan
 
-14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation, completion and language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
+14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion and remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
 
 ## Conflicts and intentional overrides
 
@@ -46,27 +46,27 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `<leader>wr` | Restore session for cwd | global | `lua/randall/plugins/auto-session.lua`:13 | Preserve intent; implementation pending |
 | n | `<leader>ws` | Save session for auto session root dir | global | `lua/randall/plugins/auto-session.lua`:14 | Preserve intent; implementation pending |
 | n,v | `<leader>mp` | Format file or range (in visual mode) | global | `lua/randall/plugins/formatting.lua`:48 | Preserve intent; implementation pending |
-| n | `]h` | Next Hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `[h` | Prev Hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hs` | Stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hr` | Reset hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| v | `<leader>hs` | Stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| v | `<leader>hr` | Reset hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hS` | Stage buffer | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hR` | Reset buffer | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hu` | Undo stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hp` | Preview hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hb` | Blame line | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hB` | Toggle line blame | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hd` | Diff this | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>hD` | Diff this ~ | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| o,x | `ih` | Gitsigns select hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>lg` | Open lazy git | lazy key trigger | `lua/randall/plugins/lazygit.lua` | Preserve intent; implementation pending |
+| n | `]h` | Next Hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `[h` | Prev Hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hs` | Stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hr` | Reset hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| v | `<leader>hs` | Stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| v | `<leader>hr` | Reset hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hS` | Stage buffer | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hR` | Reset buffer | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hu` | Undo stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hp` | Preview hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hb` | Blame line | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hB` | Toggle line blame | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hd` | Diff this | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>hD` | Diff this ~ | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| o,x | `ih` | Gitsigns select hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>lg` | Open lazy git | lazy key trigger | `lua/randall/plugins/lazygit.lua` | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `<leader>l` | Trigger linting for current file | global | `lua/randall/plugins/linting.lua`:27 | Preserve intent; implementation pending |
-| n | `<leader>ee` | Toggle file explorer | global | `lua/randall/plugins/nvim-tree.lua`:48 | Preserve intent; implementation pending |
-| n | `<leader>ef` | Toggle file explorer on current file | global | `lua/randall/plugins/nvim-tree.lua`:49 | Preserve intent; implementation pending |
-| n | `<leader>ec` | Collapse file explorer | global | `lua/randall/plugins/nvim-tree.lua`:50 | Preserve intent; implementation pending |
-| n | `<leader>er` | Refresh file explorer | global | `lua/randall/plugins/nvim-tree.lua`:51 | Preserve intent; implementation pending |
+| n | `<leader>ee` | Toggle file explorer | global | `lua/randall/plugins/nvim-tree.lua`:48 | Restored in navigation stage with the same keys |
+| n | `<leader>ef` | Toggle file explorer on current file | global | `lua/randall/plugins/nvim-tree.lua`:49 | Restored in navigation stage with the same keys |
+| n | `<leader>ec` | Collapse file explorer | global | `lua/randall/plugins/nvim-tree.lua`:50 | Restored in navigation stage with the same keys |
+| n | `<leader>er` | Refresh file explorer | global | `lua/randall/plugins/nvim-tree.lua`:51 | Restored in navigation stage with the same keys |
 | n,x,o | `;` | nvim-treesitter.textobjects.repeatable_move.repeat_last_move | global | `lua/randall/plugins/nvim-treesitter-text-objects.lua`:107 | Preserve intent; implementation pending |
 | n,x,o | `,` | nvim-treesitter.textobjects.repeatable_move.repeat_last_move_opposite | global | `lua/randall/plugins/nvim-treesitter-text-objects.lua`:108 | Preserve intent; implementation pending |
 | n,x,o | `f` | nvim-treesitter.textobjects.repeatable_move.builtin_f | global | `lua/randall/plugins/nvim-treesitter-text-objects.lua`:111 | Preserve intent; implementation pending |
@@ -77,37 +77,37 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `ss` | Substitute line | global | `lua/randall/plugins/substitute.lua`:13 | Preserve intent; implementation pending |
 | n | `S` | Substitute to end of line | global | `lua/randall/plugins/substitute.lua`:14 | Preserve intent; implementation pending |
 | x | `s` | Substitute in visual mode | global | `lua/randall/plugins/substitute.lua`:15 | Preserve intent; implementation pending |
-| n | `<leader>ff` | Fuzzy find files in cwd | global | `lua/randall/plugins/telescope.lua`:33 | Preserve intent; implementation pending |
-| n | `<leader>fr` | Fuzzy find recent files | global | `lua/randall/plugins/telescope.lua`:34 | Preserve intent; implementation pending |
-| n | `<leader>fs` | Fuzzy find string in cwd | global | `lua/randall/plugins/telescope.lua`:35 | Preserve intent; implementation pending |
-| n | `<leader>fc` | Fuzzy find string under cursor in cwd | global | `lua/randall/plugins/telescope.lua`:36 | Preserve intent; implementation pending |
-| n | `<leader>fh` | Fuzzy find across help tags | global | `lua/randall/plugins/telescope.lua`:42 | Preserve intent; implementation pending |
-| n | `<leader>ft` | Find todos | global | `lua/randall/plugins/telescope.lua`:43 | Preserve intent; implementation pending |
-| n | `<leader>fb` | Fuzzy find in buffer names | global | `lua/randall/plugins/telescope.lua`:44 | Preserve intent; implementation pending |
-| n | `<leader>fn` | Fuzzy find in buffer names | global | `lua/randall/plugins/telescope.lua`:45 | Preserve intent; implementation pending |
-| n | `]t` | Next todo comment | global | `lua/randall/plugins/todo-comments.lua`:11 | Preserve intent; implementation pending |
-| n | `[t` | Previous todo comment | global | `lua/randall/plugins/todo-comments.lua`:15 | Preserve intent; implementation pending |
+| n | `<leader>ff` | Fuzzy find files in cwd | global | `lua/randall/plugins/telescope.lua`:33 | Restored in navigation stage with the same keys |
+| n | `<leader>fr` | Fuzzy find recent files | global | `lua/randall/plugins/telescope.lua`:34 | Restored in navigation stage with the same keys |
+| n | `<leader>fs` | Fuzzy find string in cwd | global | `lua/randall/plugins/telescope.lua`:35 | Restored in navigation stage with the same keys |
+| n | `<leader>fc` | Fuzzy find string under cursor in cwd | global | `lua/randall/plugins/telescope.lua`:36 | Restored in navigation stage with the same keys |
+| n | `<leader>fh` | Fuzzy find across help tags | global | `lua/randall/plugins/telescope.lua`:42 | Restored in navigation stage with the same keys |
+| n | `<leader>ft` | Find todos | global | `lua/randall/plugins/telescope.lua`:43 | Restored in navigation stage with the same keys |
+| n | `<leader>fb` | Fuzzy find in buffer names | global | `lua/randall/plugins/telescope.lua`:44 | Restored in navigation stage with the same keys |
+| n | `<leader>fn` | Fuzzy find in buffer names | global | `lua/randall/plugins/telescope.lua`:45 | Restored in navigation stage with the same keys |
+| n | `]t` | Next todo comment | global | `lua/randall/plugins/todo-comments.lua`:11 | Restored in navigation stage with the same keys |
+| n | `[t` | Previous todo comment | global | `lua/randall/plugins/todo-comments.lua`:15 | Restored in navigation stage with the same keys |
 | n | `<leader>xx` | Diagnostics (Trouble) | lazy key trigger | `lua/randall/plugins/trouble.lua` | Preserve intent; implementation pending |
 | n | `<leader>xX` | Buffer Diagnostics (Trouble) | lazy key trigger | `lua/randall/plugins/trouble.lua` | Preserve intent; implementation pending |
 | n | `<leader>cs` | Symbols (Trouble) | lazy key trigger | `lua/randall/plugins/trouble.lua` | Preserve intent; implementation pending |
 | n | `<leader>cl` | LSP Definitions / references / ... (Trouble) | lazy key trigger | `lua/randall/plugins/trouble.lua` | Preserve intent; implementation pending |
 | n | `<leader>xL` | Location List (Trouble) | lazy key trigger | `lua/randall/plugins/trouble.lua` | Preserve intent; implementation pending |
 | n | `<leader>xQ` | Quickfix List (Trouble) | lazy key trigger | `lua/randall/plugins/trouble.lua` | Preserve intent; implementation pending |
-| n | `<leader>gd` | Git diff vertical split | global | `lua/randall/plugins/vim-fugitive.lua`:6 | Preserve intent; implementation pending |
-| n | `gdh` | Git merge accept head this chunk | global | `lua/randall/plugins/vim-fugitive.lua`:7 | Preserve intent; implementation pending |
-| n | `gdl` | Git merge accept leaf this chunk | global | `lua/randall/plugins/vim-fugitive.lua`:8 | Preserve intent; implementation pending |
-| n | `<leader>gr` | Git continue rebasing | global | `lua/randall/plugins/vim-fugitive.lua`:9 | Preserve intent; implementation pending |
-| n | `<leader>gw` | Git write | global | `lua/randall/plugins/vim-fugitive.lua`:10 | Preserve intent; implementation pending |
-| n | `<leader>gs` | Git status | global | `lua/randall/plugins/vim-fugitive.lua`:11 | Preserve intent; implementation pending |
+| n | `<leader>gd` | Git diff vertical split | global | `lua/randall/plugins/vim-fugitive.lua`:6 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `gdh` | Git merge accept head this chunk | global | `lua/randall/plugins/vim-fugitive.lua`:7 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `gdl` | Git merge accept leaf this chunk | global | `lua/randall/plugins/vim-fugitive.lua`:8 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>gr` | Git continue rebasing | global | `lua/randall/plugins/vim-fugitive.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>gw` | Git write | global | `lua/randall/plugins/vim-fugitive.lua`:10 | Restored in config/git.lua; LazyGit executable remains optional |
+| n | `<leader>gs` | Git status | global | `lua/randall/plugins/vim-fugitive.lua`:11 | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `<leader>sm` | Maximize/minimize a split | lazy key trigger | `lua/randall/plugins/vim-maximizer.lua` | Preserve intent; implementation pending |
-| n | `gR` | Show LSP references | LSP-attached buffer | `lua/randall/lsp.lua`:11 | Preserve intent; implementation pending |
+| n | `gR` | Show LSP references | LSP-attached buffer | `lua/randall/lsp.lua`:11 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
 | n | `gD` | Go to declaration | LSP-attached buffer | `lua/randall/lsp.lua`:14 | Preserve intent; implementation pending |
 | n | `gd` | Show LSP definition | LSP-attached buffer | `lua/randall/lsp.lua`:17 | Preserve intent; implementation pending |
-| n | `gi` | Show LSP implementations | LSP-attached buffer | `lua/randall/lsp.lua`:20 | Preserve intent; implementation pending |
-| n | `gt` | Show LSP type definitions | LSP-attached buffer | `lua/randall/lsp.lua`:23 | Preserve intent; implementation pending |
+| n | `gi` | Show LSP implementations | LSP-attached buffer | `lua/randall/lsp.lua`:20 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
+| n | `gt` | Show LSP type definitions | LSP-attached buffer | `lua/randall/lsp.lua`:23 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
 | n,v | `<leader>ca` | See available code actions | LSP-attached buffer | `lua/randall/lsp.lua`:26 | Preserve intent; implementation pending |
 | n | `<leader>rn` | Smart rename | LSP-attached buffer | `lua/randall/lsp.lua`:29 | Preserve intent; implementation pending |
-| n | `<leader>D` | Show buffer diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:32 | Preserve intent; implementation pending |
+| n | `<leader>D` | Show buffer diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:32 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
 | n | `<leader>d` | Show line diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:35 | Implemented globally in core/diagnostics.lua for all diagnostic producers |
 | n | `[d` | Go to previous diagnostic | LSP-attached buffer | `lua/randall/lsp.lua`:38 | Implemented globally in core/diagnostics.lua for all diagnostic producers |
 | n | `]d` | Go to next diagnostic | LSP-attached buffer | `lua/randall/lsp.lua`:43 | Implemented globally in core/diagnostics.lua for all diagnostic producers |
@@ -239,9 +239,9 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `<leader>p:` | @property.outer | Tree-sitter swap/swap_previous (declared; broken setup) | `lua/randall/plugins/nvim-treesitter-text-objects.lua` | Preserve intended key after supported API migration; currently unverified |
 | n | `<leader>pa` | @parameter.inner | Tree-sitter swap/swap_previous (declared; broken setup) | `lua/randall/plugins/nvim-treesitter-text-objects.lua` | Preserve intended key after supported API migration; currently unverified |
 | n | `<leader>pm` | @function.outer | Tree-sitter swap/swap_previous (declared; broken setup) | `lua/randall/plugins/nvim-treesitter-text-objects.lua` | Preserve intended key after supported API migration; currently unverified |
-| i | `<C-j>` | <telescope.actions.move_selection_next> | Telescope picker override | `lua/randall/plugins/telescope.lua` | Preserve intent; implementation pending |
-| i | `<C-k>` | <telescope.actions.move_selection_previous> | Telescope picker override | `lua/randall/plugins/telescope.lua` | Preserve intent; implementation pending |
-| i | `<C-q>` | <telescope.actions.send_selected_to_qflist+action> | Telescope picker override | `lua/randall/plugins/telescope.lua` | Preserve intent; implementation pending |
+| i | `<C-j>` | <telescope.actions.move_selection_next> | Telescope picker override | `lua/randall/plugins/telescope.lua` | Restored in navigation stage with the same keys |
+| i | `<C-k>` | <telescope.actions.move_selection_previous> | Telescope picker override | `lua/randall/plugins/telescope.lua` | Restored in navigation stage with the same keys |
+| i | `<C-q>` | <telescope.actions.send_selected_to_qflist+action> | Telescope picker override | `lua/randall/plugins/telescope.lua` | Restored in navigation stage with the same keys |
 | n | `<C-space>` | init_selection | Tree-sitter incremental selection | `lua/randall/plugins/treesitter.lua` | Preserve intended key after supported API migration; currently unverified |
 | x | `<bs>` | node_decremental | Tree-sitter incremental selection | `lua/randall/plugins/treesitter.lua` | Preserve intended key after supported API migration; currently unverified |
 | x | `<C-space>` | node_incremental | Tree-sitter incremental selection | `lua/randall/plugins/treesitter.lua` | Preserve intended key after supported API migration; currently unverified |
@@ -358,11 +358,11 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `zx` | fold_update | Trouble view default | `trouble.nvim/lua/trouble/config/init.lua` | Preserve intent; implementation pending |
 | n | `{` | prev | Trouble view default | `trouble.nvim/lua/trouble/config/init.lua` | Preserve intent; implementation pending |
 | n | `}` | next | Trouble view default | `trouble.nvim/lua/trouble/config/init.lua` | Preserve intent; implementation pending |
-| n | `<C-h>` | TmuxNavigate left | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Preserve intent; implementation pending |
-| n | `<C-j>` | TmuxNavigate down | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Preserve intent; implementation pending |
-| n | `<C-k>` | TmuxNavigate up | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Preserve intent; implementation pending |
-| n | `<C-l>` | TmuxNavigate right | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Preserve intent; implementation pending |
-| n | `<C-\>` | TmuxNavigate previous | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Preserve intent; implementation pending |
+| n | `<C-h>` | TmuxNavigate left | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
+| n | `<C-j>` | TmuxNavigate down | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
+| n | `<C-k>` | TmuxNavigate up | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
+| n | `<C-l>` | TmuxNavigate right | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
+| n | `<C-\>` | TmuxNavigate previous | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
 | i | `<Down>` | next item, Select behavior | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
 | i | `<Up>` | previous item, Select behavior | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
 | i | `<C-n>` | next item or trigger completion | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |

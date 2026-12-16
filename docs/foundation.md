@@ -1,6 +1,6 @@
 # Minimal editor foundation
 
-The agreed foundation is implemented. Launch from this checkout with:
+This document describes the first foundation checkpoint. [Navigation and Git](navigation-git.md) have since been added; the current candidate contains 13 locked packages. The original two-package foundation results below are historical. Launch from this checkout with:
 
 ```sh
 ./scripts/nvim-dev
@@ -74,8 +74,9 @@ checks. The original live configuration hashes remained unchanged.
 
 ## Next stages and limits
 
-Navigation and Git come next, then completion, supported Tree-sitter/textobjects
-and language modules with explicit optional provisioning. Formatting on save is
+Navigation and Git are implemented in the next checkpoint. Completion, supported
+Tree-sitter/textobjects and language modules with explicit optional provisioning
+come next. Formatting on save is
 a confirmed requirement and will be added with one coordinated formatting
 policy, shared manual/save eligibility and Helm protection. It is not active in
 the minimal foundation yet; no formatting hooks or language servers are started.

@@ -11,7 +11,7 @@
         "no swapfiles",
         "Lazy UI command",
         "OneDark loaded",
-        "only foundation packages",
+        "only locked candidate packages",
         "theme uses startup loading",
         "no background update checks",
         "no project specs or tool provisioning",
@@ -52,32 +52,53 @@
       ],
       "ui_verified": false,
       "stdpaths": {
-        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/cache/nvim-dev",
-        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev",
-        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/state/nvim-dev",
-        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/data/nvim-dev"
+        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev",
+        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/state/nvim-dev",
+        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/data/nvim-dev",
+        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/cache/nvim-dev"
       },
       "ok": true,
       "plugins": [
+        "gitsigns.nvim",
         "lazy.nvim",
-        "onedark.nvim"
+        "lazygit.nvim",
+        "nerdy.nvim",
+        "nvim-tree.lua",
+        "nvim-web-devicons",
+        "onedark.nvim",
+        "plenary.nvim",
+        "telescope-fzf-native.nvim",
+        "telescope.nvim",
+        "todo-comments.nvim",
+        "vim-fugitive",
+        "vim-tmux-navigator"
       ],
       "case": "fresh-bootstrap",
       "network_attempts": []
     },
     {
+      "plugins": [
+        "gitsigns.nvim",
+        "lazy.nvim",
+        "lazygit.nvim",
+        "nerdy.nvim",
+        "nvim-tree.lua",
+        "nvim-web-devicons",
+        "onedark.nvim",
+        "plenary.nvim",
+        "telescope-fzf-native.nvim",
+        "telescope.nvim",
+        "todo-comments.nvim",
+        "vim-fugitive",
+        "vim-tmux-navigator"
+      ],
       "ui_verified": false,
       "stdpaths": {
-        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/cache/nvim-dev",
-        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/state/nvim-dev",
-        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/data/nvim-dev",
-        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev"
+        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/cache/nvim-dev",
+        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/state/nvim-dev",
+        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev",
+        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/data/nvim-dev"
       },
-      "ok": true,
-      "plugins": [
-        "lazy.nvim",
-        "onedark.nvim"
-      ],
       "checks": [
         "Neovim 0.13+",
         "Space leader",
@@ -87,7 +108,7 @@
         "no swapfiles",
         "Lazy UI command",
         "OneDark loaded",
-        "only foundation packages",
+        "only locked candidate packages",
         "theme uses startup loading",
         "no background update checks",
         "no project specs or tool provisioning",
@@ -108,11 +129,11 @@
         "mapping ]d",
         "insert jk",
         "terminal escape",
+        "filetype main.go",
         "filetype values.yaml",
         "filetype main.tf",
         "filetype test.sh",
         "filetype main.py",
-        "filetype main.go",
         "split mapping behavior",
         "close mapping behavior",
         "tab current file handles spaces and command characters",
@@ -126,15 +147,27 @@
         "no formatting wired before language stage",
         "no startup errors"
       ],
+      "ok": true,
       "case": "second-startup-offline",
       "network_attempts": []
     },
     {
-      "ok": true,
       "plugins": [
+        "gitsigns.nvim",
         "lazy.nvim",
-        "onedark.nvim"
+        "lazygit.nvim",
+        "nerdy.nvim",
+        "nvim-tree.lua",
+        "nvim-web-devicons",
+        "onedark.nvim",
+        "plenary.nvim",
+        "telescope-fzf-native.nvim",
+        "telescope.nvim",
+        "todo-comments.nvim",
+        "vim-fugitive",
+        "vim-tmux-navigator"
       ],
+      "ok": true,
       "checks": [
         "Neovim 0.13+",
         "Space leader",
@@ -144,7 +177,7 @@
         "no swapfiles",
         "Lazy UI command",
         "OneDark loaded",
-        "only foundation packages",
+        "only locked candidate packages",
         "theme uses startup loading",
         "no background update checks",
         "no project specs or tool provisioning",
@@ -165,11 +198,11 @@
         "mapping ]d",
         "insert jk",
         "terminal escape",
+        "filetype values.yaml",
+        "filetype main.tf",
         "filetype test.sh",
         "filetype main.py",
         "filetype main.go",
-        "filetype values.yaml",
-        "filetype main.tf",
         "split mapping behavior",
         "close mapping behavior",
         "tab current file handles spaces and command characters",
@@ -185,22 +218,22 @@
       ],
       "ui_verified": false,
       "stdpaths": {
-        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/data/nvim-dev",
-        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev",
-        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/cache/nvim-dev",
-        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/primary/nvim-dev/.profile/state/nvim-dev"
+        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/state/nvim-dev",
+        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/data/nvim-dev",
+        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev",
+        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/cache/nvim-dev"
       },
       "case": "missing-optional-tools",
       "network_attempts": []
     },
     {
+      "manager": 0,
       "leader": " ",
       "mapping": "<C-W>v",
       "messages": "\nCould not bootstrap lazy.nvim:\nGit network operation blocked\n\nCore editing is available. Retry after resolving the problem.",
-      "manager": 0,
       "case": "bootstrap-offline-core-survives",
       "network_attempts": [
-        "clone --filter=blob:none --no-checkout https://github.com/folke/lazy.nvim.git /Users/miranda/.config/nvim-dev/.audit-work/foundation/run-3334gfk0/offline-fresh/nvim-dev/.profile/data/nvim-dev/lazy/lazy.nvim.bootstrap-25396"
+        "clone --filter=blob:none --no-checkout https://github.com/folke/lazy.nvim.git /Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/offline-fresh/nvim-dev/.profile/data/nvim-dev/lazy/lazy.nvim.bootstrap-8081"
       ]
     },
     {
@@ -212,18 +245,18 @@
       "network_attempts": []
     },
     {
+      "leader": " ",
       "mapping": "<C-W>v",
       "messages": "\nA valid lazy.nvim revision is required in lazy-lock.json.\nCore editing is available. Retry after resolving the problem.",
       "manager": 0,
-      "leader": " ",
       "case": "invalid-manager-lock-core-survives",
       "network_attempts": []
     },
     {
-      "mapping": "<C-W>v",
-      "messages": "\nA valid lazy.nvim revision is required in lazy-lock.json.\nCore editing is available. Retry after resolving the problem.",
       "manager": 0,
       "leader": " ",
+      "mapping": "<C-W>v",
+      "messages": "\nA valid lazy.nvim revision is required in lazy-lock.json.\nCore editing is available. Retry after resolving the problem.",
       "case": "invalid-lock-schema-core-survives",
       "network_attempts": []
     },

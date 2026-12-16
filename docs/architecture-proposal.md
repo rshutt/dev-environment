@@ -1,6 +1,6 @@
 # Architecture proposal for discussion
 
-The baseline choices are now agreed: lazy.nvim with simple startup loading, Neovim 0.13 initially, retain Telescope/nvim-cmp, optional explicit Mason provisioning, and formatting on save. The minimal foundation is implemented; navigation, Git, completion, syntax migration and language modules are the next stages. See [foundation status](foundation.md).
+The baseline choices are now agreed: lazy.nvim with simple startup loading, Neovim 0.13 initially, retain Telescope/nvim-cmp, optional explicit Mason provisioning, and formatting on save. The foundation plus navigation and Git are implemented; completion, syntax migration and language modules are the next stages. See [foundation status](foundation.md).
 
 ## Recommended first decisions
 
