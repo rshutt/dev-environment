@@ -27,7 +27,7 @@ function M.setup()
   opt.colorcolumn = "80"
   opt.cursorline = true
 
-  -- Keep a mode indicator until the dedicated statusline is restored.
+  -- Keep a fallback mode indicator; successful statusline setup disables it.
   opt.showmode = true
 end
 

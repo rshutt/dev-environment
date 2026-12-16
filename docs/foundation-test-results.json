@@ -2,6 +2,36 @@
   "network_smoke": false,
   "cases": [
     {
+      "plugins": [
+        "LuaSnip",
+        "cmp-buffer",
+        "cmp-nvim-lsp",
+        "cmp-path",
+        "cmp_luasnip",
+        "friendly-snippets",
+        "gitsigns.nvim",
+        "lazy.nvim",
+        "lazygit.nvim",
+        "lspkind.nvim",
+        "lualine.nvim",
+        "nerdy.nvim",
+        "nvim-cmp",
+        "nvim-tree.lua",
+        "nvim-web-devicons",
+        "onedark.nvim",
+        "plenary.nvim",
+        "telescope-fzf-native.nvim",
+        "telescope.nvim",
+        "todo-comments.nvim",
+        "vim-fugitive",
+        "vim-tmux-navigator"
+      ],
+      "stdpaths": {
+        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev",
+        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/cache/nvim-dev",
+        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/state/nvim-dev",
+        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/data/nvim-dev"
+      },
       "checks": [
         "Neovim 0.13+",
         "Space leader",
@@ -32,11 +62,11 @@
         "mapping ]d",
         "insert jk",
         "terminal escape",
-        "filetype main.go",
-        "filetype values.yaml",
         "filetype main.tf",
         "filetype test.sh",
         "filetype main.py",
+        "filetype main.go",
+        "filetype values.yaml",
         "split mapping behavior",
         "close mapping behavior",
         "tab current file handles spaces and command characters",
@@ -50,55 +80,12 @@
         "no formatting wired before language stage",
         "no startup errors"
       ],
-      "ui_verified": false,
-      "stdpaths": {
-        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev",
-        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/state/nvim-dev",
-        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/data/nvim-dev",
-        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/cache/nvim-dev"
-      },
       "ok": true,
-      "plugins": [
-        "gitsigns.nvim",
-        "lazy.nvim",
-        "lazygit.nvim",
-        "nerdy.nvim",
-        "nvim-tree.lua",
-        "nvim-web-devicons",
-        "onedark.nvim",
-        "plenary.nvim",
-        "telescope-fzf-native.nvim",
-        "telescope.nvim",
-        "todo-comments.nvim",
-        "vim-fugitive",
-        "vim-tmux-navigator"
-      ],
+      "ui_verified": false,
       "case": "fresh-bootstrap",
       "network_attempts": []
     },
     {
-      "plugins": [
-        "gitsigns.nvim",
-        "lazy.nvim",
-        "lazygit.nvim",
-        "nerdy.nvim",
-        "nvim-tree.lua",
-        "nvim-web-devicons",
-        "onedark.nvim",
-        "plenary.nvim",
-        "telescope-fzf-native.nvim",
-        "telescope.nvim",
-        "todo-comments.nvim",
-        "vim-fugitive",
-        "vim-tmux-navigator"
-      ],
-      "ui_verified": false,
-      "stdpaths": {
-        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/cache/nvim-dev",
-        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/state/nvim-dev",
-        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev",
-        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/data/nvim-dev"
-      },
       "checks": [
         "Neovim 0.13+",
         "Space leader",
@@ -129,11 +116,11 @@
         "mapping ]d",
         "insert jk",
         "terminal escape",
-        "filetype main.go",
         "filetype values.yaml",
         "filetype main.tf",
         "filetype test.sh",
         "filetype main.py",
+        "filetype main.go",
         "split mapping behavior",
         "close mapping behavior",
         "tab current file handles spaces and command characters",
@@ -148,15 +135,55 @@
         "no startup errors"
       ],
       "ok": true,
+      "stdpaths": {
+        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/state/nvim-dev",
+        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/cache/nvim-dev",
+        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev",
+        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/data/nvim-dev"
+      },
+      "ui_verified": false,
+      "plugins": [
+        "LuaSnip",
+        "cmp-buffer",
+        "cmp-nvim-lsp",
+        "cmp-path",
+        "cmp_luasnip",
+        "friendly-snippets",
+        "gitsigns.nvim",
+        "lazy.nvim",
+        "lazygit.nvim",
+        "lspkind.nvim",
+        "lualine.nvim",
+        "nerdy.nvim",
+        "nvim-cmp",
+        "nvim-tree.lua",
+        "nvim-web-devicons",
+        "onedark.nvim",
+        "plenary.nvim",
+        "telescope-fzf-native.nvim",
+        "telescope.nvim",
+        "todo-comments.nvim",
+        "vim-fugitive",
+        "vim-tmux-navigator"
+      ],
       "case": "second-startup-offline",
       "network_attempts": []
     },
     {
       "plugins": [
+        "LuaSnip",
+        "cmp-buffer",
+        "cmp-nvim-lsp",
+        "cmp-path",
+        "cmp_luasnip",
+        "friendly-snippets",
         "gitsigns.nvim",
         "lazy.nvim",
         "lazygit.nvim",
+        "lspkind.nvim",
+        "lualine.nvim",
         "nerdy.nvim",
+        "nvim-cmp",
         "nvim-tree.lua",
         "nvim-web-devicons",
         "onedark.nvim",
@@ -167,7 +194,13 @@
         "vim-fugitive",
         "vim-tmux-navigator"
       ],
-      "ok": true,
+      "stdpaths": {
+        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/data/nvim-dev",
+        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/cache/nvim-dev",
+        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev/.profile/state/nvim-dev",
+        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/primary/nvim-dev"
+      },
+      "ui_verified": false,
       "checks": [
         "Neovim 0.13+",
         "Space leader",
@@ -198,11 +231,11 @@
         "mapping ]d",
         "insert jk",
         "terminal escape",
-        "filetype values.yaml",
-        "filetype main.tf",
         "filetype test.sh",
         "filetype main.py",
         "filetype main.go",
+        "filetype values.yaml",
+        "filetype main.tf",
         "split mapping behavior",
         "close mapping behavior",
         "tab current file handles spaces and command characters",
@@ -216,47 +249,41 @@
         "no formatting wired before language stage",
         "no startup errors"
       ],
-      "ui_verified": false,
-      "stdpaths": {
-        "state": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/state/nvim-dev",
-        "data": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/data/nvim-dev",
-        "config": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev",
-        "cache": "/Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/primary/nvim-dev/.profile/cache/nvim-dev"
-      },
+      "ok": true,
       "case": "missing-optional-tools",
       "network_attempts": []
     },
     {
       "manager": 0,
-      "leader": " ",
       "mapping": "<C-W>v",
       "messages": "\nCould not bootstrap lazy.nvim:\nGit network operation blocked\n\nCore editing is available. Retry after resolving the problem.",
+      "leader": " ",
       "case": "bootstrap-offline-core-survives",
       "network_attempts": [
-        "clone --filter=blob:none --no-checkout https://github.com/folke/lazy.nvim.git /Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ofej_dte/offline-fresh/nvim-dev/.profile/data/nvim-dev/lazy/lazy.nvim.bootstrap-8081"
+        "clone --filter=blob:none --no-checkout https://github.com/folke/lazy.nvim.git /Users/miranda/.config/nvim-dev/.audit-work/foundation/run-ccv9clbh/offline-fresh/nvim-dev/.profile/data/nvim-dev/lazy/lazy.nvim.bootstrap-90730"
       ]
     },
     {
+      "messages": "\nCould not bootstrap lazy.nvim:\nGit deliberately unavailable\n\nCore editing is available. Retry after resolving the problem.",
       "manager": 0,
       "leader": " ",
       "mapping": "<C-W>v",
-      "messages": "\nCould not bootstrap lazy.nvim:\nGit deliberately unavailable\n\nCore editing is available. Retry after resolving the problem.",
       "case": "git-failure-core-survives",
       "network_attempts": []
     },
     {
-      "leader": " ",
-      "mapping": "<C-W>v",
       "messages": "\nA valid lazy.nvim revision is required in lazy-lock.json.\nCore editing is available. Retry after resolving the problem.",
       "manager": 0,
+      "leader": " ",
+      "mapping": "<C-W>v",
       "case": "invalid-manager-lock-core-survives",
       "network_attempts": []
     },
     {
+      "messages": "\nA valid lazy.nvim revision is required in lazy-lock.json.\nCore editing is available. Retry after resolving the problem.",
       "manager": 0,
       "leader": " ",
       "mapping": "<C-W>v",
-      "messages": "\nA valid lazy.nvim revision is required in lazy-lock.json.\nCore editing is available. Retry after resolving the problem.",
       "case": "invalid-lock-schema-core-survives",
       "network_attempts": []
     },
