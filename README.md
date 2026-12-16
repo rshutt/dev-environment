@@ -17,9 +17,11 @@ The candidate includes core editing, OneDark, Lazy's management UI, nvim-tree,
 Telescope and the existing Git workflows. Restart the development editor after
 updating the configuration. Your regular `~/.config/nvim` is still the daily
 profile. Completion, snippets and supported Tree-sitter highlighting/textobjects
-are available. Formatting on save and language-server/tool setup remain upcoming.
+are available. Terraform/OpenTofu, YAML/Helm, Bash and Ansible now have language
+configuration, diagnostics and protected formatting on save. Python/Go and other
+language-server modules remain upcoming.
 
-First launch needs Git and network access to install the 24 revisions recorded
+First launch needs Git and network access to install the 28 revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
 updates. A failed manager bootstrap reports the error and leaves core editing
 available; retry the launcher after resolving it.
@@ -46,6 +48,36 @@ Git is required. Ripgrep (`rg`) enables text/TODO search; `fd` is optional. The
 compiled Telescope sorter is optional and falls back to Lua if make/compiler or
 its binary is absent. `Space lg` explains how to enable LazyGit when its optional
 executable is missing. These external tools are never bulk-installed at startup.
+
+## Language servers, linting and formatting
+
+Restart the development editor after updating the configuration. Tools are
+optional and resolve in this order: project environment, PATH, then isolated
+Mason packages. Open `:LanguageTools` to see available/missing commands.
+
+Explicit provisioning through Mason:
+
+    :LanguageToolsInstall bash ansible
+
+Omit the groups to install the tools for all five configured groups: `terraform`,
+`yaml`, `helm`, `bash`, `ansible`. This refreshes Mason's registry and installs
+missing packages. `:Mason` provides the package UI; `:MasonUpdate` refreshes its
+catalog explicitly. Restart after installing tools. Ordinary startup never
+installs or updates them. Terraform/OpenTofu and Helm CLIs remain externally
+managed; Ansible's CLI can use the fresh ansible-lint environment.
+
+Formatting on save is enabled for Terraform/variable files, `sh`/Bash and ordinary
+YAML/Ansible files when the selected formatter is available. `Space mp` formats
+manually or formats a visual range. `Space l` triggers linting. Helm/Go templates
+and Jinja-containing YAML are protected on both formatting paths.
+
+Use `:FormatDisable` / `:FormatEnable` for the current buffer, or append `!` for
+the global switch. A project `.nvim-noformat` marker disables both save and
+manual formatting. Existing formatter/project ignore configuration is respected.
+Missing or failed optional formatters allow saving.
+
+Existing LSP navigation, hover, rename, code-action and `Space rs` restart keys
+are restored on attachment. See [language ownership, setup and checks](docs/languages.md).
 
 ## Syntax and textobjects
 
@@ -103,11 +135,16 @@ the unchanged daily installation.
 
 ## Checks
 
-    python3 scripts/test-foundation.py --navigation --completion --syntax
+    python3 scripts/test-foundation.py --navigation --completion --syntax --languages
+    python3 scripts/test-languages.py
 
 The syntax integration tests require the priority parsers to have been
 explicitly built in the development profile first. Omit `--syntax` for checks
 that do not need the parser fixtures.
+
+The separate real-language check requires the selected tools to have been
+installed explicitly. It operates only on disposable files under `.profile/`;
+macOS sandboxed runs may need permission for language-server file watchers.
 
 This uses copied checkouts, local Git sources and isolated paths under
 `.audit-work/`. It exercises actual startup, offline startup, missing optional
@@ -123,6 +160,7 @@ and the [original foundation checkpoint](docs/foundation.md).
 - [Navigation and Git: mappings, validation and limits](docs/navigation-git.md)
 - [Completion, snippets and local source metrics](docs/completion.md)
 - [Supported syntax and textobjects](docs/syntax.md)
+- [Language servers, Mason, linting and formatting](docs/languages.md)
 - [All 46 plugins: evidence and proposed actions](docs/plugin-audit.md)
 - [Keybindings and before/after preservation plan](docs/keybinding-audit.md)
 - [lazy.nvim versus vim.pack: experiments and recommendation](docs/plugin-manager-comparison.md)

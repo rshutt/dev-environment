@@ -15,6 +15,7 @@ parser.add_argument("--network-smoke", action="store_true", help="Fresh candidat
 parser.add_argument("--navigation", action="store_true", help="Also exercise explorer, pickers and Git fixtures")
 parser.add_argument("--completion", action="store_true", help="Also exercise completion, snippet jumps and local metrics")
 parser.add_argument("--syntax", action="store_true", help="Also exercise syntax with missing and copied priority parsers")
+parser.add_argument("--languages", action="store_true", help="Also exercise language policy, tool precedence and formatting safeguards")
 args = parser.parse_args()
 base = repo / ".audit-work" / "foundation"
 base.mkdir(parents=True, exist_ok=True)
@@ -87,7 +88,7 @@ def environment(profile, mode):
         env["GIT_CONFIG_COUNT"] = str(len(json.loads(original_lock)))
         for i, name in enumerate(json.loads(original_lock)):
             env[f"GIT_CONFIG_KEY_{i}"] = f"url.file://{sources / name}.insteadOf"
-            env[f"GIT_CONFIG_VALUE_{i}"] = inventory[name]["origin"]
+            env[f"GIT_CONFIG_VALUE_{i}"] = {"mason.nvim": "https://github.com/mason-org/mason.nvim.git"}.get(name, inventory[name]["origin"])
     blocked = profile / "blocked-git.log"
     blocked.write_text("")
     env["FOUNDATION_NETWORK_LOG"] = str(blocked)
@@ -227,6 +228,17 @@ def run(profile, name, mode="normal", full=True, custom=None, expected_error=Non
         assert syntax_process.returncode == 0 and syntax["ok"], syntax
         assert not (profile / "blocked-git.log").read_text(), "Syntax startup attempted a Git network operation"
         report["syntax"] = syntax
+    if full and args.languages:
+        language_env = environment(profile, "minimal")
+        language_env["LANGUAGE_POLICY_NAME"] = name
+        language_env["LANGUAGE_POLICY_REPORT"] = str(profile / (name + "-language-policy.json"))
+        policy_process = command([str(profile / "scripts/nvim-dev"), "--headless", "-i", "NONE",
+                                  "+lua dofile(vim.fn.stdpath('config') .. '/tests/language-policy.lua')"], language_env, check=False)
+        (profile / (name + "-language-policy.log")).write_text(policy_process.stdout + policy_process.stderr)
+        policy = json.loads(Path(language_env["LANGUAGE_POLICY_REPORT"]).read_text())
+        assert policy_process.returncode == 0 and policy["ok"], policy
+        assert not (profile / "blocked-git.log").read_text(), "Language policy attempted a network operation"
+        report["language_policy"] = policy
     results["cases"].append(report)
     print(name, "passed", flush=True)
 
@@ -325,6 +337,6 @@ if args.completion:
 assert snapshot() == before, "Live configuration changed"
 assert (repo / "lazy-lock.json").read_bytes() == original_lock, "Tests changed the candidate lock"
 results.update(live_config_unchanged=True, candidate_lock_unchanged=True)
-target = repo / "docs" / ("syntax-test-results.json" if args.syntax else "completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
+target = repo / "docs" / ("language-test-results.json" if args.languages else "syntax-test-results.json" if args.syntax else "completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
 target.write_text(json.dumps(results, indent=2) + "\n")
 print("Results:", target)

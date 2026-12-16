@@ -1,0 +1,98 @@
+{
+  "clients": {
+    "terraformls": {
+      "name": "terraformls",
+      "version": {
+        "version": "0.39.1",
+        "name": "terraform-ls"
+      },
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b"
+    },
+    "yamlls": {
+      "name": "yamlls",
+      "version": {
+        "version": "2.0.0",
+        "name": "yaml-language-server"
+      },
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b"
+    },
+    "bashls": {
+      "name": "bashls",
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b"
+    },
+    "ansiblels": {
+      "name": "ansiblels",
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b/ansible"
+    },
+    "helm_ls": {
+      "name": "helm_ls",
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b/standalone-chart"
+    }
+  },
+  "checks": [
+    "Mason retains PATH precedence",
+    "Mason automatic refresh disabled",
+    "five language groups deduplicate to ten packages",
+    "shell filetype sh",
+    "bashls attaches",
+    "bashls receives snippet capabilities",
+    "bashls does not own formatting",
+    "server ShellCheck disabled",
+    "restored LSP mapping gR",
+    "restored LSP mapping gD",
+    "restored LSP mapping gd",
+    "restored LSP mapping gi",
+    "restored LSP mapping gt",
+    "restored LSP mapping K",
+    "restored LSP mapping  ca",
+    "restored LSP mapping  rn",
+    "restored LSP mapping  rs",
+    "shfmt on save",
+    "ShellCheck diagnostics arrive",
+    "one ShellCheck namespace has zero-based location",
+    "real Bash definition response",
+    "restart creates a new client",
+    "visual manual formatting changes selected line",
+    "visual manual formatting leaves unselected block alone",
+    "yamlls attaches",
+    "yamlls receives snippet capabilities",
+    "yamlls does not own formatting",
+    "plain YAML is not Ansible",
+    "YAML formats on save with project configuration",
+    "YAML syntax diagnostics arrive",
+    "Prettier ignores respected",
+    "buffer opt-out applies to save and manual",
+    "manual format restored",
+    "project opt-out shared by both paths",
+    "standalone chart detected outside charts directory",
+    "helm_ls attaches",
+    "helm_ls receives snippet capabilities",
+    "helm_ls does not own formatting",
+    "Helm is not also attached to generic YAML",
+    "Helm save/manual preserve bytes",
+    "template guard independent of chart path",
+    "role task detected as Ansible",
+    "ansiblels attaches",
+    "ansiblels receives snippet capabilities",
+    "ansiblels does not own formatting",
+    "Ansible server lint disabled",
+    "Ansible has a working isolated CLI",
+    "Ansible has no generic YAML client",
+    "Ansible module documentation responds",
+    "ordinary Ansible YAML formats",
+    "real ansible-lint diagnostic arrives",
+    "Ansible Jinja protected on both paths",
+    "content detects flat playbook",
+    "terraformls attaches",
+    "terraformls receives snippet capabilities",
+    "terraformls does not own formatting",
+    "Terraform formats on save",
+    "real Terraform completion response",
+    "TFLint diagnostic arrives",
+    "TFLint location corrected to zero based",
+    "TFLint has one diagnostic owner"
+  ],
+  "messages": "\nFormatting is disabled\nProject formatting is disabled by .nvim-noformat\nTemplate formatting is protected\nTemplate formatting is protected\nTemplate formatting is protected",
+  "ok": true,
+  "live_config_unchanged": true
+}

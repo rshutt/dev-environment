@@ -1,6 +1,6 @@
 # Keybinding audit and preservation plan
 
-14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; Tree-sitter selection/movement/swap/repeat keys are restored; remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
+14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; Tree-sitter selection/movement/swap/repeat keys are restored; remaining LSP, manual format and lint mappings are restored in the first language stage. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
 
 ## Conflicts and intentional overrides
 
@@ -45,7 +45,7 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `<leader>dt` | [D]oing: [T]oggle | lazy key trigger | `lua/randall/plugins/adhd.lua` | Preserve intent; implementation pending |
 | n | `<leader>wr` | Restore session for cwd | global | `lua/randall/plugins/auto-session.lua`:13 | Preserve intent; implementation pending |
 | n | `<leader>ws` | Save session for auto session root dir | global | `lua/randall/plugins/auto-session.lua`:14 | Preserve intent; implementation pending |
-| n,v | `<leader>mp` | Format file or range (in visual mode) | global | `lua/randall/plugins/formatting.lua`:48 | Preserve intent; implementation pending |
+| n,v | `<leader>mp` | Format file or range (in visual mode) | global | `lua/randall/plugins/formatting.lua`:48 | Restored through shared Conform policy, with save/manual opt-outs and template guards |
 | n | `]h` | Next Hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `[h` | Prev Hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `<leader>hs` | Stage hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
@@ -62,7 +62,7 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `<leader>hD` | Diff this ~ | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
 | o,x | `ih` | Gitsigns select hunk | Git-attached buffer | `lua/randall/plugins/gitsigns.lua`:9 | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `<leader>lg` | Open lazy git | lazy key trigger | `lua/randall/plugins/lazygit.lua` | Restored in config/git.lua; LazyGit executable remains optional |
-| n | `<leader>l` | Trigger linting for current file | global | `lua/randall/plugins/linting.lua`:27 | Preserve intent; implementation pending |
+| n | `<leader>l` | Trigger linting for current file | global | `lua/randall/plugins/linting.lua`:27 | Restored through the current language lint owner; missing tools explained |
 | n | `<leader>ee` | Toggle file explorer | global | `lua/randall/plugins/nvim-tree.lua`:48 | Restored in navigation stage with the same keys |
 | n | `<leader>ef` | Toggle file explorer on current file | global | `lua/randall/plugins/nvim-tree.lua`:49 | Restored in navigation stage with the same keys |
 | n | `<leader>ec` | Collapse file explorer | global | `lua/randall/plugins/nvim-tree.lua`:50 | Restored in navigation stage with the same keys |
@@ -100,19 +100,19 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `<leader>gw` | Git write | global | `lua/randall/plugins/vim-fugitive.lua`:10 | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `<leader>gs` | Git status | global | `lua/randall/plugins/vim-fugitive.lua`:11 | Restored in config/git.lua; LazyGit executable remains optional |
 | n | `<leader>sm` | Maximize/minimize a split | lazy key trigger | `lua/randall/plugins/vim-maximizer.lua` | Preserve intent; implementation pending |
-| n | `gR` | Show LSP references | LSP-attached buffer | `lua/randall/lsp.lua`:11 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
-| n | `gD` | Go to declaration | LSP-attached buffer | `lua/randall/lsp.lua`:14 | Preserve intent; implementation pending |
-| n | `gd` | Show LSP definition | LSP-attached buffer | `lua/randall/lsp.lua`:17 | Preserve intent; implementation pending |
-| n | `gi` | Show LSP implementations | LSP-attached buffer | `lua/randall/lsp.lua`:20 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
-| n | `gt` | Show LSP type definitions | LSP-attached buffer | `lua/randall/lsp.lua`:23 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
-| n,v | `<leader>ca` | See available code actions | LSP-attached buffer | `lua/randall/lsp.lua`:26 | Preserve intent; implementation pending |
-| n | `<leader>rn` | Smart rename | LSP-attached buffer | `lua/randall/lsp.lua`:29 | Preserve intent; implementation pending |
-| n | `<leader>D` | Show buffer diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:32 | Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global |
-| n | `<leader>d` | Show line diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:35 | Implemented globally in core/diagnostics.lua for all diagnostic producers |
-| n | `[d` | Go to previous diagnostic | LSP-attached buffer | `lua/randall/lsp.lua`:38 | Implemented globally in core/diagnostics.lua for all diagnostic producers |
-| n | `]d` | Go to next diagnostic | LSP-attached buffer | `lua/randall/lsp.lua`:43 | Implemented globally in core/diagnostics.lua for all diagnostic producers |
-| n | `K` | Show documentation for what is under cursor | LSP-attached buffer | `lua/randall/lsp.lua`:48 | Preserve intent; implementation pending |
-| n | `<leader>rs` | Restart LSP | LSP-attached buffer | `lua/randall/lsp.lua`:51 | Preserve intent; implementation pending |
+| n | `gR` | Show LSP references | LSP-attached buffer | `lua/randall/lsp.lua`:11 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `gD` | Go to declaration | LSP-attached buffer | `lua/randall/lsp.lua`:14 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `gd` | Show LSP definition | LSP-attached buffer | `lua/randall/lsp.lua`:17 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `gi` | Show LSP implementations | LSP-attached buffer | `lua/randall/lsp.lua`:20 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `gt` | Show LSP type definitions | LSP-attached buffer | `lua/randall/lsp.lua`:23 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n,v | `<leader>ca` | See available code actions | LSP-attached buffer | `lua/randall/lsp.lua`:26 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `<leader>rn` | Smart rename | LSP-attached buffer | `lua/randall/lsp.lua`:29 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `<leader>D` | Show buffer diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:32 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `<leader>d` | Show line diagnostics | LSP-attached buffer | `lua/randall/lsp.lua`:35 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `[d` | Go to previous diagnostic | LSP-attached buffer | `lua/randall/lsp.lua`:38 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `]d` | Go to next diagnostic | LSP-attached buffer | `lua/randall/lsp.lua`:43 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `K` | Show documentation for what is under cursor | LSP-attached buffer | `lua/randall/lsp.lua`:48 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
+| n | `<leader>rs` | Restart LSP | LSP-attached buffer | `lua/randall/lsp.lua`:51 | Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages |
 | n | `<C-]>` | nvim-tree: CD | plugin default (local context) | `nvim-tree.lua/lua/nvim-tree/keymap.lua`:60 | Preserve intent; implementation pending |
 | n | `<C-e>` | nvim-tree: Open: In Place | plugin default (local context) | `nvim-tree.lua/lua/nvim-tree/keymap.lua`:61 | Preserve intent; implementation pending |
 | n | `<C-k>` | nvim-tree: Info | plugin default (local context) | `nvim-tree.lua/lua/nvim-tree/keymap.lua`:62 | Preserve intent; implementation pending |
