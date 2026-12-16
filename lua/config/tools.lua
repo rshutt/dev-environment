@@ -1,0 +1,135 @@
+local M = {}
+local function usable(path)
+  if vim.fn.executable(path) ~= 1 then return end
+  local real = vim.uv.fs_realpath(path) or path
+  for _, directory in ipairs({ "~/.config/nvim", "~/.local/share/nvim", "~/.local/state/nvim", "~/.cache/nvim" }) do
+    directory = vim.fn.expand(directory)
+    if real:sub(1, #directory + 1) == directory .. "/" then return end
+  end
+  return path
+end
+
+function M.mason_root()
+  return vim.fs.joinpath(vim.fn.stdpath("data"), "mason")
+end
+
+function M.resolve(command, directory)
+  directory = directory or vim.fn.getcwd()
+  local boundary = vim.fs.root(directory, { ".git", "ansible.cfg", "Chart.yaml", "package.json", "pyproject.toml" }) or directory
+  local current = directory
+  while current do
+    for _, subdir in ipairs({ ".venv/bin", "node_modules/.bin", ".tools/bin" }) do
+      local found = usable(vim.fs.joinpath(current, subdir, command))
+      if found then return found, "project" end
+    end
+    if current == boundary then break end
+    local parent = vim.fs.dirname(current)
+    if parent == current then break end
+    current = parent
+  end
+  local mason_bin = vim.fs.joinpath(M.mason_root(), "bin")
+  for _, entry in ipairs(vim.split(vim.env.PATH or "", ":", { plain = true, trimempty = true })) do
+    if vim.fs.normalize(entry) ~= mason_bin then
+      local found = usable(vim.fs.joinpath(entry, command))
+      if found then return found, "PATH" end
+    end
+  end
+  local found = usable(vim.fs.joinpath(mason_bin, command))
+  if found then return found, "Mason" end
+  if command == "ansible" or command == "ansible-doc" or command == "ansible-playbook" then
+    found = usable(vim.fs.joinpath(M.mason_root(), "packages", "ansible-lint", "venv", "bin", command))
+    if found then return found, "Mason ansible-lint environment" end
+  end
+end
+
+function M.terraform(directory)
+  local markers = vim.fs.find({ ".opentofu-version", ".tofu-version", ".terraform-version" }, { path = directory, upward = true })
+  local preferred = markers[1] and (vim.fs.basename(markers[1]) == ".terraform-version" and "terraform" or "tofu")
+  if preferred then return M.resolve(preferred, directory) end
+  return M.resolve("terraform", directory) or M.resolve("tofu", directory)
+end
+
+function M.environment(directory)
+  local paths = { vim.fs.joinpath(directory or vim.fn.getcwd(), "node_modules/.bin"), vim.fs.joinpath(directory or vim.fn.getcwd(), ".venv/bin") }
+  for _, entry in ipairs(vim.split(vim.env.PATH or "", ":", { plain = true, trimempty = true })) do
+    if not entry:find(vim.fn.expand("~/.local/share/nvim") .. "/", 1, true) then paths[#paths + 1] = entry end
+  end
+  paths[#paths + 1] = vim.fs.joinpath(M.mason_root(), "bin")
+  paths[#paths + 1] = vim.fs.joinpath(M.mason_root(), "packages", "ansible-lint", "venv", "bin")
+  return { PATH = table.concat(paths, ":") }
+end
+
+function M.packages(groups)
+  local packages, seen = {}, {}
+  local definitions = require("languages").all()
+  for _, group in ipairs(#groups > 0 and groups or require("languages").names) do
+    assert(definitions[group], "Unknown language group: " .. group)
+    for _, name in ipairs(definitions[group].packages) do
+      if not seen[name] then packages[#packages + 1], seen[name] = name, true end
+    end
+  end
+  return packages
+end
+
+function M.install(groups)
+  local ok, packages = pcall(M.packages, groups)
+  if not ok then vim.notify(packages, vim.log.levels.WARN); return end
+  -- Registry/download work happens only inside this explicit command.
+  require("mason-registry").update(vim.schedule_wrap(function(success)
+    if not success then vim.notify("Mason registry update failed. See :MasonLog.", vim.log.levels.WARN); return end
+    local registry = require("mason-registry")
+    for _, name in ipairs(packages) do
+      local found, package = pcall(registry.get_package, name)
+      if found and not package:is_installed() and not package:is_installing() then package:install()
+      elseif not found then vim.notify("Mason package unavailable: " .. name, vim.log.levels.WARN) end
+    end
+    vim.cmd("Mason")
+  end))
+end
+
+function M.show()
+  local directory = vim.fs.dirname(vim.api.nvim_buf_get_name(0)) or vim.fn.getcwd()
+  local lines = { "Tool precedence: project → PATH → isolated Mason" }
+  for _, command in ipairs({ "terraform-ls", "terraform", "tofu", "tflint", "yaml-language-server", "helm_ls", "helm", "bash-language-server", "shellcheck", "shfmt", "ansible-language-server", "ansible", "ansible-lint", "prettier" }) do
+    local path, source = M.resolve(command, directory)
+    lines[#lines + 1] = command .. ": " .. (path and (path .. " [" .. source .. "]") or "missing")
+  end
+  vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO, { title = "Language tools" })
+end
+
+function M.setup()
+  local root = M.mason_root()
+  require("config.profile").assert_inside(root)
+  for _, subdir in ipairs({ "bin", "packages", "share", "registries" }) do
+    local path = vim.fs.joinpath(root, subdir)
+    require("config.profile").assert_inside(path)
+    if vim.fn.isdirectory(path) == 1 then
+      for name in vim.fs.dir(path) do require("config.profile").assert_inside(vim.fs.joinpath(path, name)) end
+    end
+  end
+  -- These variables affect this candidate and its children only. Keep package
+  -- manager/runtime caches inside the checkout without changing HOME.
+  local cache, data = vim.fn.stdpath("cache"), vim.fn.stdpath("data")
+  local variables = {
+    npm_config_cache = vim.fs.joinpath(cache, "npm"), PIP_CACHE_DIR = vim.fs.joinpath(cache, "pip"),
+    UV_CACHE_DIR = vim.fs.joinpath(cache, "uv"), GOCACHE = vim.fs.joinpath(cache, "go-build"),
+    GOMODCACHE = vim.fs.joinpath(cache, "go-mod"), GOPATH = vim.fs.joinpath(data, "go"),
+    ANSIBLE_HOME = vim.fs.joinpath(data, "ansible"), ANSIBLE_LOCAL_TEMP = vim.fs.joinpath(cache, "ansible", "tmp"),
+    HELM_CACHE_HOME = vim.fs.joinpath(cache, "helm"), HELM_CONFIG_HOME = vim.fs.joinpath(data, "helm", "config"),
+    HELM_DATA_HOME = vim.fs.joinpath(data, "helm", "data"), TFLINT_PLUGIN_DIR = vim.fs.joinpath(data, "tflint", "plugins"),
+    TF_PLUGIN_CACHE_DIR = vim.fs.joinpath(cache, "terraform", "plugins"),
+  }
+  for key, path in pairs(variables) do
+    require("config.profile").assert_inside(path)
+    vim.fn.mkdir(path, "p")
+    vim.env[key] = path
+  end
+  vim.env.CHECKPOINT_DISABLE = "1" -- Terraform's background update check/cache.
+  require("mason").setup({ install_root_dir = root, PATH = "skip", registry_cache = { refresh = false },
+    ui = { icons = { package_installed = "✓", package_pending = "➜", package_uninstalled = "✗" } } })
+  vim.api.nvim_create_user_command("LanguageToolsInstall", function(args) M.install(args.fargs) end,
+    { nargs = "*", complete = function() return require("languages").names end, desc = "Explicitly install selected language tools through Mason" })
+  vim.api.nvim_create_user_command("LanguageTools", M.show, { desc = "Show resolved and missing language tools" })
+end
+
+return M

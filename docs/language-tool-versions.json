@@ -1,0 +1,119 @@
+{
+  "platform": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "neovim": "0.13.0",
+  "mason_packages": {
+    "helm-ls": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:github/mrjosh/helm-ls@v0.5.5"
+    },
+    "prettier": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:npm/prettier@3.10.2"
+    },
+    "ansible-language-server": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:npm/%40ansible/ansible-language-server@26.6.0"
+    },
+    "terraform-ls": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:generic/hashicorp/terraform-ls@v0.39.1"
+    },
+    "tflint": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:github/terraform-linters/tflint@v0.66.0"
+    },
+    "yaml-language-server": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:npm/yaml-language-server@2.0.0"
+    },
+    "ansible-lint": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:pypi/ansible-lint@26.11.1"
+    },
+    "bash-language-server": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:npm/bash-language-server@5.8.1"
+    },
+    "shellcheck": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:github/vscode-shellcheck/shellcheck-binaries@v0.11.0"
+    },
+    "shfmt": {
+      "registry": "2026-12-16-main-bottle",
+      "source": "pkg:github/mvdan/sh@v3.15.0"
+    }
+  },
+  "runtime_versions": {
+    "ansible-language-server": {
+      "source": "installed npm package.json",
+      "version": "26.6.0"
+    },
+    "prettier": {
+      "source": "Mason",
+      "version": "3.10.2"
+    },
+    "ansible-lint": {
+      "source": "Mason",
+      "version": "ansible-lint 26.11.1 using ansible-core:2.22.1 ansible-compat:26.11.1 ruamel-yaml:0.19.1"
+    },
+    "terraform": {
+      "source": "PATH",
+      "version": "Terraform v1.14.3"
+    },
+    "terraform-ls": {
+      "source": "Mason",
+      "version": "0.39.1"
+    },
+    "ansible": {
+      "source": "Mason ansible-lint environment",
+      "version": "ansible [core 2.22.1]"
+    },
+    "node": {
+      "source": "PATH",
+      "version": "v26.15.0"
+    },
+    "helm": {
+      "source": "PATH",
+      "version": "v4.3.3+gcd79a89"
+    },
+    "tflint": {
+      "source": "Mason",
+      "version": "TFLint version 0.66.0"
+    },
+    "yaml-language-server": {
+      "source": "installed npm package.json",
+      "version": "2.0.0"
+    },
+    "helm_ls": {
+      "source": "Mason",
+      "version": "Helm-ls version: master"
+    },
+    "bash-language-server": {
+      "source": "Mason",
+      "version": "5.8.1"
+    },
+    "shellcheck": {
+      "source": "Mason",
+      "version": "ShellCheck - shell script analysis tool"
+    },
+    "shfmt": {
+      "source": "Mason",
+      "version": "v3.15.0"
+    }
+  },
+  "startup_installs": false,
+  "opentofu_binary_tested": false,
+  "server_handshake_versions": {
+    "yamlls": {
+      "name": "yaml-language-server",
+      "version": "2.0.0"
+    },
+    "terraformls": {
+      "name": "terraform-ls",
+      "version": "0.39.1"
+    }
+  }
+}

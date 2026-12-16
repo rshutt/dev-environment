@@ -136,7 +136,7 @@ for item in inventory:
 
 intro = """# Plugin audit
 
-Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [foundation](foundation.md) and [navigation/Git stage](navigation-git.md) now implement core editing, the explorer, pickers and Git workflows. [Completion/snippets and local source counts](completion.md) are also implemented. [Supported syntax and textobjects](syntax.md) are also implemented; language/formatting modules are upcoming stages.
+Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [foundation](foundation.md) and [navigation/Git stage](navigation-git.md) now implement core editing, the explorer, pickers and Git workflows. [Completion/snippets and local source counts](completion.md) are also implemented. [Supported syntax and textobjects](syntax.md) are also implemented; the first [language/formatting stage](languages.md) implements Terraform, YAML/Helm, Bash and Ansible. Other language modules remain upcoming.
 
 All 46 checkout HEADs matched the lockfile. A matching lock does not establish support for Neovim 0.13, clean worktrees, available external tools or matching parser binaries. The original source-path namespace appears only as evidence; new modules will use neutral names.
 
@@ -264,12 +264,18 @@ for m in maps:
         after = "Restored through startup-loaded vim-tmux-navigator"
     if m["source"] == "lua/randall/lsp.lua" and m["lhs"] in ("gR", "gi", "gt", "<leader>D"):
         after = "Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global"
+    if m["source"] == "lua/randall/lsp.lua":
+        after = "Restored with native LSP APIs; picker and diagnostic keys retained from earlier stages"
+    if m["source"] == "lua/randall/plugins/formatting.lua":
+        after = "Restored through shared Conform policy, with save/manual opt-outs and template guards"
+    if m["source"] == "lua/randall/plugins/linting.lua":
+        after = "Restored through the current language lint owner; missing tools explained"
     if "Tree-sitter" in m["context"] or m["source"] == "lua/randall/plugins/nvim-treesitter-text-objects.lua": after = "Restored with supported main APIs and native node selection; capture availability varies by language"
     if "Dressing" in m["context"]: after = "Compare replacement UI keys before removing Dressing"
     key_rows.append([mode, f'`{m["lhs"]}`', desc, m["context"], f'`{m["source"]}`' + (f':{m["line"]}' if m.get("line") else ""), after])
 keyintro = """# Keybinding audit and preservation plan
 
-14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; Tree-sitter selection/movement/swap/repeat keys are restored; remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
+14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; Tree-sitter selection/movement/swap/repeat keys are restored; remaining LSP, manual format and lint mappings are restored in the first language stage. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
 
 ## Conflicts and intentional overrides
 

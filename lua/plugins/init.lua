@@ -4,4 +4,5 @@ return {
   { import = "plugins.git" },
   { import = "plugins.completion" },
   { import = "plugins.syntax" },
+  { import = "plugins.languages" },
 }

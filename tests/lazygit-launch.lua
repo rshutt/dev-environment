@@ -6,7 +6,9 @@ local ok, err = xpcall(function()
   local previous = vim.env.CONFIG_DIR
   local mapping = vim.fn.maparg(" lg", "n", false, true)
   mapping.callback()
-  assert(vim.wait(3000, function() return vim.fn.filereadable(vim.env.FAKE_LAZYGIT_TRACE) == 1 end), "LazyGit recording job did not run")
+  assert(vim.wait(3000, function()
+    return vim.fn.filereadable(vim.env.FAKE_LAZYGIT_TRACE) == 1 and #vim.fn.readfile(vim.env.FAKE_LAZYGIT_TRACE) >= 3
+  end), "LazyGit recording job did not finish writing its arguments")
   local lines = vim.fn.readfile(vim.env.FAKE_LAZYGIT_TRACE)
   local path = vim.g.lazygit_config_file_path
   assert(lines[1] == vim.fs.dirname(path), "child config/state directory escaped profile")

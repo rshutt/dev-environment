@@ -81,8 +81,12 @@ local function exercise()
   require("core.autocmds").setup()
   check("autocmd setup does not duplicate hooks", #vim.api.nvim_get_autocmds({ group = "EditorCore", event = "TextYankPost" }) == 1)
   check("no content changed", vim.deep_equal(vim.api.nvim_buf_get_lines(0, 0, -1, true), { "text to yank", "unchanged content" }))
-  check("no attached language servers yet", #vim.lsp.get_clients() == 0)
-  check("no formatting wired before language stage", #vim.api.nvim_get_autocmds({ event = "BufWritePre" }) == 0)
+  local allowed_servers = {}
+  for _, spec in pairs(require("languages").all()) do allowed_servers[spec.server] = true end
+  for _, client in ipairs(vim.lsp.get_clients()) do
+    check("only explicitly configured server starts: " .. client.name, allowed_servers[client.name])
+  end
+  check("one formatting coordinator", #vim.api.nvim_get_autocmds({ event = "BufWritePre", group = "Conform" }) == 1)
   check("no startup errors", vim.v.errmsg == "")
   -- Lazy intentionally does not open its dashboard in a headless process.
   -- The management window is exercised separately with a real terminal UI.
