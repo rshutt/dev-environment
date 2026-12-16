@@ -1,6 +1,6 @@
 # Keybinding audit and preservation plan
 
-14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion and remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
+14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
 
 ## Conflicts and intentional overrides
 
@@ -184,13 +184,13 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `cS` | Change a surrounding pair, putting replacements on new lines | plugin default (local context) | `nvim-surround/plugin/nvim-surround.lua`:56 | Preserve intent; implementation pending |
 | x | `S` | Add a surrounding pair around a visual selection | plugin default (local context) | `nvim-surround/plugin/nvim-surround.lua`:61 | Preserve intent; implementation pending |
 | x | `gS` | Add a surrounding pair around a visual selection, on new lines | plugin default (local context) | `nvim-surround/plugin/nvim-surround.lua`:64 | Preserve intent; implementation pending |
-| i | `<C-Space>` | <cmp.mapping.complete()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
-| i | `<C-b>` | <cmp.mapping.scroll_docs()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
-| i | `<C-e>` | <cmp.mapping.abort()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
-| i | `<C-f>` | <cmp.mapping.scroll_docs()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
-| i | `<C-j>` | <cmp.mapping.select_next_item()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
-| i | `<C-k>` | <cmp.mapping.select_prev_item()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
-| i | `<CR>` | <cmp.mapping.confirm()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Preserve intent; implementation pending |
+| i | `<C-Space>` | <cmp.mapping.complete()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-b>` | <cmp.mapping.scroll_docs()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-e>` | <cmp.mapping.abort()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-f>` | <cmp.mapping.scroll_docs()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-j>` | <cmp.mapping.select_next_item()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-k>` | <cmp.mapping.select_prev_item()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<CR>` | <cmp.mapping.confirm()> | completion insert menu | `lua/randall/plugins/nvim-cmp.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
 | n,x,o | `]C` | Next class end | Tree-sitter move/goto_next_end (declared; broken setup) | `lua/randall/plugins/nvim-treesitter-text-objects.lua` | Preserve intended key after supported API migration; currently unverified |
 | n,x,o | `]F` | Next function call end | Tree-sitter move/goto_next_end (declared; broken setup) | `lua/randall/plugins/nvim-treesitter-text-objects.lua` | Preserve intended key after supported API migration; currently unverified |
 | n,x,o | `]I` | Next conditional end | Tree-sitter move/goto_next_end (declared; broken setup) | `lua/randall/plugins/nvim-treesitter-text-objects.lua` | Preserve intended key after supported API migration; currently unverified |
@@ -363,12 +363,12 @@ timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior
 | n | `<C-k>` | TmuxNavigate up | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
 | n | `<C-l>` | TmuxNavigate right | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
 | n | `<C-\>` | TmuxNavigate previous | default; terminal h/j/k/l only under tmux/FZF guard | `vim-tmux-navigator/plugin/tmux_navigator.vim` | Restored through startup-loaded vim-tmux-navigator |
-| i | `<Down>` | next item, Select behavior | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
-| i | `<Up>` | previous item, Select behavior | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
-| i | `<C-n>` | next item or trigger completion | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
-| i | `<C-p>` | previous item or trigger completion | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
-| i | `<C-y>` | confirm select=false | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
-| i | `<C-e>` | abort override | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Preserve intent; implementation pending |
+| i | `<Down>` | next item, Select behavior | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<Up>` | previous item, Select behavior | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-n>` | next item or trigger completion | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-p>` | previous item or trigger completion | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-y>` | confirm select=false | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
+| i | `<C-e>` | abort override | cmp insert preset (overrides take precedence) | `nvim-cmp/lua/cmp/config/mapping.lua` | Restored in config/completion.lua; added local snippet Tab/Shift-Tab jumps and source metrics |
 | i | `<CR>` | paired newline (completion also maps CR) | autopairs insert defaults | `nvim-autopairs/lua/nvim-autopairs.lua` | Preserve intent; implementation pending |
 | i | `<BS>` | paired backspace | autopairs insert defaults | `nvim-autopairs/lua/nvim-autopairs.lua` | Preserve intent; implementation pending |
 | n | `e` | new file | Alpha dashboard button | `lua/randall/plugins/alpha.lua` | Preserve intent; implementation pending |
