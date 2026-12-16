@@ -1,0 +1,149 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "neovim": "0.13.0",
+  "tree_sitter_cli": "0.27.3",
+  "cli_archive_sha256": "81bf1414c73c7256cf30bf4c82a9f962b1aee49fa610ff540c5459d02fffba28",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "parser_count": 19,
+  "parsers": [
+    {
+      "language": "bash",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "repository": "https://github.com/tree-sitter/tree-sitter-bash",
+      "location": null,
+      "sha256": "2df9728ebe50a2f1aa55ce318ad2ae1463abc883c168ad5f2ef09b702755b02b"
+    },
+    {
+      "language": "dockerfile",
+      "revision": "971acdd908568b4531b0ba28a445bf0bb720aba5",
+      "repository": "https://github.com/camdencheek/tree-sitter-dockerfile",
+      "location": null,
+      "sha256": "c4a1e63bc3767fdb340cbeef0028b82bfae95ee2fc88ce7f962326ec1aac18ea"
+    },
+    {
+      "language": "go",
+      "revision": "228db229cbf039a2adddb7c74fae11a45c11cbc4",
+      "repository": "https://github.com/stefanvanburen/tree-sitter-go",
+      "location": null,
+      "sha256": "067fc218576ff66db4744028d44e3a7fc2c53f4dcea3f3c815acb801b67f9f97"
+    },
+    {
+      "language": "gomod",
+      "revision": "2e886870578eeba1927a2dc4bd2e2b3f598c5f9a",
+      "repository": "https://github.com/camdencheek/tree-sitter-go-mod",
+      "location": null,
+      "sha256": "41905963d1384c3607581edb1c41f7df27784fa71106d322d8f9f29d4af90790"
+    },
+    {
+      "language": "gotmpl",
+      "revision": "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde",
+      "repository": "https://github.com/ngalaiko/tree-sitter-go-template",
+      "location": null,
+      "sha256": "b24a50f068c34a35a4243d231850fa85a5ed74ae3f55efab95988ef8f874c5c8"
+    },
+    {
+      "language": "gowork",
+      "revision": "949a8a470559543857a62102c84700d291fc984c",
+      "repository": "https://github.com/omertuc/tree-sitter-go-work",
+      "location": null,
+      "sha256": "b261a0332e4784a008509e804f2ca9016f5bac2b0aed981ddf30e8024ccd764e"
+    },
+    {
+      "language": "hcl",
+      "revision": "64ad62785d442eb4d45df3a1764962dafd5bc98b",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-hcl",
+      "location": null,
+      "sha256": "4ac3a7ecea41a3ce638016665b9a2957073226df7e0a749fb0b2ece4901e2392"
+    },
+    {
+      "language": "helm",
+      "revision": "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde",
+      "repository": "https://github.com/ngalaiko/tree-sitter-go-template",
+      "location": "dialects/helm",
+      "sha256": "54fa38920a75343143518cb779e2eac84e02377163037efe592e9496ca24cb2a"
+    },
+    {
+      "language": "javascript",
+      "revision": "58404d8cf191d69f2674a8fd507bd5776f46cb11",
+      "repository": "https://github.com/tree-sitter/tree-sitter-javascript",
+      "location": null,
+      "sha256": "affe4e3d64f6487f4db0dd77b3077aa518e7131d73825e73f83334213f7904a0"
+    },
+    {
+      "language": "json",
+      "revision": "254c42a6476413b776221e03982ac8ae159eeb72",
+      "repository": "https://github.com/tree-sitter/tree-sitter-json",
+      "location": null,
+      "sha256": "593481756aef2e323ee42978f9112e73a57cad70df2d85ef274459254dc0b6c7"
+    },
+    {
+      "language": "lua",
+      "revision": "10fe0054734eec83049514ea2e718b2a56acd0c9",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-lua",
+      "location": null,
+      "sha256": "3e7d074e0a94de30fc8e711fec0436c67df187f6b295ad70c30bdc5e628c89e2"
+    },
+    {
+      "language": "markdown",
+      "revision": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
+      "location": "tree-sitter-markdown",
+      "sha256": "60569a01ce892bef1d19c37470a054857c440d94f0e04ea788695408d65e9176"
+    },
+    {
+      "language": "markdown_inline",
+      "revision": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
+      "location": "tree-sitter-markdown-inline",
+      "sha256": "eac0efb7cc6fac2634860c893edb1e01be095882235f1cf89da22724e6968953"
+    },
+    {
+      "language": "python",
+      "revision": "v0.25.0",
+      "repository": "https://github.com/tree-sitter/tree-sitter-python",
+      "location": null,
+      "sha256": "bcf5684bf72ba1cc6aa1ba2de471cf688fc91aab1cd9aa13819fa4433ce2780a"
+    },
+    {
+      "language": "query",
+      "revision": "8e9e223812ff30854fbc912adbec696ba5f0e023",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-query",
+      "location": null,
+      "sha256": "1731c4889dd38bb2abc50b908b6a6adddbc54e214f63b51b09a76d1b8320edf4"
+    },
+    {
+      "language": "terraform",
+      "revision": "64ad62785d442eb4d45df3a1764962dafd5bc98b",
+      "repository": "https://github.com/MichaHoffmann/tree-sitter-hcl",
+      "location": "dialects/terraform",
+      "sha256": "ea15a7c7b6a29d9f18d3edfcfe48a695d9e6921802a73c37ac0e8f257d291283"
+    },
+    {
+      "language": "vim",
+      "revision": "039c8d0aa1deae00ddeb0374dd70bcc0ec56938d",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-vim",
+      "location": null,
+      "sha256": "11e5d94d7a0e83db5cce3f75c2374abdf625b4826629ecc1415e821acf2fa761"
+    },
+    {
+      "language": "vimdoc",
+      "revision": "cf5f03718e699c0e37e4f26a4417fb744c714ba2",
+      "repository": "https://github.com/neovim/tree-sitter-vimdoc",
+      "location": null,
+      "sha256": "b0c6e7ba75096760cfe5caca703e1d4f0eb4769fa4f1b8cde0e33651a6861792"
+    },
+    {
+      "language": "yaml",
+      "revision": "a1c4812a73ec5e089de8e441fdea3a921e8d5079",
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
+      "location": null,
+      "sha256": "3cfede85e93ff6bf5529ffcdaf50b963e388777c64845f21f57806001993b790"
+    }
+  ],
+  "queries_only_dependencies": [
+    "ecma",
+    "jsx"
+  ],
+  "automatic_startup_installation": false
+}

@@ -136,7 +136,7 @@ for item in inventory:
 
 intro = """# Plugin audit
 
-Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [foundation](foundation.md) and [navigation/Git stage](navigation-git.md) now implement core editing, the explorer, pickers and Git workflows. [Completion/snippets and local source counts](completion.md) are also implemented. Supported syntax and language/formatting modules are upcoming stages.
+Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [foundation](foundation.md) and [navigation/Git stage](navigation-git.md) now implement core editing, the explorer, pickers and Git workflows. [Completion/snippets and local source counts](completion.md) are also implemented. [Supported syntax and textobjects](syntax.md) are also implemented; language/formatting modules are upcoming stages.
 
 All 46 checkout HEADs matched the lockfile. A matching lock does not establish support for Neovim 0.13, clean worktrees, available external tools or matching parser binaries. The original source-path namespace appears only as evidence; new modules will use neutral names.
 
@@ -264,12 +264,12 @@ for m in maps:
         after = "Restored through startup-loaded vim-tmux-navigator"
     if m["source"] == "lua/randall/lsp.lua" and m["lhs"] in ("gR", "gi", "gt", "<leader>D"):
         after = "Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global"
-    if "Tree-sitter" in m["context"]: after = "Preserve intended key after supported API migration; currently unverified"
+    if "Tree-sitter" in m["context"] or m["source"] == "lua/randall/plugins/nvim-treesitter-text-objects.lua": after = "Restored with supported main APIs and native node selection; capture availability varies by language"
     if "Dressing" in m["context"]: after = "Compare replacement UI keys before removing Dressing"
     key_rows.append([mode, f'`{m["lhs"]}`', desc, m["context"], f'`{m["source"]}`' + (f':{m["line"]}' if m.get("line") else ""), after])
 keyintro = """# Keybinding audit and preservation plan
 
-14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
+14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion mappings are restored with new Tab/Shift-Tab snippet jumps; Tree-sitter selection/movement/swap/repeat keys are restored; remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
 
 ## Conflicts and intentional overrides
 
@@ -285,7 +285,7 @@ keyintro = """# Keybinding audit and preservation plan
 | C-k | Tree, picker insert and normal split navigation | Local tree information and picker override win over global tmux-up. Picker override also replaces default preview-right. Intentional scope difference. |
 | C-q | Telescope insert | Existing override sends selected items; default sends all. Preserve selected behavior. |
 | Space-l vs Space-lg | Normal global | Manual lint action prefixes LazyGit. Another prefix ambiguity; preserve initially and assess delay. |
-| f/F/t/T and semicolon/comma | Declared textobject config | Intended repeatable syntax-move integration; currently behind a broken/untriggered setup. Preserve only after demonstrating desired semantics. |
+| f/F/t/T and semicolon/comma | Declared textobject config | Restored with supported repeat APIs; character-find counts and operators tested. Class start keys retain native behavior in diff windows. |
 | q, d, s, c and other edit keys | Dashboard, tree, Trouble, Doing | Context-local defaults intentionally differ. Do not classify these as global collisions. |
 
 timeout=true and timeoutlen=500 are set by Which-key. Effective timeout behavior depends on exact scope and nowait. Buffer-local and global prefix interactions still require interactive confirmation; the live profile was not started.

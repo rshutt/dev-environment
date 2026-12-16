@@ -13,6 +13,8 @@
   "nerdy.nvim": { "branch": "main", "commit": "313260b2dd2054b6fc7327fe70f3e0aa06aa7cb8" },
   "nvim-cmp": { "branch": "main", "commit": "fe29aba4117227a6df637bc41e4b4fb4e98864a0" },
   "nvim-tree.lua": { "branch": "master", "commit": "61f0f36f1bca2447b5c96b7e147c20ad5aa53a70" },
+  "nvim-treesitter": { "branch": "main", "commit": "194492ac65136f5ad94e1815624cc8c2c59851c1" },
+  "nvim-treesitter-textobjects": { "branch": "main", "commit": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187" },
   "nvim-web-devicons": { "branch": "master", "commit": "f7a6f1276208888ccea56ffb0f28cf4262b6b3ba" },
   "onedark.nvim": { "branch": "master", "commit": "d2f3498662c69e5853a0a628160a979eba0b3d56" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
