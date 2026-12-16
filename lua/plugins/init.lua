@@ -3,4 +3,5 @@ return {
   { import = "plugins.navigation" },
   { import = "plugins.git" },
   { import = "plugins.completion" },
+  { import = "plugins.syntax" },
 }

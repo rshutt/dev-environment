@@ -2,20 +2,38 @@ local M = {}
 
 -- Resolve existing ancestors too: a not-yet-created directory may sit below
 -- a symlink. A lexical prefix alone would not protect the daily profile.
-local function resolve(path)
+local function resolve(path, seen)
   path = vim.fs.normalize(vim.fn.fnamemodify(path, ":p"))
+  seen = seen or {}
   local suffix = {}
-  while not vim.uv.fs_realpath(path) do
+  local resolved
+  while true do
+    resolved = vim.uv.fs_realpath(path)
+    if resolved then break end
+    -- realpath fails for dangling links too. Follow the link explicitly so
+    -- a not-yet-created external target cannot bypass the containment check.
+    local target = vim.uv.fs_readlink(path)
+    if target then
+      assert(not seen[path], "Cyclic profile symlink: " .. path)
+      seen[path] = true
+      if target:sub(1, 1) ~= "/" then target = vim.fs.joinpath(vim.fs.dirname(path), target) end
+      resolved = resolve(target, seen)
+      break
+    end
     table.insert(suffix, 1, vim.fs.basename(path))
     local parent = vim.fs.dirname(path)
     assert(parent and parent ~= path, "Cannot resolve profile path: " .. path)
     path = parent
   end
-  local resolved = vim.uv.fs_realpath(path)
   for _, part in ipairs(suffix) do
     resolved = vim.fs.joinpath(resolved, part)
   end
   return resolved
+end
+
+function M.assert_inside(path)
+  local root = resolve(vim.fn.stdpath("config"))
+  assert(resolve(path):sub(1, #root + 1) == root .. "/", "Profile path leaves this checkout: " .. path)
 end
 
 function M.check(root)

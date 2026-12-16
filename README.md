@@ -16,10 +16,10 @@ the checkout. Existing profile paths that escape through symlinks are rejected.
 The candidate includes core editing, OneDark, Lazy's management UI, nvim-tree,
 Telescope and the existing Git workflows. Restart the development editor after
 updating the configuration. Your regular `~/.config/nvim` is still the daily
-profile. Completion and snippets are available; Tree-sitter migration, formatting on save and language/tool
-setup remain upcoming stages.
+profile. Completion, snippets and supported Tree-sitter highlighting/textobjects
+are available. Formatting on save and language-server/tool setup remain upcoming.
 
-First launch needs Git and network access to install the 22 revisions recorded
+First launch needs Git and network access to install the 24 revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
 updates. A failed manager bootstrap reports the error and leaves core editing
 available; retry the launcher after resolving it.
@@ -46,6 +46,21 @@ Git is required. Ripgrep (`rg`) enables text/TODO search; `fd` is optional. The
 compiled Telescope sorter is optional and falls back to Lua if make/compiler or
 its binary is absent. `Space lg` explains how to enable LazyGit when its optional
 executable is missing. These external tools are never bulk-installed at startup.
+
+## Syntax and textobjects
+
+Syntax highlighting uses native Neovim Tree-sitter APIs, with the supported
+installer and textobjects plugins. Ctrl-Space expands node selection;
+Backspace shrinks it in visual mode. Your textobject selection, swap, movement
+and repeat keys are restored. Ordinary indentation is retained.
+
+Parser installation is explicit: `:TSSetup` installs the 19 priority parsers,
+or use `:TSSetup python go` for a subset. It requires Tree-sitter CLI >=0.26.1,
+a C compiler, curl and tar. Missing tools produce an explanation; normal startup
+never downloads parsers. Parser files stay under ignored `.profile/`.
+After updating either syntax plugin, run `:TSSetup!` to rebuild the baseline
+(or `:TSUpdate` for all installed parsers), then restart. See
+[syntax mappings, setup and validation](docs/syntax.md).
 
 ## Status bar
 
@@ -88,7 +103,11 @@ the unchanged daily installation.
 
 ## Checks
 
-    python3 scripts/test-foundation.py --navigation --completion
+    python3 scripts/test-foundation.py --navigation --completion --syntax
+
+The syntax integration tests require the priority parsers to have been
+explicitly built in the development profile first. Omit `--syntax` for checks
+that do not need the parser fixtures.
 
 This uses copied checkouts, local Git sources and isolated paths under
 `.audit-work/`. It exercises actual startup, offline startup, missing optional
@@ -103,6 +122,7 @@ and the [original foundation checkpoint](docs/foundation.md).
 - [Implemented foundation and validation](docs/foundation.md)
 - [Navigation and Git: mappings, validation and limits](docs/navigation-git.md)
 - [Completion, snippets and local source metrics](docs/completion.md)
+- [Supported syntax and textobjects](docs/syntax.md)
 - [All 46 plugins: evidence and proposed actions](docs/plugin-audit.md)
 - [Keybindings and before/after preservation plan](docs/keybinding-audit.md)
 - [lazy.nvim versus vim.pack: experiments and recommendation](docs/plugin-manager-comparison.md)

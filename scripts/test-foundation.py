@@ -14,6 +14,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--network-smoke", action="store_true", help="Fresh candidate bootstrap from GitHub, then offline startup")
 parser.add_argument("--navigation", action="store_true", help="Also exercise explorer, pickers and Git fixtures")
 parser.add_argument("--completion", action="store_true", help="Also exercise completion, snippet jumps and local metrics")
+parser.add_argument("--syntax", action="store_true", help="Also exercise syntax with missing and copied priority parsers")
 args = parser.parse_args()
 base = repo / ".audit-work" / "foundation"
 base.mkdir(parents=True, exist_ok=True)
@@ -63,7 +64,7 @@ def checkout(name):
     path.mkdir(parents=True)
     for file in ("init.lua", "lazy-lock.json", ".gitignore"):
         shutil.copy2(repo / file, path / file)
-    for folder in ("lua", "tests"):
+    for folder in ("lua", "tests", "queries"):
         shutil.copytree(repo / folder, path / folder)
     (path / "scripts").mkdir()
     shutil.copy2(repo / "scripts/nvim-dev", path / "scripts/nvim-dev")
@@ -105,7 +106,8 @@ def environment(profile, mode):
         (wrapper / "git").chmod(0o755)
         if mode in ("minimal", "no-build"):
             for name in ("nvim", "dirname", "basename", "find", "sh", "cat", "sleep", "env", "true", "uname", "sed", "tr", "grep", "mkdir", "rm", "pwd"):
-                (wrapper / name).symlink_to(shutil.which(name))
+                if not (wrapper / name).exists():
+                    (wrapper / name).symlink_to(shutil.which(name))
             env["PATH"] = str(wrapper)
         else:
             env["PATH"] = str(wrapper) + os.pathsep + env["PATH"]
@@ -214,12 +216,29 @@ def run(profile, name, mode="normal", full=True, custom=None, expected_error=Non
         completion = json.loads(Path(env["COMPLETION_REPORT"]).read_text())
         assert completed.returncode == 0 and completion["ok"], completion
         report["completion"] = completion
+    if full and args.syntax:
+        syntax_env = environment(profile, "minimal")
+        syntax_env["SYNTAX_REPORT"] = str(profile / (name + "-syntax.json"))
+        syntax_env["SYNTAX_INSTALLED"] = "1" if (profile / ".profile/data/nvim-dev/site/parser/python.so").exists() else "0"
+        syntax_process = command([str(profile / "scripts/nvim-dev"), "--headless", "-i", "NONE",
+                                  "+lua dofile(vim.fn.stdpath('config') .. '/tests/syntax.lua')"], syntax_env, check=False)
+        (profile / (name + "-syntax.log")).write_text(syntax_process.stdout + syntax_process.stderr)
+        syntax = json.loads(Path(syntax_env["SYNTAX_REPORT"]).read_text())
+        assert syntax_process.returncode == 0 and syntax["ok"], syntax
+        assert not (profile / "blocked-git.log").read_text(), "Syntax startup attempted a Git network operation"
+        report["syntax"] = syntax
     results["cases"].append(report)
     print(name, "passed", flush=True)
 
 
 primary = checkout("primary")
 run(primary, "fresh-bootstrap")
+if args.syntax:
+    source = repo / ".profile/data/nvim-dev/site"
+    assert (source / "parser/python.so").exists(), "Run explicit :TSSetup in the candidate before parser integration tests"
+    # Materialize query symlinks as files, so the copied profile never points
+    # back to the candidate's runtime directories.
+    shutil.copytree(source, primary / ".profile/data/nvim-dev/site", dirs_exist_ok=True)
 lock = json.loads(original_lock)
 for name, pin in lock.items():
     path = primary / ".profile/data/nvim-dev/lazy" / name
@@ -306,6 +325,6 @@ if args.completion:
 assert snapshot() == before, "Live configuration changed"
 assert (repo / "lazy-lock.json").read_bytes() == original_lock, "Tests changed the candidate lock"
 results.update(live_config_unchanged=True, candidate_lock_unchanged=True)
-target = repo / "docs" / ("completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
+target = repo / "docs" / ("syntax-test-results.json" if args.syntax else "completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
 target.write_text(json.dumps(results, indent=2) + "\n")
 print("Results:", target)
