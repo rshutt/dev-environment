@@ -13,16 +13,39 @@ data, state and caches to ignored `.profile/` inside this repository. Use it
 instead of plain `NVIM_APPNAME=nvim-dev nvim` while development must stay inside
 the checkout. Existing profile paths that escape through symlinks are rejected.
 
-The minimal foundation includes core options, split/tab/editing keys, diagnostic
-navigation, native yank highlighting, OneDark and Lazy's management UI. The
-existing `~/.config/nvim` remains the daily profile. Navigation/Git plugins,
-completion, Tree-sitter migration, formatting on save and language/tool setup
-are the next stages; this foundation is not yet a daily-profile replacement.
+The candidate includes core editing, OneDark, Lazy's management UI, nvim-tree,
+Telescope and the existing Git workflows. Restart the development editor after
+updating the configuration. Your regular `~/.config/nvim` is still the daily
+profile. Completion, Tree-sitter migration, formatting on save and language/tool
+setup remain upcoming stages.
 
-First launch needs Git and network access to install the two revisions recorded
+First launch needs Git and network access to install the 13 revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
 updates. A failed manager bootstrap reports the error and leaves core editing
 available; retry the launcher after resolving it.
+
+## Navigation and Git
+
+| Key | Action |
+|---|---|
+| `Space ee` / `Space ef` | Toggle explorer / reveal current file |
+| `Space ff` / `Space fr` / `Space fb` | Find files / recent files / buffers |
+| `Space fs` / `Space fc` | Search project text / word under cursor |
+| `Space fh` / `Space ft` / `Space fn` | Help / TODOs / glyphs |
+| `Space gs` / `Space gd` / `Space gw` | Git status / diff / save and stage |
+| `]h` / `[h` | Next / previous hunk |
+| `Space hs` / `Space hr` / `Space hu` | Stage / reset / undo last staged hunk |
+| `gdh` / `gdl` | Get merge chunk from index side 2 / side 3 |
+| `Space gr` / `Space lg` | Continue rebase / optional LazyGit |
+
+All existing keys in this stage are preserved, including visual hunk operations,
+blame, parent diffs, TODO jumps and split/tmux navigation. See the
+[complete stage mapping table](docs/navigation-git.md).
+
+Git is required. Ripgrep (`rg`) enables text/TODO search; `fd` is optional. The
+compiled Telescope sorter is optional and falls back to Lua if make/compiler or
+its binary is absent. `Space lg` explains how to enable LazyGit when its optional
+executable is missing. These external tools are never bulk-installed at startup.
 
 ## Updates and recovery
 
@@ -37,19 +60,22 @@ as a network operation. A lockfile covers plugin revisions, not Neovim, parsers,
 external tools or generated binaries. Returning to plain `nvim` still launches
 the unchanged daily installation.
 
-## Foundation checks
+## Checks
 
-    python3 scripts/test-foundation.py
+    python3 scripts/test-foundation.py --navigation
 
 This uses copied checkouts, local Git sources and isolated paths under
 `.audit-work/`. It exercises actual startup, offline startup, missing optional
-tools, core actions, bootstrap failures and profile guards. See
-[foundation status and limitations](docs/foundation.md).
+tools, core actions, bootstrap failures, profile guards, actual picker results,
+hunk/index operations and Git conflict/rebase fixtures. Git mutations occur only
+in disposable repositories. See [navigation validation](docs/navigation-git.md)
+and the [original foundation checkpoint](docs/foundation.md).
 
 ## Audit and design
 
 - [Architecture proposal for discussion](docs/architecture-proposal.md)
 - [Implemented foundation and validation](docs/foundation.md)
+- [Navigation and Git: mappings, validation and limits](docs/navigation-git.md)
 - [All 46 plugins: evidence and proposed actions](docs/plugin-audit.md)
 - [Keybindings and before/after preservation plan](docs/keybinding-audit.md)
 - [lazy.nvim versus vim.pack: experiments and recommendation](docs/plugin-manager-comparison.md)

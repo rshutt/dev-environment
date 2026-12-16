@@ -1,6 +1,6 @@
 # Plugin audit
 
-Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [minimal foundation](foundation.md) now implements core editing, Lazy and OneDark; the remaining plugin workflows are upcoming stages.
+Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [foundation](foundation.md) and [navigation/Git stage](navigation-git.md) now implement core editing, the explorer, pickers and Git workflows. Completion, supported syntax and language/formatting modules are upcoming stages.
 
 All 46 checkout HEADs matched the lockfile. A matching lock does not establish support for Neovim 0.13, clean worktrees, available external tools or matching parser binaries. The original source-path namespace appears only as evidence; new modules will use neutral names.
 

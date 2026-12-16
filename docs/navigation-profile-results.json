@@ -1,0 +1,30 @@
+{
+  "platform": "Darwin arm64",
+  "neovim": "NVIM v0.13.0",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "plugin_revisions": {
+    "gitsigns.nvim": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
+    "lazy.nvim": "306a05526ada86a7b30af95c5cc81ffba93fef97",
+    "lazygit.nvim": "8557434b285217fd0e284da252638567cebb3240",
+    "nerdy.nvim": "313260b2dd2054b6fc7327fe70f3e0aa06aa7cb8",
+    "nvim-tree.lua": "61f0f36f1bca2447b5c96b7e147c20ad5aa53a70",
+    "nvim-web-devicons": "f7a6f1276208888ccea56ffb0f28cf4262b6b3ba",
+    "onedark.nvim": "d2f3498662c69e5853a0a628160a979eba0b3d56",
+    "plenary.nvim": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+    "telescope-fzf-native.nvim": "b25b749b9db64d375d782094e2b9dce53ad53a40",
+    "telescope.nvim": "1e1bab730218eaf97fce743be3f56e51075928ac",
+    "todo-comments.nvim": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
+    "vim-fugitive": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
+    "vim-tmux-navigator": "fb217852efb294a50a10507fc8d53709696b6e23"
+  },
+  "new_plugins_downloaded_into_candidate": 11,
+  "lazy_health": "passed",
+  "known_deprecations": [
+    "vim.F.if_nil in pinned Plenary logging, reached through Telescope"
+  ],
+  "global_compatibility_override": false,
+  "live_config_hashes_unchanged": true,
+  "real_lazygit_frontend_tested": false,
+  "terminal_ui_tested": true,
+  "wezterm_specific_acceptance": false
+}

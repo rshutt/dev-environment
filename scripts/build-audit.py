@@ -136,7 +136,7 @@ for item in inventory:
 
 intro = """# Plugin audit
 
-Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [minimal foundation](foundation.md) now implements core editing, Lazy and OneDark; the remaining plugin workflows are upcoming stages.
+Reviewed 14 December 2026 against all live Lua files, 46 locked checkouts, installed Neovim 0.13 help, upstream repository metadata and selected upstream migration notices. The disposition table records audit proposals and subsequently confirmed manager/formatting choices. Usage is unknown for every plugin. The [foundation](foundation.md) and [navigation/Git stage](navigation-git.md) now implement core editing, the explorer, pickers and Git workflows. Completion, supported syntax and language/formatting modules are upcoming stages.
 
 All 46 checkout HEADs matched the lockfile. A matching lock does not establish support for Neovim 0.13, clean worktrees, available external tools or matching parser binaries. The original source-path namespace appears only as evidence; new modules will use neutral names.
 
@@ -254,12 +254,20 @@ for m in maps:
     after = "Preserve intent; implementation pending"
     if m["source"] == "lua/randall/core/keymaps.lua": after = "Implemented in core/keymaps.lua; tf now handles literal filenames safely"
     if m["source"] == "lua/randall/lsp.lua" and m["lhs"] in ("<leader>d", "[d", "]d"): after = "Implemented globally in core/diagnostics.lua for all diagnostic producers"
+    if m["source"] in ("lua/randall/plugins/nvim-tree.lua", "lua/randall/plugins/telescope.lua", "lua/randall/plugins/todo-comments.lua"):
+        after = "Restored in navigation stage with the same keys"
+    if m["source"] in ("lua/randall/plugins/gitsigns.lua", "lua/randall/plugins/vim-fugitive.lua", "lua/randall/plugins/lazygit.lua"):
+        after = "Restored in config/git.lua; LazyGit executable remains optional"
+    if m["source"].startswith("vim-tmux-navigator/"):
+        after = "Restored through startup-loaded vim-tmux-navigator"
+    if m["source"] == "lua/randall/lsp.lua" and m["lhs"] in ("gR", "gi", "gt", "<leader>D"):
+        after = "Picker mapping restored; gR/gi/gt are local on LspAttach, Space-D is global"
     if "Tree-sitter" in m["context"]: after = "Preserve intended key after supported API migration; currently unverified"
     if "Dressing" in m["context"]: after = "Compare replacement UI keys before removing Dressing"
     key_rows.append([mode, f'`{m["lhs"]}`', desc, m["context"], f'`{m["source"]}`' + (f':{m["line"]}' if m.get("line") else ""), after])
 keyintro = """# Keybinding audit and preservation plan
 
-14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation, completion and language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
+14 December 2026. Leader is **Space**. The before column records source declarations and pinned plugin defaults, not a live runtime map dump. The after column records preservation targets and the implemented core subset; navigation and Git mappings are restored; completion and remaining language mappings are upcoming stages. Modes: n normal, i insert, x visual, v visual/select, o operator-pending, t terminal. Internal Plug mappings are retained in structured evidence but omitted from the user-key table.
 
 ## Conflicts and intentional overrides
 
