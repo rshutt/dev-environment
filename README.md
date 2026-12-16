@@ -19,7 +19,7 @@ updating the configuration. Your regular `~/.config/nvim` is still the daily
 profile. Completion and snippets are available; Tree-sitter migration, formatting on save and language/tool
 setup remain upcoming stages.
 
-First launch needs Git and network access to install the 21 revisions recorded
+First launch needs Git and network access to install the 22 revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
 updates. A failed manager bootstrap reports the error and leaves core editing
 available; retry the launcher after resolving it.
@@ -46,6 +46,14 @@ Git is required. Ripgrep (`rg`) enables text/TODO search; `fd` is optional. The
 compiled Telescope sorter is optional and falls back to Lua if make/compiler or
 its binary is absent. `Space lg` explains how to enable LazyGit when its optional
 executable is missing. These external tools are never bulk-installed at startup.
+
+## Status bar
+
+The existing lualine status bar is restored with OneDark styling: mode, Git
+branch/diff, diagnostics and filename on the left; available Lazy updates,
+encoding, file format, filetype, progress and cursor position on the right.
+It uses one bar per split, as before. Customize it in
+`lua/config/statusline.lua`. See [status bar details](docs/statusline.md).
 
 ## Completion and snippets
 
