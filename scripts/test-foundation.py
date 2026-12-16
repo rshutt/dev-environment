@@ -13,6 +13,7 @@ repo = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--network-smoke", action="store_true", help="Fresh candidate bootstrap from GitHub, then offline startup")
 parser.add_argument("--navigation", action="store_true", help="Also exercise explorer, pickers and Git fixtures")
+parser.add_argument("--completion", action="store_true", help="Also exercise completion, snippet jumps and local metrics")
 args = parser.parse_args()
 base = repo / ".audit-work" / "foundation"
 base.mkdir(parents=True, exist_ok=True)
@@ -205,6 +206,14 @@ def run(profile, name, mode="normal", full=True, custom=None, expected_error=Non
     report["network_attempts"] = (profile / "blocked-git.log").read_text().splitlines()
     if mode in ("offline", "minimal") and full:
         assert not report["network_attempts"], report
+    if full and args.completion:
+        env["COMPLETION_REPORT"] = str(profile / (name + "-completion.json"))
+        completed = command([str(profile / "scripts/nvim-dev"), "--headless", "-i", "NONE",
+                             "+lua dofile(vim.fn.stdpath('config') .. '/tests/completion.lua')"], env, check=False)
+        (profile / (name + "-completion.log")).write_text(completed.stdout + completed.stderr)
+        completion = json.loads(Path(env["COMPLETION_REPORT"]).read_text())
+        assert completed.returncode == 0 and completion["ok"], completion
+        report["completion"] = completion
     results["cases"].append(report)
     print(name, "passed", flush=True)
 
@@ -276,8 +285,27 @@ if not args.network_smoke:
     assert not list(outside.iterdir())
 
 assert snapshot() == before, "Live configuration changed"
+if args.completion:
+    # Real separate editors append concurrently, then another startup reads
+    # the totals. No last-writer-wins counter file or exit hook is involved.
+    env = environment(primary, "offline")
+    launcher = str(primary / "scripts/nvim-dev")
+    writers = [subprocess.Popen([launcher, "--headless", "-i", "NONE",
+                "+lua for _=1,25 do assert(require('config.completion_stats').record('buffer')) end", "+qa!"],
+                env=env, cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(2)]
+    for writer in writers:
+        output, errors = writer.communicate(timeout=30)
+        assert writer.returncode == 0, output + errors
+    env["COMPLETION_REPORT"] = str(primary / "metrics-persistence.json")
+    command([launcher, "--headless", "-i", "NONE",
+             "+lua local m=require('config.completion_stats'); vim.fn.writefile({vim.json.encode((m.read()))},vim.env.COMPLETION_REPORT); m.reset()", "+qa!"], env)
+    assert json.loads(Path(env["COMPLETION_REPORT"]).read_text())["buffer"] == 50
+    results["metrics_across_editors"] = {"writers": 2, "confirmations_per_writer": 25, "persisted_total": 50}
+    assert not (primary / "blocked-git.log").read_text(), "Metrics startup attempted network access"
+    print("concurrent metrics and persistence passed", flush=True)
+assert snapshot() == before, "Live configuration changed"
 assert (repo / "lazy-lock.json").read_bytes() == original_lock, "Tests changed the candidate lock"
 results.update(live_config_unchanged=True, candidate_lock_unchanged=True)
-target = repo / "docs" / ("navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
+target = repo / "docs" / ("completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
 target.write_text(json.dumps(results, indent=2) + "\n")
 print("Results:", target)

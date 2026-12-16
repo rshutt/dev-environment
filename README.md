@@ -16,10 +16,10 @@ the checkout. Existing profile paths that escape through symlinks are rejected.
 The candidate includes core editing, OneDark, Lazy's management UI, nvim-tree,
 Telescope and the existing Git workflows. Restart the development editor after
 updating the configuration. Your regular `~/.config/nvim` is still the daily
-profile. Completion, Tree-sitter migration, formatting on save and language/tool
+profile. Completion and snippets are available; Tree-sitter migration, formatting on save and language/tool
 setup remain upcoming stages.
 
-First launch needs Git and network access to install the 13 revisions recorded
+First launch needs Git and network access to install the 21 revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
 updates. A failed manager bootstrap reports the error and leaves core editing
 available; retry the launcher after resolving it.
@@ -47,6 +47,24 @@ compiled Telescope sorter is optional and falls back to Lua if make/compiler or
 its binary is absent. `Space lg` explains how to enable LazyGit when its optional
 executable is missing. These external tools are never bulk-installed at startup.
 
+## Completion and snippets
+
+Ctrl-Space opens completion, Ctrl-j/Ctrl-k selects suggestions, Enter accepts
+the selected item, and Ctrl-e dismisses the menu. Ctrl-b/Ctrl-f scroll
+documentation. Tab/Shift-Tab moves forward/backward within an active snippet
+in insert or select mode; otherwise normal key behavior applies.
+
+`:CompletionStats` shows accepted selections by source, with totals and
+percentages. `:CompletionStatsReset` clears these local counts across sessions.
+Only source names are recorded under ignored `.profile/state/`; no code,
+filenames, completion text or timestamps are stored or transmitted. LSP snippets
+count as `nvim_lsp`, even when LuaSnip expands them.
+
+Basic snippets need no compiler. Optional regex transformations can be built
+explicitly with `:CompletionBuildRegex` (Git/network, make and C compiler may
+be needed); restart after building or updating LuaSnip. See
+[completion behavior and validation](docs/completion.md).
+
 ## Updates and recovery
 
 Open `:Lazy` to inspect plugins. Use `:Lazy check` to review available changes
@@ -62,7 +80,7 @@ the unchanged daily installation.
 
 ## Checks
 
-    python3 scripts/test-foundation.py --navigation
+    python3 scripts/test-foundation.py --navigation --completion
 
 This uses copied checkouts, local Git sources and isolated paths under
 `.audit-work/`. It exercises actual startup, offline startup, missing optional
@@ -76,6 +94,7 @@ and the [original foundation checkpoint](docs/foundation.md).
 - [Architecture proposal for discussion](docs/architecture-proposal.md)
 - [Implemented foundation and validation](docs/foundation.md)
 - [Navigation and Git: mappings, validation and limits](docs/navigation-git.md)
+- [Completion, snippets and local source metrics](docs/completion.md)
 - [All 46 plugins: evidence and proposed actions](docs/plugin-audit.md)
 - [Keybindings and before/after preservation plan](docs/keybinding-audit.md)
 - [lazy.nvim versus vim.pack: experiments and recommendation](docs/plugin-manager-comparison.md)
