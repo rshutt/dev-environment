@@ -17,9 +17,8 @@ The candidate includes core editing, OneDark, Lazy's management UI, nvim-tree,
 Telescope and the existing Git workflows. Restart the development editor after
 updating the configuration. Your regular `~/.config/nvim` is still the daily
 profile. Completion, snippets and supported Tree-sitter highlighting/textobjects
-are available. Terraform/OpenTofu, YAML/Helm, Bash and Ansible now have language
-configuration, diagnostics and protected formatting on save. Python/Go and other
-language-server modules remain upcoming.
+are available. Terraform/OpenTofu, YAML/Helm, Bash, Ansible, Python and Go have
+language configuration, diagnostics and protected formatting on save.
 
 First launch needs Git and network access to install the 28 revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
@@ -57,17 +56,18 @@ Mason packages. Open `:LanguageTools` to see available/missing commands.
 
 Explicit provisioning through Mason:
 
-    :LanguageToolsInstall bash ansible
+    :LanguageToolsInstall python go
 
-Omit the groups to install the tools for all five configured groups: `terraform`,
-`yaml`, `helm`, `bash`, `ansible`. This refreshes Mason's registry and installs
+Omit the groups to install the tools for all seven configured groups: `terraform`,
+`yaml`, `helm`, `bash`, `ansible`, `python`, `go`. This refreshes Mason's registry and installs
 missing packages. `:Mason` provides the package UI; `:MasonUpdate` refreshes its
 catalog explicitly. Restart after installing tools. Ordinary startup never
 installs or updates them. Terraform/OpenTofu and Helm CLIs remain externally
 managed; Ansible's CLI can use the fresh ansible-lint environment.
 
-Formatting on save is enabled for Terraform/variable files, `sh`/Bash and ordinary
-YAML/Ansible files when the selected formatter is available. `Space mp` formats
+Formatting on save is enabled for the configured filetypes when their tools are
+available. Python keeps **isort → Black**. Go uses **goimports** for layout and
+imports. `Space mp` formats
 manually or formats a visual range. `Space l` triggers linting. Helm/Go templates
 and Jinja-containing YAML are protected on both formatting paths.
 
@@ -77,7 +77,8 @@ manual formatting. Existing formatter/project ignore configuration is respected.
 Missing or failed optional formatters allow saving.
 
 Existing LSP navigation, hover, rename, code-action and `Space rs` restart keys
-are restored on attachment. See [language ownership, setup and checks](docs/languages.md).
+are restored on attachment. See [infrastructure languages](docs/languages.md)
+and [Python and Go](docs/python-go.md) for ownership and setup details.
 
 ## Syntax and textobjects
 
@@ -137,6 +138,7 @@ the unchanged daily installation.
 
     python3 scripts/test-foundation.py --navigation --completion --syntax --languages
     python3 scripts/test-languages.py
+    python3 scripts/test-languages.py --python-go
 
 The syntax integration tests require the priority parsers to have been
 explicitly built in the development profile first. Omit `--syntax` for checks
@@ -161,6 +163,7 @@ and the [original foundation checkpoint](docs/foundation.md).
 - [Completion, snippets and local source metrics](docs/completion.md)
 - [Supported syntax and textobjects](docs/syntax.md)
 - [Language servers, Mason, linting and formatting](docs/languages.md)
+- [Python and Go: project tools, formatting and diagnostics](docs/python-go.md)
 - [All 46 plugins: evidence and proposed actions](docs/plugin-audit.md)
 - [Keybindings and before/after preservation plan](docs/keybinding-audit.md)
 - [lazy.nvim versus vim.pack: experiments and recommendation](docs/plugin-manager-comparison.md)

@@ -1,10 +1,26 @@
 local M = {}
+local host = vim.uv.os_uname()
 local function usable(path)
   if vim.fn.executable(path) ~= 1 then return end
   local real = vim.uv.fs_realpath(path) or path
   for _, directory in ipairs({ "~/.config/nvim", "~/.local/share/nvim", "~/.local/state/nvim", "~/.cache/nvim" }) do
     directory = vim.fn.expand(directory)
     if real:sub(1, #directory + 1) == directory .. "/" then return end
+  end
+  -- The audit found executable Python launchers pointing at removed home
+  -- paths. Access permissions alone do not make such a command runnable.
+  local fd = vim.uv.fs_open(real, "r", 0)
+  if fd then
+    local prefix = vim.uv.fs_read(fd, 512, 0) or ""
+    vim.uv.fs_close(fd)
+    if host.sysname == "Darwin" then
+      if prefix:sub(1, 4) == "\127ELF" then return end
+      -- Prefer native tools in an arm64 editor; Intel Go binaries found on
+      -- this machine fail to spawn without translation (macOS error -86).
+      if host.machine == "arm64" and prefix:sub(1, 8) == string.char(207, 250, 237, 254, 7, 0, 0, 1) then return end
+    end
+    local interpreter = prefix:match("^#!%s*(/%S+)")
+    if interpreter and vim.fn.executable(interpreter) ~= 1 then return end
   end
   return path
 end
@@ -49,6 +65,14 @@ function M.terraform(directory)
   return M.resolve("terraform", directory) or M.resolve("tofu", directory)
 end
 
+function M.python(directory)
+  local python3, source3 = M.resolve("python3", directory)
+  local python, source = M.resolve("python", directory)
+  if source3 == "project" then return python3, source3 end
+  if source == "project" then return python, source end
+  return python3 or python, source3 or source
+end
+
 function M.environment(directory)
   local paths = { vim.fs.joinpath(directory or vim.fn.getcwd(), "node_modules/.bin"), vim.fs.joinpath(directory or vim.fn.getcwd(), ".venv/bin") }
   for _, entry in ipairs(vim.split(vim.env.PATH or "", ":", { plain = true, trimempty = true })) do
@@ -56,7 +80,8 @@ function M.environment(directory)
   end
   paths[#paths + 1] = vim.fs.joinpath(M.mason_root(), "bin")
   paths[#paths + 1] = vim.fs.joinpath(M.mason_root(), "packages", "ansible-lint", "venv", "bin")
-  return { PATH = table.concat(paths, ":") }
+  -- Runtime Go commands must not download a newer SDK simply on file open.
+  return { PATH = table.concat(paths, ":"), GOTOOLCHAIN = "local" }
 end
 
 function M.packages(groups)
@@ -90,7 +115,7 @@ end
 function M.show()
   local directory = vim.fs.dirname(vim.api.nvim_buf_get_name(0)) or vim.fn.getcwd()
   local lines = { "Tool precedence: project → PATH → isolated Mason" }
-  for _, command in ipairs({ "terraform-ls", "terraform", "tofu", "tflint", "yaml-language-server", "helm_ls", "helm", "bash-language-server", "shellcheck", "shfmt", "ansible-language-server", "ansible", "ansible-lint", "prettier" }) do
+  for _, command in ipairs({ "terraform-ls", "terraform", "tofu", "tflint", "yaml-language-server", "helm_ls", "helm", "bash-language-server", "shellcheck", "shfmt", "ansible-language-server", "ansible", "ansible-lint", "prettier", "python3", "pyright-langserver", "ruff", "isort", "black", "go", "gopls", "goimports" }) do
     local path, source = M.resolve(command, directory)
     lines[#lines + 1] = command .. ": " .. (path and (path .. " [" .. source .. "]") or "missing")
   end
@@ -114,6 +139,9 @@ function M.setup()
     npm_config_cache = vim.fs.joinpath(cache, "npm"), PIP_CACHE_DIR = vim.fs.joinpath(cache, "pip"),
     UV_CACHE_DIR = vim.fs.joinpath(cache, "uv"), GOCACHE = vim.fs.joinpath(cache, "go-build"),
     GOMODCACHE = vim.fs.joinpath(cache, "go-mod"), GOPATH = vim.fs.joinpath(data, "go"),
+    GOPLSCACHE = vim.fs.joinpath(cache, "gopls"), RUFF_CACHE_DIR = vim.fs.joinpath(cache, "ruff"),
+    BLACK_CACHE_DIR = vim.fs.joinpath(cache, "black"), PYTHONPYCACHEPREFIX = vim.fs.joinpath(cache, "python-bytecode"),
+    TEST_TELEMETRY_DIR = vim.fs.joinpath(cache, "go-telemetry"),
     ANSIBLE_HOME = vim.fs.joinpath(data, "ansible"), ANSIBLE_LOCAL_TEMP = vim.fs.joinpath(cache, "ansible", "tmp"),
     HELM_CACHE_HOME = vim.fs.joinpath(cache, "helm"), HELM_CONFIG_HOME = vim.fs.joinpath(data, "helm", "config"),
     HELM_DATA_HOME = vim.fs.joinpath(data, "helm", "data"), TFLINT_PLUGIN_DIR = vim.fs.joinpath(data, "tflint", "plugins"),

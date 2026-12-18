@@ -1,6 +1,6 @@
 # Architecture proposal for discussion
 
-The baseline choices are now agreed: lazy.nvim with simple startup loading, Neovim 0.13 initially, retain Telescope/nvim-cmp, optional explicit Mason provisioning, and formatting on save. The foundation, navigation/Git and [completion/snippets](completion.md) are implemented. [Supported syntax and textobjects](syntax.md) are also implemented; the first [language/formatting stage](languages.md) covers Terraform, YAML/Helm, Bash and Ansible. Python/Go and other language modules remain next.
+The baseline choices are now agreed: lazy.nvim with simple startup loading, Neovim 0.13 initially, retain Telescope/nvim-cmp, optional explicit Mason provisioning, and formatting on save. The foundation, navigation/Git and [completion/snippets](completion.md) are implemented. [Supported syntax and textobjects](syntax.md) are also implemented; the first [language/formatting stage](languages.md) covers Terraform, YAML/Helm, Bash and Ansible. [Python and Go](python-go.md) are also implemented. Docker, JSON and other language modules remain upcoming.
 
 ## Recommended first decisions
 

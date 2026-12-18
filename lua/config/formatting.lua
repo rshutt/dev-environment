@@ -1,4 +1,15 @@
 local M = {}
+local function timeout(buf)
+  -- Two fresh Python processes can exceed the shell/YAML budget on cold start.
+  return vim.bo[buf].filetype == "python" and 4000 or 1500
+end
+local function formatted(err)
+  if err then
+    -- An ERROR notification queued during a failed save can be dispatched
+    -- inside the next synchronous format and abort that later :write.
+    vim.schedule(function() vim.notify("Formatter failed; see :ConformInfo. Saving remains available.", vim.log.levels.WARN) end)
+  end
+end
 
 function M.eligible(buf)
   if vim.g.format_disabled or vim.b[buf].format_disabled then return false, "Formatting is disabled" end
@@ -21,7 +32,7 @@ function M.format()
     vim.notify("No configured formatter is available. See :LanguageTools or :ConformInfo.", vim.log.levels.WARN)
     return
   end
-  conform.format({ bufnr = buf, async = false, timeout_ms = 1500, lsp_format = "never" })
+  conform.format({ bufnr = buf, async = false, timeout_ms = timeout(buf), lsp_format = "never" }, formatted)
 end
 
 function M.setup()
@@ -36,6 +47,7 @@ function M.setup()
       terraform = { "infrastructure_fmt" }, ["terraform-vars"] = { "infrastructure_fmt" },
       sh = { "shfmt" }, bash = { "shfmt" },
       yaml = { "prettier" }, ["yaml.ansible"] = { "prettier" },
+      python = { "isort", "black" }, go = { "goimports" },
     },
     formatters = {
       infrastructure_fmt = {
@@ -44,11 +56,15 @@ function M.setup()
       },
       shfmt = { command = command("shfmt"), condition = condition, env = environment },
       prettier = { command = command("prettier"), condition = condition, env = environment },
+      isort = { command = command("isort"), condition = condition, env = environment },
+      black = { command = command("black"), condition = condition, env = environment },
+      goimports = { command = command("goimports"), condition = condition, env = environment },
     },
     format_on_save = function(buf)
-      if M.eligible(buf) then return { timeout_ms = 1500, lsp_format = "never" } end
+      if M.eligible(buf) then return { timeout_ms = timeout(buf), lsp_format = "never" }, formatted end
     end,
     notify_no_formatters = false,
+    notify_on_error = false, -- The shared callback reports failures at WARN.
   })
   vim.keymap.set({ "n", "x" }, "<leader>mp", M.format, { desc = "Format file or selected range" })
   vim.api.nvim_create_user_command("FormatDisable", function(args)

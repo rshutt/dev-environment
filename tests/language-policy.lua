@@ -34,7 +34,7 @@ local function exercise()
   check("Ansible separated from YAML", not vim.list_contains(vim.lsp.config.yamlls.filetypes, "yaml.ansible"))
   check("ShellCheck not duplicated by server", vim.lsp.config.bashls.settings.bashIde.shellcheckPath == "")
   check("Ansible lint not duplicated by server", not vim.lsp.config.ansiblels.settings.ansible.validation.lint.enabled)
-  check("five package groups", #require("languages").names == 5)
+  check("seven package groups", #require("languages").names == 7)
   check("unknown install group rejected", not pcall(tools.packages, { "invalid" }))
   for _, key in ipairs({ " mp", " l" }) do check("global workflow key " .. key, vim.fn.maparg(key, "n") ~= "") end
 
@@ -123,6 +123,51 @@ local function exercise()
   check("TFLint is module-local and filename-filtered", not vim.list_contains(tflint.args, "--recursive") and vim.list_contains(tflint.args, "--filter=main.tf"))
   local shellcheck = require("lint").linters.shellcheck()
   check("ShellCheck uses buffer text rather than escaped disk paths", shellcheck.stdin and shellcheck.args[2] == "-")
+  local python_root = root .. "/python project"
+  file(python_root .. "/pyproject.toml", {})
+  local function formatter(path, label, expression)
+    file(path, { "#!/bin/sh", 'printf "%s\\n" "' .. label .. '" >> "$LANGUAGE_TOOL_TRACE"', "sed '" .. expression .. "'" })
+    vim.fn.setfperm(path, "rwx------")
+  end
+  formatter(python_root .. "/.venv/bin/isort", "ISORT", "s/PYTHON_INPUT/ISORT_OUTPUT/")
+  formatter(python_root .. "/.venv/bin/black", "BLACK", "s/ISORT_OUTPUT/BLACK_OUTPUT/")
+  vim.fn.writefile({}, trace)
+  local python_file = python_root .. "/main with spaces.py"
+  edit(python_file, { "# PYTHON_INPUT" }); vim.cmd("write")
+  check("Python runs isort then Black", vim.deep_equal(vim.fn.readfile(trace), { "ISORT", "BLACK" }) and vim.fn.readfile(python_file)[1] == "# BLACK_OUTPUT")
+  file(python_root .. "/.venv/bin/python", { "#!/bin/sh", "exit 0" })
+  vim.fn.setfperm(python_root .. "/.venv/bin/python", "rwx------")
+  check("project interpreter is selected before system Python", tools.python(python_root) == python_root .. "/.venv/bin/python")
+  file(python_root .. "/.venv/bin/black", { "#!" .. python_root .. "/removed-python", "exit 0" })
+  vim.fn.setfperm(python_root .. "/.venv/bin/black", "rwx------")
+  local mason_black = tools.mason_root() .. "/bin/black"
+  formatter(mason_black, "MASON_BLACK", "s/ISORT_OUTPUT/BLACK_OUTPUT/")
+  local selected, source = tools.resolve("black", python_root)
+  check("broken project shebang falls back to working tool", selected == mason_black and source == "Mason")
+  vim.fn.delete(mason_black)
+  check("Ruff formatting does not replace Python chain", vim.lsp.config.ruff.init_options.settings.organizeImports == false)
+  check("Pyright preserves type checks without duplicate undefined-name lint", vim.lsp.config.pyright.settings.python.analysis.typeCheckingMode == "basic" and vim.lsp.config.pyright.settings.python.analysis.diagnosticSeverityOverrides.reportUndefinedVariable == "none")
+  local go_root = root .. "/go workspace"
+  local go_module = go_root .. "/module"
+  file(go_root .. "/go.work", { "go 1.23", "use ./module" })
+  file(go_module .. "/go.mod", { "module fixture", "go 1.23" })
+  local go_file = go_module .. "/main.go"
+  formatter(go_module .. "/.tools/bin/goimports", "GOIMPORTS", "s/GO_INPUT/GO_OUTPUT/")
+  edit(go_file, { "// GO_INPUT" }); vim.cmd("write")
+  check("Go uses goimports on save", vim.fn.readfile(go_file)[1] == "// GO_OUTPUT")
+  check("workspace root takes priority over nested module", require("languages.go").root(go_file) == go_root)
+  check("Go does not attach to Helm templates", not vim.list_contains(vim.lsp.config.gopls.filetypes, "gotmpl") and not vim.list_contains(vim.lsp.config.gopls.filetypes, "helm"))
+  check("runtime Go SDK download disabled", tools.environment(go_module).GOTOOLCHAIN == "local")
+  if vim.uv.os_uname().sysname == "Darwin" and vim.uv.os_uname().machine == "arm64" then
+    local incompatible = go_module .. "/.tools/bin/goimports"
+    local fd = assert(vim.uv.fs_open(incompatible, "w", 448))
+    vim.uv.fs_write(fd, string.char(207, 250, 237, 254, 7, 0, 0, 1) .. string.rep("\0", 24), 0)
+    vim.uv.fs_close(fd)
+    local native = tools.mason_root() .. "/bin/goimports"
+    formatter(native, "NATIVE", "s/GO_INPUT/GO_OUTPUT/")
+    check("Intel-only tools do not shadow native fallback on arm64", tools.resolve("goimports", go_module) == native)
+    vim.fn.delete(native)
+  end
   vim.env.PATH = original_path
   vim.fn.delete(mason_prettier)
   check("policy tests start no language servers", #vim.lsp.get_clients() == 0)

@@ -46,7 +46,7 @@ local function exercise()
   local tools, formatting = require("config.tools"), require("config.formatting")
   check("Mason retains PATH precedence", require("mason.settings").current.PATH == "skip")
   check("Mason automatic refresh disabled", not require("mason.settings").current.registry_cache.refresh)
-  check("five language groups deduplicate to ten packages", #tools.packages({}) == 10)
+  check("infrastructure groups deduplicate to ten packages", #tools.packages({ "terraform", "yaml", "helm", "bash", "ansible" }) == 10)
   local shell = root .. "/shell with spaces/test script.sh"
   write(shell, { "#!/usr/bin/env bash", "function greet() {", "echo hello", "}", "greet", "echo $unquoted" })
   edit(shell)
