@@ -47,6 +47,7 @@ function M.setup()
       terraform = { "infrastructure_fmt" }, ["terraform-vars"] = { "infrastructure_fmt" },
       sh = { "shfmt" }, bash = { "shfmt" },
       yaml = { "prettier" }, ["yaml.ansible"] = { "prettier" },
+      ["yaml.docker-compose"] = { "prettier" }, json = { "prettier" }, jsonc = { "prettier" },
       python = { "isort", "black" }, go = { "goimports" },
     },
     formatters = {

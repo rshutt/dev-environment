@@ -34,7 +34,10 @@ local function exercise()
   check("Ansible separated from YAML", not vim.list_contains(vim.lsp.config.yamlls.filetypes, "yaml.ansible"))
   check("ShellCheck not duplicated by server", vim.lsp.config.bashls.settings.bashIde.shellcheckPath == "")
   check("Ansible lint not duplicated by server", not vim.lsp.config.ansiblels.settings.ansible.validation.lint.enabled)
-  check("seven package groups", #require("languages").names == 7)
+  check("Docker and JSON packages reuse the existing formatter", vim.deep_equal(
+    tools.packages({ "docker", "json", "yaml" }),
+    { "dockerfile-language-server", "json-lsp", "prettier", "yaml-language-server" }
+  ))
   check("unknown install group rejected", not pcall(tools.packages, { "invalid" }))
   for _, key in ipairs({ " mp", " l" }) do check("global workflow key " .. key, vim.fn.maparg(key, "n") ~= "") end
 

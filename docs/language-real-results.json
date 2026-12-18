@@ -1,4 +1,42 @@
 {
+  "clients": {
+    "dockerls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz/containers",
+      "name": "dockerls"
+    },
+    "yamlls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz",
+      "version": {
+        "version": "2.0.0",
+        "name": "yaml-language-server"
+      },
+      "name": "yamlls"
+    },
+    "jsonls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz",
+      "name": "jsonls"
+    },
+    "helm_ls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz/standalone-chart",
+      "name": "helm_ls"
+    },
+    "bashls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz",
+      "name": "bashls"
+    },
+    "ansiblels": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz/ansible",
+      "name": "ansiblels"
+    },
+    "terraformls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-6ccoh8vz",
+      "version": {
+        "version": "0.39.1",
+        "name": "terraform-ls"
+      },
+      "name": "terraformls"
+    }
+  },
   "checks": [
     "Mason retains PATH precedence",
     "Mason automatic refresh disabled",
@@ -60,39 +98,32 @@
     "real Terraform completion response",
     "TFLint diagnostic arrives",
     "TFLint location corrected to zero based",
-    "TFLint has one diagnostic owner"
+    "TFLint has one diagnostic owner",
+    "dockerls attaches",
+    "dockerls receives snippet capabilities",
+    "dockerls does not own formatting",
+    "Dockerfile reports invalid instruction",
+    "Dockerfile save preserves contents",
+    "Dockerfile provides completion",
+    "Compose uses its YAML filetype",
+    "yamlls attaches",
+    "yamlls receives snippet capabilities",
+    "yamlls does not own formatting",
+    "Dockerfile server stays out of Compose",
+    "Compose formats through YAML workflow",
+    "jsonls attaches",
+    "jsonls receives snippet capabilities",
+    "jsonls does not own formatting",
+    "JSON local schema reports a type mismatch",
+    "JSON formats on save",
+    "JSON completes a value from the local schema",
+    "JSONC filetype detected",
+    "jsonls attaches",
+    "jsonls receives snippet capabilities",
+    "jsonls does not own formatting",
+    "JSONC formats and preserves comments"
   ],
-  "messages": "\nFormatting is disabled\nProject formatting is disabled by .nvim-noformat\nTemplate formatting is protected\nTemplate formatting is protected\nTemplate formatting is protected",
   "ok": true,
-  "clients": {
-    "bashls": {
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q",
-      "name": "bashls"
-    },
-    "yamlls": {
-      "version": {
-        "version": "2.0.0",
-        "name": "yaml-language-server"
-      },
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q",
-      "name": "yamlls"
-    },
-    "ansiblels": {
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q/ansible",
-      "name": "ansiblels"
-    },
-    "terraformls": {
-      "version": {
-        "version": "0.39.1",
-        "name": "terraform-ls"
-      },
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q",
-      "name": "terraformls"
-    },
-    "helm_ls": {
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q/standalone-chart",
-      "name": "helm_ls"
-    }
-  },
+  "messages": "\nFormatting is disabled\nProject formatting is disabled by .nvim-noformat\nTemplate formatting is protected\nTemplate formatting is protected\nTemplate formatting is protected\nFormatter failed; see :ConformInfo. Saving remains available.",
   "live_config_unchanged": true
 }
