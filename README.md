@@ -58,8 +58,9 @@ Explicit provisioning through Mason:
 
     :LanguageToolsInstall python go
 
-Omit the groups to install the tools for all seven configured groups: `terraform`,
-`yaml`, `helm`, `bash`, `ansible`, `python`, `go`. This refreshes Mason's registry and installs
+Omit the groups to install tools for all configured languages. Use
+`:LanguageToolsInstall docker json` for the Dockerfile and JSON servers.
+The command refreshes Mason's registry and installs
 missing packages. `:Mason` provides the package UI; `:MasonUpdate` refreshes its
 catalog explicitly. Restart after installing tools. Ordinary startup never
 installs or updates them. Terraform/OpenTofu and Helm CLIs remain externally
@@ -67,7 +68,9 @@ managed; Ansible's CLI can use the fresh ansible-lint environment.
 
 Formatting on save is enabled for the configured filetypes when their tools are
 available. Python keeps **isort → Black**. Go uses **goimports** for layout and
-imports. `Space mp` formats
+imports. Dockerfiles get completion and diagnostics. Compose files use the YAML
+server and Prettier. JSON and JSONC get schema support through `$schema` and use
+Prettier on save. `Space mp` formats
 manually or formats a visual range. `Space l` triggers linting. Helm/Go templates
 and Jinja-containing YAML are protected on both formatting paths.
 

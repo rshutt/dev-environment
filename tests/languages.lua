@@ -181,6 +181,65 @@ local function exercise()
   local diagnostics = vim.diagnostic.get(0, { namespace = require("lint").get_namespace("tflint") })
   check("TFLint location corrected to zero based", diagnostics[1].lnum == 0)
   check("TFLint has one diagnostic owner", #vim.lsp.get_clients({ name = "tflint" }) == 0)
+
+  local dockerfile = root .. "/containers/Dockerfile"
+  local docker_lines = { "FROM scratch", "NOTANINSTRUCTION value" }
+  write(dockerfile, docker_lines)
+  edit(dockerfile)
+  local docker = attached("dockerls")
+  wait("Dockerfile reports invalid instruction", function()
+    return #vim.diagnostic.get(0) > 0
+  end)
+  vim.cmd("write")
+  check("Dockerfile save preserves contents", vim.deep_equal(vim.fn.readfile(dockerfile), docker_lines))
+  local docker_completion = request(docker, "textDocument/completion", {
+    textDocument = { uri = vim.uri_from_bufnr(0) }, position = { line = 1, character = 0 },
+  }, 0)
+  check("Dockerfile provides completion", docker_completion and #(docker_completion.items or docker_completion) > 0)
+
+  local compose = root .. "/containers/compose.override.yml"
+  write(compose, { "services:", "  demo:", "    image:   alpine" })
+  edit(compose)
+  check("Compose uses its YAML filetype", vim.bo.filetype == "yaml.docker-compose")
+  attached("yamlls")
+  check("Dockerfile server stays out of Compose", #vim.lsp.get_clients({ bufnr = 0, name = "dockerls" }) == 0)
+  vim.cmd("write")
+  check("Compose formats through YAML workflow", vim.fn.readfile(compose)[3] == "    image: alpine")
+
+  local schema = root .. "/json/schema.json"
+  write(schema, { '{"type":"object","properties":{"name":{"type":"string","enum":["fixture"]}}}' })
+  local json = root .. "/json/settings.json"
+  write(json, { vim.json.encode({ ["$schema"] = vim.uri_from_fname(schema), name = 42 }) })
+  edit(json)
+  local jsonls = attached("jsonls")
+  wait("JSON local schema reports a type mismatch", function()
+    for _, diagnostic in ipairs(vim.diagnostic.get(0)) do
+      if diagnostic.message:find("Expected", 1, true) and diagnostic.message:find("string", 1, true) then return true end
+    end
+    return false
+  end)
+  vim.cmd("write")
+  check("JSON formats on save", #vim.fn.readfile(json) > 1)
+  local row, column
+  for index, line in ipairs(vim.fn.readfile(json)) do
+    local value = line:find("42", 1, true)
+    if line:find('"name"', 1, true) and value then row, column = index - 1, value - 1 end
+  end
+  local json_completion = request(jsonls, "textDocument/completion", {
+    textDocument = { uri = vim.uri_from_bufnr(0) }, position = { line = row, character = column },
+  }, 0)
+  check("JSON completes a value from the local schema", json_completion and vim.iter(json_completion.items or json_completion):any(function(item)
+    return item.label:find("fixture", 1, true) ~= nil
+  end))
+  local jsonc = root .. "/json/settings.jsonc"
+  write(jsonc, { "{", "  // keep this comment", '  "name":    "fixture"', "}" })
+  edit(jsonc)
+  check("JSONC filetype detected", vim.bo.filetype == "jsonc")
+  attached("jsonls")
+  vim.cmd("write")
+  local formatted_jsonc = table.concat(vim.fn.readfile(jsonc), "\n")
+  check("JSONC formats and preserves comments", formatted_jsonc:find("// keep this comment", 1, true)
+    and formatted_jsonc:find('"name": "fixture"', 1, true))
   report.messages = vim.fn.execute("messages")
 end
 

@@ -10,6 +10,10 @@ function M.classify(path, buf)
   path = vim.fs.normalize(path)
   if M.helm_chart(path) then return "helm" end
   if path:match("%.ya?ml$") then
+    local basename = vim.fs.basename(path)
+    if basename:match("^compose[%.%-].*ya?ml$") or basename:match("^docker%-compose[%.%-].*ya?ml$") then
+      return "yaml.docker-compose"
+    end
     local section = path:match("/roles/[^/]+/([^/]+)/")
     if ansible_sections[section] or path:match("/playbooks?/") then return "yaml.ansible" end
     for _, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, math.min(200, vim.api.nvim_buf_line_count(buf)), false)) do
