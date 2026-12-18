@@ -48,7 +48,7 @@ function M.setup()
       sh = { "shfmt" }, bash = { "shfmt" },
       yaml = { "prettier" }, ["yaml.ansible"] = { "prettier" },
       ["yaml.docker-compose"] = { "prettier" }, json = { "prettier" }, jsonc = { "prettier" },
-      python = { "isort", "black" }, go = { "goimports" },
+      python = { "isort", "black" }, go = { "goimports" }, lua = { "stylua" },
     },
     formatters = {
       infrastructure_fmt = {
@@ -60,6 +60,7 @@ function M.setup()
       isort = { command = command("isort"), condition = condition, env = environment },
       black = { command = command("black"), condition = condition, env = environment },
       goimports = { command = command("goimports"), condition = condition, env = environment },
+      stylua = { command = command("stylua"), condition = condition, env = environment },
     },
     format_on_save = function(buf)
       if M.eligible(buf) then return { timeout_ms = timeout(buf), lsp_format = "never" }, formatted end

@@ -59,7 +59,8 @@ Explicit provisioning through Mason:
     :LanguageToolsInstall python go
 
 Omit the groups to install tools for all configured languages. Use
-`:LanguageToolsInstall docker json` for the Dockerfile and JSON servers.
+`:LanguageToolsInstall docker json` for the Dockerfile and JSON servers or
+`:LanguageToolsInstall lua` for LuaLS and StyLua.
 The command refreshes Mason's registry and installs
 missing packages. `:Mason` provides the package UI; `:MasonUpdate` refreshes its
 catalog explicitly. Restart after installing tools. Ordinary startup never
@@ -70,7 +71,9 @@ Formatting on save is enabled for the configured filetypes when their tools are
 available. Python keeps **isort → Black**. Go uses **goimports** for layout and
 imports. Dockerfiles get completion and diagnostics. Compose files use the YAML
 server and Prettier. JSON and JSONC get schema support through `$schema` and use
-Prettier on save. `Space mp` formats
+Prettier on save. Lua uses StyLua and picks up each project's formatter config.
+LuaLS gets Neovim runtime types and LuaJIT settings when editing this checkout.
+`Space mp` formats
 manually or formats a visual range. `Space l` triggers linting. Helm/Go templates
 and Jinja-containing YAML are protected on both formatting paths.
 
