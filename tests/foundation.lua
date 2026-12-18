@@ -82,7 +82,7 @@ local function exercise()
   check("autocmd setup does not duplicate hooks", #vim.api.nvim_get_autocmds({ group = "EditorCore", event = "TextYankPost" }) == 1)
   check("no content changed", vim.deep_equal(vim.api.nvim_buf_get_lines(0, 0, -1, true), { "text to yank", "unchanged content" }))
   local allowed_servers = {}
-  for _, spec in pairs(require("languages").all()) do allowed_servers[spec.server] = true end
+  for _, spec in ipairs(require("languages").servers()) do allowed_servers[spec.server] = true end
   for _, client in ipairs(vim.lsp.get_clients()) do
     check("only explicitly configured server starts: " .. client.name, allowed_servers[client.name])
   end

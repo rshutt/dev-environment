@@ -1,38 +1,8 @@
 {
-  "clients": {
-    "terraformls": {
-      "name": "terraformls",
-      "version": {
-        "version": "0.39.1",
-        "name": "terraform-ls"
-      },
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b"
-    },
-    "yamlls": {
-      "name": "yamlls",
-      "version": {
-        "version": "2.0.0",
-        "name": "yaml-language-server"
-      },
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b"
-    },
-    "bashls": {
-      "name": "bashls",
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b"
-    },
-    "ansiblels": {
-      "name": "ansiblels",
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b/ansible"
-    },
-    "helm_ls": {
-      "name": "helm_ls",
-      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-i4_nly0b/standalone-chart"
-    }
-  },
   "checks": [
     "Mason retains PATH precedence",
     "Mason automatic refresh disabled",
-    "five language groups deduplicate to ten packages",
+    "infrastructure groups deduplicate to ten packages",
     "shell filetype sh",
     "bashls attaches",
     "bashls receives snippet capabilities",
@@ -94,5 +64,35 @@
   ],
   "messages": "\nFormatting is disabled\nProject formatting is disabled by .nvim-noformat\nTemplate formatting is protected\nTemplate formatting is protected\nTemplate formatting is protected",
   "ok": true,
+  "clients": {
+    "bashls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q",
+      "name": "bashls"
+    },
+    "yamlls": {
+      "version": {
+        "version": "2.0.0",
+        "name": "yaml-language-server"
+      },
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q",
+      "name": "yamlls"
+    },
+    "ansiblels": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q/ansible",
+      "name": "ansiblels"
+    },
+    "terraformls": {
+      "version": {
+        "version": "0.39.1",
+        "name": "terraform-ls"
+      },
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q",
+      "name": "terraformls"
+    },
+    "helm_ls": {
+      "root": "/Users/miranda/.config/nvim-dev/.profile/language-real-jbe0y32q/standalone-chart",
+      "name": "helm_ls"
+    }
+  },
   "live_config_unchanged": true
 }

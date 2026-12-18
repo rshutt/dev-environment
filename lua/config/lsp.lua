@@ -43,17 +43,18 @@ function M.setup()
     end
     M.attach(event.buf)
   end })
-  for _, specification in pairs(require("languages").all()) do
+  for _, specification in ipairs(require("languages").servers()) do
     local spec = specification
     vim.lsp.config(spec.server, {
       filetypes = spec.filetypes,
       capabilities = require("cmp_nvim_lsp").default_capabilities(),
       settings = spec.settings,
       init_options = spec.init_options,
+      on_attach = spec.on_attach,
       root_dir = function(buf, on_dir)
         local filename = vim.api.nvim_buf_get_name(buf)
         if filename == "" then return end
-        local root = vim.fs.root(filename, spec.roots)
+        local root = spec.root and spec.root(filename) or vim.fs.root(filename, spec.roots)
         if spec.require_root and not root then return end
         root = root or vim.fs.dirname(filename)
         if tools.resolve(spec.command, root) then on_dir(root) end
@@ -83,6 +84,7 @@ function M.setup()
           local yaml = tools.resolve("yaml-language-server", config.root_dir)
           if yaml then config.settings = { ["helm-ls"] = { yamlls = { path = yaml } } } end
         end
+        if spec.before_init then spec.before_init(params, config, tools) end
       end,
     })
     vim.lsp.enable(spec.server)

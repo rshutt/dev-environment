@@ -5,6 +5,19 @@ function M.run(buf, manual)
   buf = buf or vim.api.nvim_get_current_buf()
   local name = names[vim.bo[buf].filetype]
   local path = vim.api.nvim_buf_get_name(buf)
+  if not name and manual and (vim.bo[buf].filetype == "python" or vim.bo[buf].filetype == "go") then
+    local clients, requested = vim.lsp.get_clients({ bufnr = buf }), false
+    for _, client in ipairs(clients) do
+      if client:supports_method("textDocument/diagnostic", buf) then
+        client:request("textDocument/diagnostic", { textDocument = { uri = vim.uri_from_bufnr(buf) } }, nil, buf)
+        requested = true
+      end
+    end
+    if not requested then
+      vim.notify(#clients > 0 and "Language-server diagnostics refresh on edits and save." or "No language server attached. See :LanguageTools.")
+    end
+    return
+  end
   if not name or path == "" or vim.bo[buf].buftype ~= "" then return end
   -- Ansible's linter understands Jinja in YAML; protecting formatting does
   -- not require suppressing its diagnostics.

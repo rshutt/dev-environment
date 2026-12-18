@@ -1,0 +1,65 @@
+{
+  "architecture": "arm64",
+  "neovim": "0.13.0",
+  "active": {
+    "gopls": {
+      "source": "Mason",
+      "version": "golang.org/x/tools/gopls v0.25.0"
+    },
+    "python3": {
+      "source": "PATH",
+      "version": "Python 3.15.3"
+    },
+    "goimports": {
+      "source": "Mason",
+      "module": "v0.54.0"
+    },
+    "go": {
+      "source": "PATH",
+      "version": "go version go1.27.5 darwin/arm64"
+    },
+    "black": {
+      "source": "Mason",
+      "version": "black, 26.12.0 (compiled: yes)"
+    },
+    "pyright": {
+      "source": "Mason",
+      "version": "pyright 1.1.414"
+    },
+    "ruff": {
+      "source": "PATH",
+      "version": "ruff 0.14.10"
+    },
+    "isort": {
+      "source": "PATH",
+      "version": "7.0.0"
+    }
+  },
+  "packages": {
+    "gopls": {
+      "source": "pkg:golang/golang.org/x/tools/gopls@v0.25.0",
+      "registry": "2026-12-16-main-bottle"
+    },
+    "goimports": {
+      "source": "pkg:golang/golang.org/x/tools@v0.54.0#cmd/goimports",
+      "registry": "2026-12-16-main-bottle"
+    },
+    "black": {
+      "source": "pkg:pypi/black@26.12.0",
+      "registry": "2026-12-16-main-bottle"
+    },
+    "pyright": {
+      "source": "pkg:npm/pyright@1.1.414",
+      "registry": "2026-12-16-main-bottle"
+    },
+    "ruff": {
+      "source": "pkg:github/astral-sh/ruff@0.17.7",
+      "registry": "2026-12-16-main-bottle"
+    },
+    "isort": {
+      "source": "pkg:pypi/isort@9.0.2",
+      "registry": "2026-12-16-main-bottle"
+    }
+  },
+  "os": "Darwin"
+}

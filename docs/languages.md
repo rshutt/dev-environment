@@ -2,8 +2,8 @@
 
 Implemented 16 December 2026 on `codex/neovim-lsp-and-formatting`, from clean
 main after the syntax merge. This first language stage covers Terraform/OpenTofu,
-YAML/Kubernetes, Helm, Bash and Ansible. Python/Go and other language-server
-modules remain future stages. There are 28 locked plugins.
+YAML/Kubernetes, Helm, Bash and Ansible. [Python and Go](python-go.md) were added
+in the follow-up stage. There are 28 locked plugins.
 
 ## Responsibilities
 
@@ -45,7 +45,8 @@ That environment is freshly installed, not copied from the stale live one.
 `:LanguageTools` reports actual resolved paths and missing tools without
 installing anything. `:LanguageToolsInstall [groups...]` refreshes the Mason
 registry explicitly and installs missing packages for the requested groups.
-No groups means this stage's five groups. The deduplicated set is:
+No groups means all configured groups, including Python and Go. The five
+infrastructure groups have this deduplicated tool set:
 
 ```
 terraform-ls tflint yaml-language-server prettier helm-ls
@@ -152,8 +153,8 @@ Prettier from rewriting Go/Jinja templates, even after a user forces `filetype=y
 Project opt-outs apply to manual formatting too. Direct Conform use still sees
 the formatter-level condition, not only the save callback.
 
-Python/Go/Lua/JSON formatter configuration is not added implicitly in this first
-language stage. Unsupported filetypes remain editable and save normally.
+Python and Go formatting is documented in the [follow-up stage](python-go.md).
+Lua/JSON formatting remains upcoming. Unsupported filetypes save normally.
 
 ## Existing keys
 
