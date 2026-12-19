@@ -47,7 +47,8 @@ function M.setup()
     local spec = specification
     vim.lsp.config(spec.server, {
       filetypes = spec.filetypes,
-      capabilities = require("cmp_nvim_lsp").default_capabilities(),
+      capabilities = vim.tbl_deep_extend("force", require("cmp_nvim_lsp").default_capabilities(),
+        vim.lsp.config[spec.server].capabilities or {}),
       settings = spec.settings,
       init_options = spec.init_options,
       on_attach = spec.on_attach,
@@ -62,7 +63,8 @@ function M.setup()
       cmd = function(dispatchers, config)
         local executable = assert(tools.resolve(spec.command, config.root_dir), spec.command .. " disappeared")
         local command = { executable }
-        vim.list_extend(command, spec.args)
+        local args = type(spec.args) == "function" and spec.args(config.root_dir) or spec.args
+        vim.list_extend(command, args)
         return vim.lsp.rpc.start(command, dispatchers, { cwd = config.root_dir, env = tools.environment(config.root_dir) })
       end,
       before_init = function(params, config)

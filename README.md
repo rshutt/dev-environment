@@ -20,10 +20,21 @@ profile. Completion, snippets and supported Tree-sitter highlighting/textobjects
 are available. Terraform/OpenTofu, YAML/Helm, Bash, Ansible, Python and Go have
 language configuration, diagnostics and protected formatting on save.
 
-First launch needs Git and network access to install the 28 revisions recorded
+First launch needs Git and network access to install the revisions recorded
 in `lazy-lock.json`. Later startup uses installed checkouts without checking for
 updates. A failed manager bootstrap reports the error and leaves core editing
 available; retry the launcher after resolving it.
+
+## Editing and UI
+
+Automatic pairs work with the completion menu. Use `ys`, `ds`, and `cs` for
+surrounds, `s`, `ss`, and `S` for register-based substitution, and `gc` or
+`gb` for line or block comments. Bufferline displays tab pages. Which-key
+shows available keys after a prefix, and indent guides use `┊`.
+
+Trouble uses `Space xx` for diagnostics, `Space xX` for current-buffer
+diagnostics, `Space cs` for symbols, and `Space cl` for LSP results.
+`Space xL` and `Space xQ` open the location and quickfix lists.
 
 ## Navigation and Git
 
@@ -61,6 +72,7 @@ Explicit provisioning through Mason:
 Omit the groups to install tools for all configured languages. Use
 `:LanguageToolsInstall docker json` for the Dockerfile and JSON servers or
 `:LanguageToolsInstall lua` for LuaLS and StyLua.
+Use `:LanguageToolsInstall markdown java c` for Markdown, Java, and C/C++.
 The command refreshes Mason's registry and installs
 missing packages. `:Mason` provides the package UI; `:MasonUpdate` refreshes its
 catalog explicitly. Restart after installing tools. Ordinary startup never
@@ -73,6 +85,13 @@ imports. Dockerfiles get completion and diagnostics. Compose files use the YAML
 server and Prettier. JSON and JSONC get schema support through `$schema` and use
 Prettier on save. Lua uses StyLua and picks up each project's formatter config.
 LuaLS gets Neovim runtime types and LuaJIT settings when editing this checkout.
+Markdown uses Marksman for links, markdownlint-cli2 for linting, and Prettier
+for formatting. Java uses JDTLS with a separate workspace per project and
+google-java-format as the default formatter. JDTLS needs a supported JDK on
+PATH. If Mason cannot download JDTLS, put the official distribution's `bin`
+directory on PATH and restart the editor. C and C++ use clangd and clang-format.
+Provide a compilation database or
+`compile_flags.txt` for project-specific includes and compiler flags.
 `Space mp` formats
 manually or formats a visual range. `Space l` triggers linting. Helm/Go templates
 and Jinja-containing YAML are protected on both formatting paths.

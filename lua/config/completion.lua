@@ -38,6 +38,7 @@ function M.setup()
     }),
     formatting = { format = require("lspkind").cmp_format({ maxwidth = 50, ellipsis_char = "..." }) },
   })
+  cmp.event:on("confirm_done", require("nvim-autopairs.completion.cmp").on_confirm_done())
   -- Advertise snippet/completion support to future explicitly enabled servers;
   -- this does not install or start a language server.
   vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
