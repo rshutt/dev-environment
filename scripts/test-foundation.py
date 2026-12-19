@@ -16,6 +16,7 @@ parser.add_argument("--navigation", action="store_true", help="Also exercise exp
 parser.add_argument("--completion", action="store_true", help="Also exercise completion, snippet jumps and local metrics")
 parser.add_argument("--syntax", action="store_true", help="Also exercise syntax with missing and copied priority parsers")
 parser.add_argument("--languages", action="store_true", help="Also exercise language policy, tool precedence and formatting safeguards")
+parser.add_argument("--workflows", action="store_true", help="Also exercise the dashboard, sessions, splits and HTML tag editing")
 args = parser.parse_args()
 base = repo / ".audit-work" / "foundation"
 base.mkdir(parents=True, exist_ok=True)
@@ -245,9 +246,12 @@ def run(profile, name, mode="normal", full=True, custom=None, expected_error=Non
 
 primary = checkout("primary")
 run(primary, "fresh-bootstrap")
-if args.syntax:
+if args.syntax or args.workflows:
     source = repo / ".profile/data/nvim-dev/site"
-    assert (source / "parser/python.so").exists(), "Run explicit :TSSetup in the candidate before parser integration tests"
+    if args.syntax:
+        assert (source / "parser/python.so").exists(), "Run explicit :TSSetup in the candidate before parser integration tests"
+    if args.workflows:
+        assert (source / "parser/html.so").exists(), "Run :TSSetup html before workflow integration tests"
     # Materialize query symlinks as files, so the copied profile never points
     # back to the candidate's runtime directories.
     shutil.copytree(source, primary / ".profile/data/nvim-dev/site", dirs_exist_ok=True)
@@ -257,6 +261,16 @@ for name, pin in lock.items():
     assert command([real_git, "-C", str(path), "rev-parse", "HEAD"]).stdout.strip() == pin["commit"]
 run(primary, "second-startup-offline", "offline")
 run(primary, "missing-optional-tools", "minimal")
+if args.workflows:
+    workflow_env = environment(primary, "offline")
+    workflow_env["WORKFLOW_FIXTURE"] = str(primary / ".profile" / "session fixture")
+    workflow_script = primary / "tests/session-window-workflows.lua"
+    workflow_env["WORKFLOW_SCRIPT"] = str(workflow_script)
+    command([str(primary / "scripts/nvim-dev"), "--headless", "-i", "NONE",
+             "--cmd", "lua dofile(vim.env.WORKFLOW_SCRIPT)"], workflow_env)
+    assert not (primary / "blocked-git.log").read_text(), "Workflow test attempted a Git network operation"
+    results["session_window_workflows"] = "passed"
+    print("Dashboard, session, split and HTML workflows passed", flush=True)
 if args.navigation:
     fake_bin = primary / ".profile" / "recording-bin"
     fake_bin.mkdir()
@@ -338,5 +352,7 @@ assert snapshot() == before, "Live configuration changed"
 assert (repo / "lazy-lock.json").read_bytes() == original_lock, "Tests changed the candidate lock"
 results.update(live_config_unchanged=True, candidate_lock_unchanged=True)
 target = repo / "docs" / ("language-test-results.json" if args.languages else "syntax-test-results.json" if args.syntax else "completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
+if args.workflows:
+    target = work / "workflow-test-results.json"
 target.write_text(json.dumps(results, indent=2) + "\n")
 print("Results:", target)
