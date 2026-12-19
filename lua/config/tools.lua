@@ -115,7 +115,7 @@ end
 function M.show()
   local directory = vim.fs.dirname(vim.api.nvim_buf_get_name(0)) or vim.fn.getcwd()
   local lines = { "Tool precedence: project → PATH → isolated Mason" }
-  for _, command in ipairs({ "terraform-ls", "terraform", "tofu", "tflint", "yaml-language-server", "helm_ls", "helm", "bash-language-server", "shellcheck", "shfmt", "ansible-language-server", "ansible", "ansible-lint", "prettier", "python3", "pyright-langserver", "ruff", "isort", "black", "go", "gopls", "goimports", "docker-langserver", "vscode-json-language-server", "lua-language-server", "stylua" }) do
+  for _, command in ipairs({ "terraform-ls", "terraform", "tofu", "tflint", "yaml-language-server", "helm_ls", "helm", "bash-language-server", "shellcheck", "shfmt", "ansible-language-server", "ansible", "ansible-lint", "prettier", "python3", "pyright-langserver", "ruff", "isort", "black", "go", "gopls", "goimports", "docker-langserver", "vscode-json-language-server", "lua-language-server", "stylua", "marksman", "markdownlint-cli2", "java", "jdtls", "google-java-format", "clangd", "clang-format" }) do
     local path, source = M.resolve(command, directory)
     lines[#lines + 1] = command .. ": " .. (path and (path .. " [" .. source .. "]") or "missing")
   end

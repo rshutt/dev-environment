@@ -1,7 +1,8 @@
 local M = {}
 local function timeout(buf)
-  -- Two fresh Python processes can exceed the shell/YAML budget on cold start.
-  return vim.bo[buf].filetype == "python" and 4000 or 1500
+  -- The Python chain and a cold Java runtime can take longer to start.
+  local ft = vim.bo[buf].filetype
+  return (ft == "python" or ft == "java") and 4000 or 1500
 end
 local function formatted(err)
   if err then
@@ -49,6 +50,8 @@ function M.setup()
       yaml = { "prettier" }, ["yaml.ansible"] = { "prettier" },
       ["yaml.docker-compose"] = { "prettier" }, json = { "prettier" }, jsonc = { "prettier" },
       python = { "isort", "black" }, go = { "goimports" }, lua = { "stylua" },
+      markdown = { "prettier" }, ["markdown.mdx"] = { "prettier" },
+      java = { "google-java-format" }, c = { "clang-format" }, cpp = { "clang-format" },
     },
     formatters = {
       infrastructure_fmt = {
@@ -61,6 +64,8 @@ function M.setup()
       black = { command = command("black"), condition = condition, env = environment },
       goimports = { command = command("goimports"), condition = condition, env = environment },
       stylua = { command = command("stylua"), condition = condition, env = environment },
+      ["google-java-format"] = { command = command("google-java-format"), condition = condition, env = environment },
+      ["clang-format"] = { command = command("clang-format"), condition = condition, env = environment },
     },
     format_on_save = function(buf)
       if M.eligible(buf) then return { timeout_ms = timeout(buf), lsp_format = "never" }, formatted end

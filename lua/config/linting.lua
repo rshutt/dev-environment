@@ -1,11 +1,11 @@
 local M = {}
-local names = { sh = "shellcheck", bash = "shellcheck", terraform = "tflint", ["yaml.ansible"] = "ansible_lint" }
+local names = { sh = "shellcheck", bash = "shellcheck", terraform = "tflint", ["yaml.ansible"] = "ansible_lint", markdown = "markdownlint-cli2" }
 
 function M.run(buf, manual)
   buf = buf or vim.api.nvim_get_current_buf()
   local name = names[vim.bo[buf].filetype]
   local path = vim.api.nvim_buf_get_name(buf)
-  if not name and manual and (vim.bo[buf].filetype == "python" or vim.bo[buf].filetype == "go") then
+  if not name and manual and vim.list_contains({ "python", "go", "java", "c", "cpp" }, vim.bo[buf].filetype) then
     local clients, requested = vim.lsp.get_clients({ bufnr = buf }), false
     for _, client in ipairs(clients) do
       if client:supports_method("textDocument/diagnostic", buf) then
@@ -36,8 +36,8 @@ end
 
 function M.setup()
   local lint, tools = require("lint"), require("config.tools")
-  lint.linters_by_ft = { sh = { "shellcheck" }, bash = { "shellcheck" }, terraform = { "tflint" }, ["yaml.ansible"] = { "ansible_lint" } }
-  for name, command in pairs({ shellcheck = "shellcheck", tflint = "tflint", ansible_lint = "ansible-lint" }) do
+  for filetype, name in pairs(names) do lint.linters_by_ft[filetype] = { name } end
+  for name, command in pairs({ shellcheck = "shellcheck", tflint = "tflint", ansible_lint = "ansible-lint", ["markdownlint-cli2"] = "markdownlint-cli2" }) do
     local base = vim.deepcopy(lint.linters[name])
     lint.linters[name] = function()
       local directory = vim.fs.dirname(vim.api.nvim_buf_get_name(0))
