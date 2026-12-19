@@ -36,6 +36,12 @@ Trouble uses `Space xx` for diagnostics, `Space xX` for current-buffer
 diagnostics, `Space cs` for symbols, and `Space cl` for LSP results.
 `Space xL` and `Space xQ` open the location and quickfix lists.
 
+`Space sm` maximizes the current split and restores its layout on the next
+press. The dashboard opens when starting without a file. Use `Space ws` to
+save a session for the working directory and `Space wr` to restore it.
+HTML tags close and rename in pairs when the HTML parser is installed
+with `:TSSetup html`.
+
 ## Navigation and Git
 
 | Key | Action |
@@ -162,6 +168,11 @@ the unchanged daily installation.
 ## Checks
 
     python3 scripts/test-foundation.py --navigation --completion --syntax --languages
+
+With the HTML parser installed via `:TSSetup html`, run the dashboard, session,
+split, and tag editing checks in a disposable checkout.
+
+    python3 scripts/test-foundation.py --workflows
     python3 scripts/test-languages.py
     python3 scripts/test-languages.py --python-go
 

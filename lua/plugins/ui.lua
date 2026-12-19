@@ -1,5 +1,43 @@
 return {
   {
+    "szw/vim-maximizer",
+    keys = {
+      { "<leader>sm", "<cmd>MaximizerToggle<CR>", desc = "Maximize or restore split" },
+    },
+  },
+  {
+    "rmagatti/auto-session",
+    config = function()
+      local root = vim.fs.joinpath(vim.fn.stdpath("data"), "sessions")
+      require("config.profile").assert_inside(root)
+      require("auto-session").setup({
+        root_dir = root,
+        auto_restore = false,
+        bypass_save_filetypes = { "alpha" },
+        suppressed_dirs = { "~/", "~/Dev/", "~/Downloads", "~/Documents", "~/Desktop" },
+      })
+      vim.keymap.set("n", "<leader>wr", "<cmd>AutoSession restore<CR>", { desc = "Restore session for cwd" })
+      vim.keymap.set("n", "<leader>ws", "<cmd>AutoSession save<CR>", { desc = "Save session for cwd" })
+    end,
+  },
+  {
+    "goolord/alpha-nvim",
+    event = "VimEnter",
+    config = function()
+      local dashboard = require("alpha.themes.dashboard")
+      dashboard.section.header.val = { "Neovim" }
+      dashboard.section.buttons.val = {
+        dashboard.button("e", "New file", "<cmd>enew<CR>"),
+        dashboard.button("SPC ee", "Toggle file explorer", "<cmd>NvimTreeToggle<CR>"),
+        dashboard.button("SPC ff", "Find file", "<cmd>Telescope find_files<CR>"),
+        dashboard.button("SPC fs", "Search text", "<cmd>Telescope live_grep<CR>"),
+        dashboard.button("SPC wr", "Restore session for cwd", "<cmd>AutoSession restore<CR>"),
+        dashboard.button("q", "Quit", "<cmd>qa<CR>"),
+      }
+      require("alpha").setup(dashboard.opts)
+    end,
+  },
+  {
     "navarasu/onedark.nvim",
     branch = "master",
     lazy = false,
