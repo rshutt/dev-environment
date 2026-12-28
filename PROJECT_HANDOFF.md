@@ -1,16 +1,41 @@
-# Miranda’s Neovim rebuild
+# Dev environment handoff
 
 14 December 2026 · Target first usable profile by Monday, 21 December
 
-## Start here
+## Repository and launchers
 
-Work in ~/.config/nvim-dev. Keep ~/.config/nvim and its data, caches, sessions and tools untouched. Miranda wants a custom Lua configuration she can understand and maintain. Preserve familiar workflows. The plugin/keymap audit and manager comparison are complete. Miranda confirmed the baseline choices and authorized the foundation, then explicitly requested the file explorer, Telescope and Git workflows. Those stages are implemented; see `docs/navigation-git.md` for the current scope and checks.
+The repository is [rshutt/dev-environment](https://github.com/rshutt/dev-environment).
+Its local checkout is `~/.config/dev-environment`. The existing Git history
+and branches carry forward from `rshutt/nvim-config`. Work on the repository
+layout and terminal port is on `codex/dev-environment`, branched from the Java
+reliability work with its in-progress edits carried forward.
 
-The original chat cannot move into the local Codex project through the available menu. This file contains all the context needed. No new project or GitHub repository is needed.
+- [Neovim development profile](nvim-dev/README.md) runs via `./nvim-dev/scripts/nvim-dev`.
+- [Terminal configuration](terminal/README.md) runs via `./terminal/terminal-dev`
+  for Zsh and `./terminal/terminal-dev tmux` for an isolated tmux session.
+  WezTerm config is in `terminal/wezterm/wezterm.lua`.
+
+## Terminal portability
+
+The shared configuration carries the Mac's Zsh plugin preferences,
+promptline snapshot, tmux bindings and OneDark status bar. The launcher keeps
+history and the tmux socket under the root `.profile/terminal/`. Oh My Zsh
+and TPM are optional. A user-provided tmuxline snapshot can override the
+status bar. The old tmuxline source was commented out and no snapshot was
+found during migration.
+
+Zsh startup and tmux loading were smoke-tested on macOS. Pending verification
+on Fedora WSL includes a first run from a fresh clone, WezTerm's default
+domain, clipboard integration, prompt glyphs, and TPM installation.
+
+## Neovim rebuild
+
+Work in `~/.config/dev-environment/nvim-dev` for editor changes. Keep ~/.config/nvim and its data, caches, sessions and tools untouched. Miranda wants a custom Lua configuration she can understand and maintain. Preserve familiar workflows. The plugin/keymap audit and manager comparison are complete. Miranda confirmed the baseline choices and authorized the foundation, then explicitly requested the file explorer, Telescope and Git workflows. Those stages are implemented; see `docs/navigation-git.md` for the current scope and checks.
+
+The Neovim paths in the historical notes below are relative to the inner `nvim-dev/` directory.
 
 ## Baseline and boundaries
 
-- The development repo is rshutt/nvim-config on GitHub over SSH. The initial push succeeded. At handoff, main tracked origin/main at 49a5a23 with a clean tree. Recheck before editing. Only .gitignore, README.md and init.lua were tracked. Git omits empty directories.
 - The live profile uses Homebrew Neovim 0.13.0 on Apple Silicon, WezTerm and zsh. Its configuration was outside Git. Its 46 locked plugin revisions matched the installed checkouts at audit time. This is a reference, not a rollback snapshot of the entire environment.
 - Support macOS, Linux and WSL2. The employer’s OS and software permissions are unknown. Avoid hardcoded home paths, mandatory admin access and automatic bulk installs. Keep private machine settings out of Git.
 - Launch every candidate with NVIM_APPNAME=nvim-dev. This separates standard profile paths but still uses the same Neovim binary and inherited PATH. Check absolute paths, symlinks and environment overrides before installing anything.
@@ -18,7 +43,7 @@ The original chat cannot move into the local Codex project through the available
 Run from the local project before changing files.
 
 ~~~sh
-cd "$HOME/.config/nvim-dev" || exit 1
+cd "$HOME/.config/dev-environment/nvim-dev" || exit 1
 git status -sb
 git log -1 --oneline
 nvim --version | head -1

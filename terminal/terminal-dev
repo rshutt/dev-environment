@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+SHELL=$(command -v zsh) || { printf '%s\n' 'Install zsh to use terminal-dev.' >&2; exit 1; }
+NVIM_DEV_TERMINAL_ROOT="$repo/terminal"
+ZDOTDIR="$NVIM_DEV_TERMINAL_ROOT/zsh"
+NVIM_DEV_TERMINAL_STATE="$repo/.profile/terminal"
+NVIM_DEV_TERMINAL_LOCAL="${XDG_CONFIG_HOME:-$HOME/.config}/nvim-dev-terminal"
+NVIM_DEV_TMUX_CONFIG="$repo/terminal/tmux/tmux.conf"
+TMUX_PLUGIN_MANAGER_PATH="$NVIM_DEV_TERMINAL_STATE/tmux/plugins"
+export SHELL ZDOTDIR NVIM_DEV_TERMINAL_ROOT NVIM_DEV_TERMINAL_STATE NVIM_DEV_TERMINAL_LOCAL
+export NVIM_DEV_TMUX_CONFIG TMUX_PLUGIN_MANAGER_PATH
+mkdir -p "$NVIM_DEV_TERMINAL_STATE"
+
+if [ "${1-}" = tmux ]; then
+  shift
+  if [ "$#" -eq 0 ]; then
+    set -- new-session -A -s dev
+  fi
+  exec tmux -S "$NVIM_DEV_TERMINAL_STATE/tmux.sock" -f "$NVIM_DEV_TMUX_CONFIG" "$@"
+fi
+
+exec "$SHELL" -i "$@"
