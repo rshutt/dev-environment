@@ -161,6 +161,15 @@ local function exercise()
   check("workspace root takes priority over nested module", require("languages.go").root(go_file) == go_root)
   check("Go does not attach to Helm templates", not vim.list_contains(vim.lsp.config.gopls.filetypes, "gotmpl") and not vim.list_contains(vim.lsp.config.gopls.filetypes, "helm"))
   check("runtime Go SDK download disabled", tools.environment(go_module).GOTOOLCHAIN == "local")
+  local eclipse_jdtls = vim.fn.stdpath("data") .. "/jdtls-1.64.0/bin/jdtls"
+  local mason_jdtls = tools.mason_root() .. "/bin/jdtls"
+  formatter(eclipse_jdtls, "ECLIPSE_JDTLS", "s/unused/unused/")
+  local java_path, java_source = tools.resolve("jdtls", root)
+  check("Java resolves the isolated Eclipse launcher", java_path == eclipse_jdtls and java_source == "Eclipse milestone")
+  formatter(mason_jdtls, "MASON_JDTLS", "s/unused/unused/")
+  check("Existing Mason JDTLS takes precedence over Eclipse", tools.resolve("jdtls", root) == mason_jdtls)
+  vim.fn.delete(mason_jdtls)
+  vim.fn.delete(eclipse_jdtls)
   if vim.uv.os_uname().sysname == "Darwin" and vim.uv.os_uname().machine == "arm64" then
     local incompatible = go_module .. "/.tools/bin/goimports"
     local fd = assert(vim.uv.fs_open(incompatible, "w", 448))

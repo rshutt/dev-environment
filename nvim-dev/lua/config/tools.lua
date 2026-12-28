@@ -29,6 +29,34 @@ function M.mason_root()
   return vim.fs.joinpath(vim.fn.stdpath("data"), "mason")
 end
 
+local function jdtls_root()
+  return vim.fs.joinpath(vim.fn.stdpath("data"), "jdtls-1.64.0")
+end
+
+local jdtls_installing = false
+local function install_jdtls()
+  local root = jdtls_root()
+  require("config.profile").assert_inside(root)
+  if jdtls_installing or usable(vim.fs.joinpath(root, "bin", "jdtls")) then return end
+  if usable(vim.fs.joinpath(M.mason_root(), "bin", "jdtls")) then return end
+  local python = vim.fn.exepath("python3")
+  if python == "" or vim.fn.executable("curl") ~= 1 then
+    vim.notify("Eclipse JDTLS provisioning needs Python 3.12+ and curl.", vim.log.levels.WARN)
+    return
+  end
+
+  local script = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "install-jdtls.py")
+  jdtls_installing = true
+  vim.system({ python, script, root }, { text = true }, vim.schedule_wrap(function(result)
+    jdtls_installing = false
+    if result.code == 0 then
+      vim.notify("JDTLS installed. Reopen the Java buffer to start it.")
+    else
+      vim.notify("JDTLS install failed: " .. vim.trim(result.stderr or ""), vim.log.levels.WARN)
+    end
+  end))
+end
+
 function M.resolve(command, directory)
   directory = directory or vim.fn.getcwd()
   local boundary = vim.fs.root(directory, { ".git", "ansible.cfg", "Chart.yaml", "package.json", "pyproject.toml" }) or directory
@@ -52,6 +80,10 @@ function M.resolve(command, directory)
   end
   local found = usable(vim.fs.joinpath(mason_bin, command))
   if found then return found, "Mason" end
+  if command == "jdtls" then
+    found = usable(vim.fs.joinpath(jdtls_root(), "bin", "jdtls"))
+    if found then return found, "Eclipse milestone" end
+  end
   if command == "ansible" or command == "ansible-doc" or command == "ansible-playbook" then
     found = usable(vim.fs.joinpath(M.mason_root(), "packages", "ansible-lint", "venv", "bin", command))
     if found then return found, "Mason ansible-lint environment" end
@@ -99,6 +131,11 @@ end
 function M.install(groups)
   local ok, packages = pcall(M.packages, groups)
   if not ok then vim.notify(packages, vim.log.levels.WARN); return end
+  if vim.list_contains(packages, "jdtls") then
+    -- The Mason registry points to an unavailable snapshot for this release.
+    install_jdtls()
+    packages = vim.tbl_filter(function(name) return name ~= "jdtls" end, packages)
+  end
   -- Registry/download work happens only inside this explicit command.
   require("mason-registry").update(vim.schedule_wrap(function(success)
     if not success then vim.notify("Mason registry update failed. See :MasonLog.", vim.log.levels.WARN); return end
@@ -114,7 +151,7 @@ end
 
 function M.show()
   local directory = vim.fs.dirname(vim.api.nvim_buf_get_name(0)) or vim.fn.getcwd()
-  local lines = { "Tool precedence: project → PATH → isolated Mason" }
+  local lines = { "Tool precedence: project → PATH → isolated Mason → Eclipse JDTLS milestone" }
   for _, command in ipairs({ "terraform-ls", "terraform", "tofu", "tflint", "yaml-language-server", "helm_ls", "helm", "bash-language-server", "shellcheck", "shfmt", "ansible-language-server", "ansible", "ansible-lint", "prettier", "python3", "pyright-langserver", "ruff", "isort", "black", "go", "gopls", "goimports", "docker-langserver", "vscode-json-language-server", "lua-language-server", "stylua", "marksman", "markdownlint-cli2", "java", "jdtls", "google-java-format", "clangd", "clang-format" }) do
     local path, source = M.resolve(command, directory)
     lines[#lines + 1] = command .. ": " .. (path and (path .. " [" .. source .. "]") or "missing")
@@ -123,6 +160,7 @@ function M.show()
 end
 
 function M.setup()
+  require("config.profile").assert_inside(jdtls_root())
   local root = M.mason_root()
   require("config.profile").assert_inside(root)
   for _, subdir in ipairs({ "bin", "packages", "share", "registries" }) do
