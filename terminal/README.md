@@ -13,7 +13,8 @@ From the checkout, run:
 The terminal launcher uses its own Zsh startup directory, history, and tmux
 socket. Its generated files live under the ignored `.profile/terminal/`.
 Use `./terminal/terminal-dev tmux list-sessions` to see its tmux sessions.
-The launcher leaves tmux startup explicit.
+The launcher leaves tmux startup explicit. It resolves symlinks, so a link to
+terminal-dev in ~/bin works from any working directory.
 
 Install Zsh and tmux through the host package manager if needed. On Fedora,
 run `sudo dnf install zsh tmux git fzf zoxide`. Oh My Zsh and its custom
@@ -49,3 +50,7 @@ on an isolated server, run:
 
     python3 terminal/tests/test-tmux.py
     python3 terminal/tests/test-tmux.py /path/to/another/tmux
+
+Check direct and symlink-based launcher paths with:
+
+    python3 terminal/tests/test-launcher.py
