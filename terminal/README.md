@@ -40,3 +40,10 @@ To use it with Windows WezTerm, copy it to `%USERPROFILE%\.wezterm.lua` on
 Windows. It selects the first detected official Fedora WSL distro. If you
 have several, set `config.default_domain` to your preferred `WSL:<name>`
 from `wsl -l -q`. Install any custom fonts on the machine running WezTerm.
+
+The tmux configuration supports tmux 2.7 and newer. To check configuration
+loading, prefix and split bindings, TPM setup, and an optional status snapshot
+on an isolated server, run:
+
+    python3 terminal/tests/test-tmux.py
+    python3 terminal/tests/test-tmux.py /path/to/another/tmux
