@@ -1,7 +1,16 @@
 #!/bin/sh
 set -eu
 
-repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+launcher=$0
+while [ -L "$launcher" ]; do
+  launcher_dir=$(CDPATH= cd -- "$(dirname -- "$launcher")" && pwd -P)
+  target=$(readlink "$launcher")
+  case "$target" in
+    /*) launcher=$target ;;
+    *) launcher=$launcher_dir/$target ;;
+  esac
+done
+repo=$(CDPATH= cd -- "$(dirname -- "$launcher")/.." && pwd -P)
 SHELL=$(command -v zsh) || { printf '%s\n' 'Install zsh to use terminal-dev.' >&2; exit 1; }
 NVIM_DEV_TERMINAL_ROOT="$repo/terminal"
 ZDOTDIR="$NVIM_DEV_TERMINAL_ROOT/zsh"
