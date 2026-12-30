@@ -51,6 +51,11 @@ def exercise(with_plugins):
             assert tmux("show-options", "-gv", "prefix") == "C-a"
             keys = tmux("list-keys", "-T", "prefix")
             assert "split-window -v" in keys and "split-window -h" in keys
+            if not with_plugins:
+                assert "#S" in tmux("show-options", "-gv", "status-left")
+                assert "#h" in tmux("show-options", "-gv", "status-right")
+                assert "#I" in tmux("show-window-options", "-gv", "window-status-current-format")
+                assert "#98c379" in tmux("show-options", "-gv", "status-left")
             if with_plugins:
                 assert (root / "trace").read_text() == str(repo / "terminal")
                 assert "bindings/install_plugins" in keys

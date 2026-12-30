@@ -31,9 +31,11 @@ inside the dev session:
 git clone https://github.com/tmux-plugins/tpm .profile/terminal/tmux/plugins/tpm
 ```
 
-OneDark supplies the status bar through TPM. To use a tmuxline snapshot, put
-it at `${XDG_CONFIG_HOME:-$HOME/.config}/nvim-dev-terminal/tmuxline.conf`
-and press **Ctrl-A r** to reload. The snapshot is loaded after TPM.
+The shared OneDark status layout loads from `terminal/tmux/tmuxline.conf`
+without requiring TPM. To override it on one machine, put a snapshot at `${XDG_CONFIG_HOME:-$HOME/.config}/nvim-dev-terminal/tmuxline.conf`
+and press **Ctrl-A r** to reload. The local snapshot loads after TPM and the shared layout. The shared layout
+uses Powerline separators, which need a compatible font in the terminal
+application rendering the session.
 
 The example in `wezterm/wezterm.lua` carries the Mac's color and font settings.
 To use it with Windows WezTerm, copy it to `%USERPROFILE%\.wezterm.lua` on
