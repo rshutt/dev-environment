@@ -11,7 +11,7 @@ binary = shutil.which(sys.argv[1] if len(sys.argv) > 1 else "tmux")
 assert binary, "tmux executable not found"
 
 
-def exercise(with_plugins):
+def exercise(with_plugins, plain_fonts):
     with tempfile.TemporaryDirectory(prefix="tmux-config-") as temporary:
         root = Path(temporary)
         socket = root / "socket"
@@ -26,6 +26,7 @@ def exercise(with_plugins):
             NVIM_DEV_TMUX_CONFIG=str(config),
             NVIM_DEV_TERMINAL_LOCAL=str(local),
             TMUX_PLUGIN_MANAGER_PATH=str(plugins),
+            DEV_ENV_PLAIN_FONTS="1" if plain_fonts else "0",
             TPM_TEST_TRACE=str(root / "trace"),
         )
         if with_plugins:
@@ -56,6 +57,8 @@ def exercise(with_plugins):
                 assert "#h" in tmux("show-options", "-gv", "status-right")
                 assert "#I" in tmux("show-window-options", "-gv", "window-status-current-format")
                 assert "#98c379" in tmux("show-options", "-gv", "status-left")
+                status = tmux("show-options", "-gv", "status-left") + tmux("show-options", "-gv", "status-right")
+                assert status.isascii() == plain_fonts, status
             if with_plugins:
                 assert (root / "trace").read_text() == str(repo / "terminal")
                 assert "bindings/install_plugins" in keys
@@ -68,6 +71,7 @@ def exercise(with_plugins):
             tmux("kill-server", check=False)
 
 
-exercise(False)
-exercise(True)
+for plain_fonts in (False, True):
+    exercise(False, plain_fonts)
+    exercise(True, plain_fonts)
 print(subprocess.check_output([binary, "-V"], text=True).strip(), "configuration checks passed")

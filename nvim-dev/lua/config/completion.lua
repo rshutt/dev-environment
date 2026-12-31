@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = {}
 
 function M.jump(direction, fallback)
@@ -36,7 +38,7 @@ function M.setup()
       { name = "buffer" },
       { name = "path" },
     }),
-    formatting = { format = require("lspkind").cmp_format({ maxwidth = 50, ellipsis_char = "..." }) },
+    formatting = { format = require("lspkind").cmp_format({ mode = plain and "text" or nil, maxwidth = 50, ellipsis_char = "..." }) },
   })
   cmp.event:on("confirm_done", require("nvim-autopairs.completion.cmp").on_confirm_done())
   -- Advertise snippet/completion support to future explicitly enabled servers;

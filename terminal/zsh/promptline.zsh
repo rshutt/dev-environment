@@ -46,13 +46,16 @@ function __promptline_kubernetes {
   if [ -x "$(command -v kubectl)" ]; then
     ctx=$(kubectl config current-context)
     ns=$(kubectl config view --minify --output 'jsonpath={.contexts[0].context.namespace}')
-    printf "⎈ %s [%s]" "$ctx" "${ns:-default}"
+    local label="⎈"
+    [[ ${DEV_ENV_PLAIN_FONTS:-0} == 1 ]] && label="k8s:"
+    printf "%s %s [%s]" "$label" "$ctx" "${ns:-default}"
   fi
 }
 
 function __promptline_vcs_branch {
   local branch
   local branch_symbol=" "
+  [[ ${DEV_ENV_PLAIN_FONTS:-0} == 1 ]] && branch_symbol="git: "
 
   # git
   if hash git 2>/dev/null; then
@@ -72,6 +75,10 @@ function __promptline_cwd {
   local formatted_cwd=""
   local dir_sep="  "
   local tilde="~"
+  if [[ ${DEV_ENV_PLAIN_FONTS:-0} == 1 ]]; then
+    truncation="..."
+    dir_sep=" / "
+  fi
 
   local cwd="${PWD/#$HOME/$tilde}"
 
@@ -129,6 +136,14 @@ function __promptline_git_status {
 
   local ahead_symbol="↑"
   local behind_symbol="↓"
+  if [[ ${DEV_ENV_PLAIN_FONTS:-0} == 1 ]]; then
+    added_symbol="staged:"
+    unmerged_symbol="conflicts:"
+    clean_symbol="clean"
+    has_untracked_files_symbol="?"
+    ahead_symbol="ahead:"
+    behind_symbol="behind:"
+  fi
 
   local unmerged_count=0 modified_count=0 has_untracked_files=0 added_count=0 is_clean=""
 
@@ -245,6 +260,12 @@ function __promptline {
   local rsep=""
   local alt_sep=""
   local alt_rsep=""
+  if [[ ${DEV_ENV_PLAIN_FONTS:-0} == 1 ]]; then
+    sep=">"
+    rsep="<"
+    alt_sep="/"
+    alt_rsep="|"
+  fi
   local reset="${wrap}0${end_wrap}"
   local reset_bg="${wrap}49${end_wrap}"
   local a_fg="${wrap}38;5;236${end_wrap}"

@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 
+if [ "${1-}" = --plain-fonts ]; then
+  export DEV_ENV_PLAIN_FONTS=1
+  shift
+fi
+
 launcher=$0
 while [ -L "$launcher" ]; do
   launcher_dir=$(CDPATH= cd -- "$(dirname -- "$launcher")" && pwd -P)
@@ -27,7 +32,11 @@ if [ "${1-}" = tmux ]; then
   if [ "$#" -eq 0 ]; then
     set -- new-session -A -s dev
   fi
-  exec tmux -S "$NVIM_DEV_TERMINAL_STATE/tmux.sock" -f "$NVIM_DEV_TMUX_CONFIG" "$@"
+  socket="$NVIM_DEV_TERMINAL_STATE/tmux.sock"
+  if [ "${DEV_ENV_PLAIN_FONTS:-0}" = 1 ]; then
+    socket="$NVIM_DEV_TERMINAL_STATE/tmux-plain.sock"
+  fi
+  exec tmux -S "$socket" -f "$NVIM_DEV_TMUX_CONFIG" "$@"
 fi
 
 exec "$SHELL" -i "$@"

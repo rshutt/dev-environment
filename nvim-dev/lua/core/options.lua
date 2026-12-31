@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = {}
 
 function M.setup()
@@ -23,7 +25,8 @@ function M.setup()
   opt.swapfile = false
   opt.cmdheight = 2
   opt.list = true
-  opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+  opt.listchars = plain and { tab = "> ", trail = ".", nbsp = "_" }
+    or { tab = "» ", trail = "·", nbsp = "␣" }
   opt.colorcolumn = "80"
   opt.cursorline = true
 

@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 
+if [ "${1-}" = --plain-fonts ]; then
+  export DEV_ENV_PLAIN_FONTS=1
+  shift
+fi
+
 launcher=$0
 while [ -L "$launcher" ]; do
   launcher_dir=$(CDPATH= cd -- "$(dirname -- "$launcher")" && pwd -P)

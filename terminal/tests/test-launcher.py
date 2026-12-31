@@ -18,9 +18,9 @@ with tempfile.TemporaryDirectory(prefix="terminal-launcher-") as temporary:
     trace = root / "trace.json"
     stub = f"#!{sys.executable}\n" + '''import json, os, sys
 from pathlib import Path
-keys = ("NVIM_DEV_TERMINAL_ROOT", "NVIM_DEV_TMUX_CONFIG", "NVIM_DEV_TERMINAL_STATE", "ZDOTDIR")
+keys = ("NVIM_DEV_TERMINAL_ROOT", "NVIM_DEV_TMUX_CONFIG", "NVIM_DEV_TERMINAL_STATE", "ZDOTDIR", "DEV_ENV_PLAIN_FONTS")
 Path(os.environ["LAUNCHER_TEST_TRACE"]).write_text(json.dumps({
-    "args": sys.argv[1:], "environment": {key: os.environ[key] for key in keys}
+    "args": sys.argv[1:], "environment": {key: os.environ.get(key) for key in keys}
 }))
 '''
     for name in ("zsh", "tmux"):
@@ -35,24 +35,27 @@ Path(os.environ["LAUNCHER_TEST_TRACE"]).write_text(json.dumps({
     chained.symlink_to("terminal-relative")
     env = os.environ.copy()
     env.update(PATH=str(binaries) + os.pathsep + env.get("PATH", ""), LAUNCHER_TEST_TRACE=str(trace))
+    env.pop("DEV_ENV_PLAIN_FONTS", None)
     invocations = (
         str(launcher), "./repo with spaces/terminal/terminal-dev",
         str(absolute), str(relative), "terminal-chained",
     )
-    for invocation in invocations:
-        for arguments in ([], ["tmux"], ["tmux", "list-sessions"]):
-            subprocess.run([invocation, *arguments], cwd=root, env=env, check=True, timeout=10)
-            result = json.loads(trace.read_text())
-            config = checkout / "terminal/tmux/tmux.conf"
-            assert result["environment"]["NVIM_DEV_TMUX_CONFIG"] == str(config)
-            assert config.is_file()
-            assert result["environment"]["NVIM_DEV_TERMINAL_ROOT"] == str(checkout / "terminal")
-            assert result["environment"]["NVIM_DEV_TERMINAL_STATE"] == str(checkout / ".profile/terminal")
-            assert result["environment"]["ZDOTDIR"] == str(checkout / "terminal/zsh")
-            if arguments:
-                expected = ["-S", str(checkout / ".profile/terminal/tmux.sock"), "-f", str(config)]
-                expected += arguments[1:] or ["new-session", "-A", "-s", "dev"]
-            else:
-                expected = ["-i"]
-            assert result["args"] == expected, result
-print("15 launcher cases passed, including absolute, relative, chained and PATH symlinks")
+    for plain_fonts in (False, True):
+        for invocation in invocations:
+            for arguments in ([], ["tmux"], ["tmux", "list-sessions"]):
+                subprocess.run([invocation, *(["--plain-fonts"] if plain_fonts else []), *arguments], cwd=root, env=env, check=True, timeout=10)
+                result = json.loads(trace.read_text())
+                config = checkout / "terminal/tmux/tmux.conf"
+                assert result["environment"]["NVIM_DEV_TMUX_CONFIG"] == str(config)
+                assert config.is_file()
+                assert result["environment"]["NVIM_DEV_TERMINAL_ROOT"] == str(checkout / "terminal")
+                assert result["environment"]["NVIM_DEV_TERMINAL_STATE"] == str(checkout / ".profile/terminal")
+                assert result["environment"]["ZDOTDIR"] == str(checkout / "terminal/zsh")
+                if arguments:
+                    expected = ["-S", str(checkout / ".profile/terminal" / ("tmux-plain.sock" if plain_fonts else "tmux.sock")), "-f", str(config)]
+                    expected += arguments[1:] or ["new-session", "-A", "-s", "dev"]
+                else:
+                    expected = ["-i"]
+                assert result["args"] == expected, result
+                assert result["environment"]["DEV_ENV_PLAIN_FONTS"] == ("1" if plain_fonts else None)
+print("30 launcher cases passed, including absolute, relative, chained and PATH symlinks")

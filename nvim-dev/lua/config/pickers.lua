@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = { native_sorter = false }
 
 function M.build_sorter(path)
@@ -42,6 +44,8 @@ function M.setup()
   telescope.setup({
     defaults = {
       previewer = true,
+      prompt_prefix = plain and "> " or nil, selection_caret = plain and "> " or nil,
+      entry_prefix = plain and "  " or nil, multi_icon = plain and "+" or nil,
       layout_config = { preview_cutoff = 10 },
       path_display = { "smart" },
       mappings = {

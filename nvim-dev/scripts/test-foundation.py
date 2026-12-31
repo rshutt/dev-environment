@@ -17,10 +17,15 @@ parser.add_argument("--completion", action="store_true", help="Also exercise com
 parser.add_argument("--syntax", action="store_true", help="Also exercise syntax with missing and copied priority parsers")
 parser.add_argument("--languages", action="store_true", help="Also exercise language policy, tool precedence and formatting safeguards")
 parser.add_argument("--workflows", action="store_true", help="Also exercise the dashboard, sessions, splits and HTML tag editing")
+parser.add_argument("--appearance", action="store_true", help="Also exercise default and plain-font UI rendering")
 args = parser.parse_args()
-base = repo / ".audit-work" / "foundation"
+# Keep copied profiles short enough for Neovim's filename-based Lua cache.
+if (repo.parent / "terminal/terminal-dev").is_file():
+    base = repo.parent / ".profile" / "tests"
+else:
+    base = repo / ".audit-work" / "foundation"
 base.mkdir(parents=True, exist_ok=True)
-work = Path(tempfile.mkdtemp(prefix="run-", dir=base))
+work = Path(tempfile.mkdtemp(prefix="t-", dir=base))
 real_git = shutil.which("git")
 assert real_git
 fixture_env = os.environ.copy()
@@ -64,8 +69,12 @@ if not args.network_smoke:
 def checkout(name):
     path = work / name / "nvim-dev"
     path.mkdir(parents=True)
-    for file in ("init.lua", "lazy-lock.json", ".gitignore"):
+    for file in ("init.lua", "lazy-lock.json"):
         shutil.copy2(repo / file, path / file)
+    ignore = repo / ".gitignore"
+    if not ignore.exists():
+        ignore = repo.parent / ".gitignore"
+    shutil.copy2(ignore, path / ".gitignore")
     for folder in ("lua", "tests", "queries"):
         shutil.copytree(repo / folder, path / folder)
     (path / "scripts").mkdir()
@@ -271,6 +280,16 @@ if args.workflows:
     assert not (primary / "blocked-git.log").read_text(), "Workflow test attempted a Git network operation"
     results["session_window_workflows"] = "passed"
     print("Dashboard, session, split and HTML workflows passed", flush=True)
+if args.appearance:
+    for plain_fonts in ("0", "1"):
+        appearance_env = environment(primary, "offline")
+        appearance_env["DEV_ENV_PLAIN_FONTS"] = plain_fonts
+        process = command([str(primary / "scripts/nvim-dev"), "--headless", "-i", "NONE",
+                           '+lua dofile(vim.fn.stdpath("config") .. "/tests/appearance.lua")'], appearance_env)
+        (primary / ("appearance-" + plain_fonts + ".log")).write_text(process.stdout + process.stderr)
+        assert not (primary / "blocked-git.log").read_text(), "Appearance test attempted a Git network operation"
+    results["appearance"] = "default and plain-font rendering passed"
+    print("Default and plain-font appearance passed", flush=True)
 if args.navigation:
     fake_bin = primary / ".profile" / "recording-bin"
     fake_bin.mkdir()
@@ -352,7 +371,7 @@ assert snapshot() == before, "Live configuration changed"
 assert (repo / "lazy-lock.json").read_bytes() == original_lock, "Tests changed the candidate lock"
 results.update(live_config_unchanged=True, candidate_lock_unchanged=True)
 target = repo / "docs" / ("language-test-results.json" if args.languages else "syntax-test-results.json" if args.syntax else "completion-test-results.json" if args.completion else "navigation-test-results.json" if args.navigation else "foundation-network-results.json" if args.network_smoke else "foundation-test-results.json")
-if args.workflows:
+if args.workflows or args.appearance:
     target = work / "workflow-test-results.json"
 target.write_text(json.dumps(results, indent=2) + "\n")
 print("Results:", target)

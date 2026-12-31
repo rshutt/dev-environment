@@ -1,4 +1,18 @@
+local plain = require("config.appearance").plain_fonts
+
 return {
+  {
+    "nvim-tree/nvim-web-devicons",
+    config = function()
+      if not plain then return end
+      local devicons = require("nvim-web-devicons")
+      devicons.setup()
+      local icons = vim.deepcopy(devicons.get_icons())
+      for _, icon in pairs(icons) do icon.icon = "" end
+      devicons.set_icon(icons)
+      devicons.set_default_icon("", "#aab2bf", "145")
+    end,
+  },
   {
     "szw/vim-maximizer",
     keys = {
@@ -60,7 +74,14 @@ return {
     "akinsho/bufferline.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
-      options = { mode = "tabs", separator_style = "slant", offsets = { { filetype = "NvimTree" } } },
+      options = plain and {
+        mode = "tabs", separator_style = { "|", "|" },
+        show_buffer_icons = false, color_icons = false,
+        buffer_close_icon = "x", close_icon = "x", modified_icon = "*",
+        left_trunc_marker = "<", right_trunc_marker = ">",
+        indicator = { style = "icon", icon = ">" },
+        offsets = { { filetype = "NvimTree" } },
+      } or { mode = "tabs", separator_style = "slant", offsets = { { filetype = "NvimTree" } } },
     },
   },
   {
@@ -69,12 +90,34 @@ return {
       vim.o.timeout = true
       vim.o.timeoutlen = 500
     end,
-    opts = {},
+    opts = function()
+      if not plain then return {} end
+      local keys = {
+        Up = "Up ", Down = "Down ", Left = "Left ", Right = "Right ",
+        C = "Ctrl+", M = "Alt+", D = "Super+", S = "Shift+",
+        CR = "Enter ", Esc = "Esc ", NL = "Enter ", BS = "Backspace ",
+        Space = "Space ", Tab = "Tab ", ScrollWheelDown = "WheelDown ", ScrollWheelUp = "WheelUp ",
+      }
+      for number = 1, 12 do keys["F" .. number] = "F" .. number end
+      return { icons = { mappings = false, keys = keys, breadcrumb = ">", separator = "->", ellipsis = "..." } }
+    end,
   },
   {
     "folke/trouble.nvim",
     cmd = "Trouble",
-    opts = { auto_preview = false },
+    opts = function()
+      if not plain then return { auto_preview = false } end
+      local kinds = {}
+      for _, name in ipairs(vim.lsp.protocol.SymbolKind) do kinds[name] = name .. " " end
+      return {
+        auto_preview = false,
+        formatters = { file_icon = function() return { text = "" } end },
+        icons = {
+          kinds = kinds, folder_closed = "> ", folder_open = "v ",
+          indent = { top = "| ", middle = "+-", last = "+-", fold_open = "v ", fold_closed = "> ", ws = "  " },
+        },
+      }
+    end,
     keys = {
       { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
       { "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
@@ -87,6 +130,6 @@ return {
   {
     "lukas-reineke/indent-blankline.nvim",
     main = "ibl",
-    opts = { indent = { char = "┊" } },
+    opts = { indent = { char = plain and "|" or "┊" } },
   },
 }

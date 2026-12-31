@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = {}
 local host = vim.uv.os_uname()
 local function usable(path)
@@ -192,7 +194,8 @@ function M.setup()
   end
   vim.env.CHECKPOINT_DISABLE = "1" -- Terraform's background update check/cache.
   require("mason").setup({ install_root_dir = root, PATH = "skip", registry_cache = { refresh = false },
-    ui = { icons = { package_installed = "✓", package_pending = "➜", package_uninstalled = "✗" } } })
+    ui = { icons = plain and { package_installed = "+", package_pending = ">", package_uninstalled = "-" }
+      or { package_installed = "✓", package_pending = "➜", package_uninstalled = "✗" } } })
   vim.api.nvim_create_user_command("LanguageToolsInstall", function(args) M.install(args.fargs) end,
     { nargs = "*", complete = function() return require("languages").names end, desc = "Explicitly install selected language tools through Mason" })
   vim.api.nvim_create_user_command("LanguageTools", M.show, { desc = "Show resolved and missing language tools" })

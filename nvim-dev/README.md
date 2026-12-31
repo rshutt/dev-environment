@@ -221,3 +221,17 @@ commands and validation limits.
 Check launcher paths and profile containment without opening Neovim:
 
     python3 tests/test-launcher.py
+
+## Plain fonts
+
+Use text labels and simple separators with an ordinary monospaced font:
+
+    ./scripts/nvim-dev --plain-fonts
+
+The terminal launcher's plain-font mode passes this choice into Neovim through
+DEV_ENV_PLAIN_FONTS=1. Without the option or environment setting, the existing
+Nerd Font appearance is used. Colors and editing shortcuts work in both modes.
+
+Verify both appearance modes with the isolated regression runner:
+
+    python3 scripts/test-foundation.py --appearance

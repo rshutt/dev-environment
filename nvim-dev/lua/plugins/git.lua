@@ -1,8 +1,14 @@
+local plain = require("config.appearance").plain_fonts
+
 return {
   {
     "lewis6991/gitsigns.nvim",
     lazy = false,
     opts = {
+      signs = plain and {
+        add = { text = "+" }, change = { text = "~" }, delete = { text = "_" },
+        topdelete = { text = "^" }, changedelete = { text = "~" }, untracked = { text = "?" },
+      } or nil,
       on_attach = function(bufnr)
         require("config.git").attach_hunks(bufnr)
       end,

@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 return {
   {
     "nvim-tree/nvim-tree.lua",
@@ -30,7 +32,12 @@ return {
         "folke/todo-comments.nvim",
         lazy = false,
         dependencies = { "nvim-lua/plenary.nvim" },
-        opts = {},
+        opts = plain and {
+          keywords = {
+            FIX = { icon = "F " }, TODO = { icon = "T " }, HACK = { icon = "H " },
+            WARN = { icon = "W " }, PERF = { icon = "P " }, NOTE = { icon = "N " }, TEST = { icon = "t " },
+          },
+        } or {},
       },
       {
         "2kabhishek/nerdy.nvim",
