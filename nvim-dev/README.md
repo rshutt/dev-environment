@@ -8,7 +8,8 @@ currently targets Neovim 0.13 and has been tested on macOS arm64.
     ./scripts/nvim-dev
 
 Run the launcher from a checkout named `nvim-dev`, or invoke the script by its
-full path from another directory. It sets `NVIM_APPNAME=nvim-dev` and redirects
+full path or a symlink in ~/bin from another directory. It resolves symlinks
+before finding the checkout. It sets `NVIM_APPNAME=nvim-dev` and redirects
 data, state and caches to ignored `.profile/` inside this repository. Use it
 instead of plain `NVIM_APPNAME=nvim-dev nvim` while development must stay inside
 the checkout. Existing profile paths that escape through symlinks are rejected.
@@ -216,3 +217,7 @@ and tool collectors inspect the live installation without starting it. The real
 plugin bootstrap experiment intentionally contacts GitHub; the other behavior
 checks use local fixtures or copied plugin code. See the manager report for
 commands and validation limits.
+
+Check launcher paths and profile containment without opening Neovim:
+
+    python3 tests/test-launcher.py
