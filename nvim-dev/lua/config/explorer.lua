@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = {}
 
 function M.setup()
@@ -6,7 +8,22 @@ function M.setup()
     disable_netrw = true,
     hijack_netrw = false, -- Already disabled before startup; no netrw augroup to clear.
     view = { width = 35, number = false, relativenumber = false },
-    renderer = {
+    renderer = plain and {
+      indent_markers = {
+        enable = true,
+        icons = { corner = "+", edge = "|", item = "|", bottom = "-", none = " " },
+      },
+      icons = {
+        web_devicons = { file = { enable = false }, folder = { enable = false } },
+        show = { file = false, folder = false },
+        symlink_arrow = " -> ",
+        glyphs = {
+          bookmark = "B", modified = "*", hidden = ".",
+          folder = { arrow_closed = ">", arrow_open = "v" },
+          git = { unstaged = "M", staged = "+", unmerged = "U", renamed = "R", untracked = "?", deleted = "D", ignored = "!" },
+        },
+      },
+    } or {
       indent_markers = { enable = true },
       icons = { glyphs = { folder = { arrow_closed = "", arrow_open = "" } } },
     },

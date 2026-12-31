@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = {}
 
 function M.setup()
@@ -5,10 +7,10 @@ function M.setup()
   vim.diagnostic.config({
     signs = {
       text = {
-        [severity.ERROR] = " ",
-        [severity.WARN] = " ",
-        [severity.HINT] = "󰠠 ",
-        [severity.INFO] = " ",
+        [severity.ERROR] = plain and "E" or " ",
+        [severity.WARN] = plain and "W" or " ",
+        [severity.HINT] = plain and "H" or "󰠠 ",
+        [severity.INFO] = plain and "I" or " ",
       },
     },
   })

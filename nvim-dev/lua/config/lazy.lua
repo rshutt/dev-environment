@@ -1,3 +1,5 @@
+local plain = require("config.appearance").plain_fonts
+
 local M = {}
 
 local function fail(message)
@@ -59,6 +61,14 @@ function M.setup()
       lockfile = lockfile,
       defaults = { lazy = false },
       local_spec = false,
+      ui = plain and {
+        icons = {
+          cmd = "cmd ", config = "cfg ", debug = "dbg ", event = "evt ", favorite = "* ",
+          ft = "ft ", init = "init ", import = "import ", keys = "key ", lazy = "lazy ",
+          loaded = "+", not_loaded = "-", plugin = "pkg ", runtime = "rt ",
+          require = "mod ", source = "src ", start = "> ", task = "ok ", list = { "*", ">", "+", "-" },
+        },
+      } or nil,
       checker = { enabled = false },
       change_detection = { notify = false },
       install = { missing = true, colorscheme = { "habamax" } },

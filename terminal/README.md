@@ -54,3 +54,25 @@ on an isolated server, run:
 Check direct and symlink-based launcher paths with:
 
     python3 terminal/tests/test-launcher.py
+
+## Plain fonts
+
+Use Consolas in PuTTY on the Windows jump box. Enable text labels and simple
+separators for the prompt, tmux, and child Neovim processes with:
+
+    ./terminal/terminal-dev --plain-fonts
+    ./terminal/terminal-dev --plain-fonts tmux
+
+Plain tmux uses its own socket and session so it can run alongside the default
+Nerd Font layout. Existing Nerd Font sessions remain available through the
+launcher without the flag. The choice is inherited by commands launched inside
+the plain shell or tmux session. To enable it for direct launcher calls, export
+DEV_ENV_PLAIN_FONTS=1 before launching them.
+
+The WezTerm example also honors that environment variable when WezTerm starts.
+It uses Consolas on Windows, Menlo on macOS, and Liberation Mono on Linux.
+PuTTY's font is selected in Window > Appearance on the jump box.
+
+Check both prompt layouts with:
+
+    python3 terminal/tests/test-prompt-fonts.py
